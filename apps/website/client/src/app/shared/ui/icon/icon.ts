@@ -3,6 +3,7 @@ import { Component, input, InputSignal } from '@angular/core';
 /** Names of the line icons available in the design system. */
 export type IconName =
   | 'arrow-right'
+  | 'arrow-up-right'
   | 'building'
   | 'calendar'
   | 'check'
@@ -32,6 +33,9 @@ export type IconName =
         @case ('arrow-right') {
           <svg:path d="M5 12h14" />
           <svg:path d="m13 6 6 6-6 6" />
+        }
+        @case ('arrow-up-right') {
+          <svg:path d="M5 19 19 5M6 5h13v13" />
         }
         @case ('building') {
           <svg:rect x="4" y="3" width="16" height="18" rx="1.5" />

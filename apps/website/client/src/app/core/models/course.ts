@@ -15,6 +15,8 @@ export interface CourseProgram {
   readonly slug: string;
   readonly title: string;
   readonly format: CourseFormat;
+  /** Compact title and topic for a single-line calendar entry. */
+  readonly agendaLabel?: { readonly name: string; readonly topic: string };
   /** One or two sentences shown on cards and in page headers. */
   readonly summary: string;
   readonly description: readonly string[];

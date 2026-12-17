@@ -46,7 +46,15 @@ describe('CoursesService', () => {
 
   it('getAgenda_WhenAllEditionsAreAhead_ReturnsEditionsJoinedWithCoursesInDateOrder', () => {
     // arrange
-    const expectedOrder: string[] = ['2026-11-07', '2026-12-02', '2026-12-14', '2027-02-20'];
+    const expectedOrder: string[] = [
+      '2026-11-07',
+      '2026-12-02',
+      '2026-12-14',
+      '2027-04-17',
+      '2027-05-07',
+      '2027-05-22',
+      '2027-06-12',
+    ];
 
     // act
     const agenda: readonly AgendaItem[] = service.getAgenda();
@@ -68,7 +76,10 @@ describe('CoursesService', () => {
     // assert
     expect(agenda.map((item: AgendaItem) => item.edition.date)).toEqual([
       '2026-12-14',
-      '2027-02-20',
+      '2027-04-17',
+      '2027-05-07',
+      '2027-05-22',
+      '2027-06-12',
     ]);
   });
 
@@ -113,7 +124,7 @@ describe('CoursesService', () => {
 
   it('getProgramsAwaitingDate_WhenCourseEditionHasPassed_IncludesThatCourse', () => {
     // arrange
-    clock.date = '2026-11-08';
+    clock.date = '2027-05-23';
 
     // act
     const awaiting: readonly CourseProgram[] = service.getProgramsAwaitingDate();
@@ -135,7 +146,7 @@ describe('CoursesService', () => {
 
   it('getAvailability_WhenOpenCourseEditionHasPassed_ReturnsPlanned', () => {
     // arrange
-    clock.date = '2027-03-01';
+    clock.date = '2027-06-13';
     const program: CourseProgram = service.getProgram('iv-pro-kaniulacja-naczyn-obwodowych')!;
 
     // act

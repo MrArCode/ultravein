@@ -1,84 +1,121 @@
+@use '../../workshop';
+
 .about {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  align-items: center;
-  gap: clamp(2rem, 6vw, 5rem);
+  grid-template-columns: 0.86fr 1.14fr;
+  gap: clamp(2rem, 5.5vw, 5rem);
 }
 
-.about__photo img {
-  width: 100%;
-  border-radius: var(--uv-radius-lg);
+.about__photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--uv-radius-md);
+
+  img {
+    object-fit: cover;
+    object-position: 54% 40%;
+  }
 }
 
-.about__content .uv-section-header {
-  margin-bottom: 2rem;
-}
+.about__content {
+  padding-block: 0.75rem;
 
-.about__list {
-  display: grid;
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: grid;
-    gap: 0.35rem;
-    padding-left: 1.5rem;
-    border-left: 3px solid var(--uv-color-blue);
+  .uv-section-header {
+    margin-bottom: 1.25rem;
   }
 
-  h3 {
-    font-size: var(--uv-text-lg);
+  .uv-eyebrow {
+    @include workshop.eyebrow(var(--uv-color-red));
+    color: var(--uv-color-ink);
+  }
+
+  h2 {
+    @include workshop.section-title;
   }
 
   p {
     color: var(--uv-color-muted);
+    font-size: clamp(0.9375rem, 1.36vw, 1.0625rem);
+    line-height: 1.55;
   }
 }
 
-.about__team {
+.about__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: highlight;
+
+  li {
+    counter-increment: highlight;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.25rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--uv-color-line);
+
+    &::before {
+      grid-row: span 2;
+      content: counter(highlight, decimal-leading-zero);
+      color: var(--uv-color-blue);
+      font-family: var(--uv-font-heading);
+      font-weight: 550;
+    }
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 550;
+    margin-bottom: 0.3rem;
+  }
+}
+
+.about__team,
+.about__links {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 1.5rem;
-  margin-top: 2rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.3rem;
+  font-size: clamp(0.875rem, 1.3vw, 1rem);
+}
+
+.about__team {
   padding-top: 1.5rem;
   border-top: 1px solid var(--uv-color-line);
 }
 
-// Overlapping round portraits, like a short row of avatars.
 .about__portraits {
   display: flex;
   margin: 0;
   padding: 0;
   list-style: none;
 
+  li {
+    position: relative;
+    width: 3rem;
+    height: 3rem;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
   li + li {
     margin-left: -0.75rem;
   }
 
   img {
-    width: 3.25rem;
-    height: 3.25rem;
-    border: 2px solid var(--uv-color-surface);
-    border-radius: 50%;
     object-fit: cover;
+    object-position: center 30%;
   }
 }
 
-.about__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-}
-
-@media (max-width: 860px) {
+@media (max-width: 760px) {
   .about {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
   .about__photo {
-    max-width: 26rem;
+    height: clamp(12rem, 55vw, 17rem);
   }
 }

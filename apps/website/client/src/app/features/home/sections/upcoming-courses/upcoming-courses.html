@@ -1,14 +1,31 @@
-<section id="terminy" class="uv-section" aria-labelledby="courses-title">
-  <div class="uv-container">
-    <div class="agenda__header">
-      <div class="uv-section-header">
-        <p class="uv-eyebrow">Kalendarz kursów</p>
-        <h2 id="courses-title">Najbliższe terminy</h2>
-        <p>Kursy stacjonarne w Warszawie i kursy on-line na żywo.</p>
-      </div>
-      <a class="uv-link-arrow" routerLink="/terminarz">Pełny terminarz</a>
-    </div>
-
-    <uv-course-agenda [items]="items" />
+<section class="uv-container agenda" id="terminy" aria-labelledby="courses-title">
+  <div class="agenda__header">
+    <h2 id="courses-title">Najbliższe szkolenia</h2>
+    <a class="uv-link-arrow" routerLink="/terminarz">
+      <span class="agenda__full">Pełny</span> terminarz
+    </a>
   </div>
+
+  @if (items.length) {
+    <ul class="agenda__list">
+      @for (item of items; track item.edition.id) {
+        @let date = item.edition.date;
+        @let label = item.program.agendaLabel;
+        <li>
+          <a class="event" [routerLink]="['/kursy', item.program.slug]">
+            <time class="event__date" [attr.datetime]="date">
+              <span class="event__day">{{ date | date: 'dd' }}</span>
+              <span class="event__month">{{ date | date: 'MMM' }}</span>
+              <span class="event__year">{{ date | date: 'yyyy' }}</span>
+            </time>
+            <strong>{{ label?.name ?? item.program.title }}</strong>
+            <span class="event__topic">{{ label?.topic ?? item.edition.location }}</span>
+            <span class="uv-go"><uv-icon name="arrow-up-right" /></span>
+          </a>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>Wkrótce podamy nowe terminy. <a routerLink="/kursy">Zobacz programy kursów</a></p>
+  }
 </section>

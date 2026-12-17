@@ -44,4 +44,18 @@
   --uv-gutter: clamp(1rem, 4vw, 2rem);
   --uv-section-space: clamp(3.5rem, 8vw, 6.5rem);
   --uv-header-height: 76px;
+
+  // Shared by the home page and its overlaid navigation.
+  --uv-home-navy: #071731;
+  --uv-home-sky: #a1c9ff;
+}
+
+// Keep the header, page sections and footer aligned only on the home route.
+uv-root:has(uv-home) {
+  --uv-gutter: max(1.25rem, 5.25vw);
+  --uv-color-ink: #101e35;
+  --uv-color-muted: #4a5c75;
+  --uv-color-blue: #2555b2;
+  --uv-color-red: #d82724;
+  --uv-section-space: clamp(3rem, 5.5vw, 5rem);
 }

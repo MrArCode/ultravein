@@ -1,4 +1,8 @@
-<header class="header">
+<header
+  class="header"
+  [class.header--home]="isHome()"
+  (keydown.escape)="closeMenu(); toggle.focus()"
+>
   <div class="uv-container header__bar">
     <a
       class="header__logo"
@@ -6,10 +10,22 @@
       aria-label="UltraVein – strona główna"
       (click)="closeMenu()"
     >
-      <img ngSrc="images/brand/logo-color.webp" width="560" height="72" alt="UltraVein" priority />
+      <img
+        [ngSrc]="isHome() ? 'images/brand/logo-white.webp' : 'images/brand/logo-color.webp'"
+        width="560"
+        height="72"
+        alt="UltraVein"
+        priority
+      />
     </a>
 
+    @if (isHome()) {
+      <a class="header__schedule" routerLink="/terminarz" (click)="closeMenu()">
+        <uv-icon name="calendar" /> Terminarz
+      </a>
+    }
     <button
+      #toggle
       type="button"
       class="header__toggle"
       aria-controls="main-menu"
@@ -31,7 +47,7 @@
       aria-label="Menu główne"
     >
       <ul class="header__links">
-        @for (item of navItems; track item.path) {
+        @for (item of isHome() ? homeLinks : navItems; track item.path) {
           <li>
             <a
               [routerLink]="item.path"
@@ -43,13 +59,15 @@
           </li>
         }
       </ul>
-      <a
-        class="uv-button uv-button--primary header__cta"
-        routerLink="/terminarz"
-        (click)="closeMenu()"
-      >
-        Zapisz się na kurs
-      </a>
+      @if (!isHome()) {
+        <a
+          class="uv-button uv-button--primary header__cta"
+          routerLink="/terminarz"
+          (click)="closeMenu()"
+        >
+          Zapisz się na kurs
+        </a>
+      }
     </nav>
   </div>
 </header>

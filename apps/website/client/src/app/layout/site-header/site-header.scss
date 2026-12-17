@@ -27,6 +27,7 @@
   border: 0;
   border-radius: var(--uv-radius-md);
   background: transparent;
+  color: var(--uv-color-navy);
   cursor: pointer;
 }
 
@@ -38,7 +39,7 @@
   height: 2px;
   margin-inline: auto;
   border-radius: 2px;
-  background: var(--uv-color-navy);
+  background: currentColor;
   transition:
     transform 0.2s ease,
     background-color 0.2s ease;
@@ -100,7 +101,85 @@
   }
 }
 
-@media (max-width: 1080px) {
+.header--home {
+  position: absolute;
+  inset: 0 0 auto;
+  background: transparent;
+  border: none;
+  backdrop-filter: none;
+  color: #fff;
+  font-size: clamp(0.875rem, 1.27vw, 1rem);
+
+  .header__bar {
+    position: relative;
+    gap: clamp(0.4rem, 2vw, 1.5rem);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto var(--uv-gutter) 0;
+      height: 1px;
+      background: rgb(255 255 255 / 24%);
+    }
+  }
+
+  .header__logo img {
+    width: clamp(7rem, 16.3vw, 12rem);
+    height: auto;
+  }
+
+  .header__toggle {
+    color: inherit;
+    width: 40px;
+  }
+
+  .header__links a {
+    color: #fff;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.4em;
+    }
+  }
+
+  :focus-visible {
+    outline-color: var(--uv-home-sky);
+  }
+}
+
+.header__schedule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  min-height: 44px;
+  padding-inline: 1.3em;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: var(--uv-radius-pill);
+  color: #fff;
+  font-weight: 560;
+  text-decoration: none;
+
+  uv-icon {
+    font-size: 1.25em;
+  }
+
+  &:hover {
+    color: var(--uv-home-navy);
+    background: #fff;
+  }
+}
+
+@media (min-width: 761px) {
+  .header__schedule {
+    order: 1;
+  }
+
+  .header--home .header__links {
+    gap: clamp(1.25rem, 3vw, 2.75rem);
+  }
+}
+
+@mixin mobile-menu {
   .header__toggle {
     display: block;
   }
@@ -134,5 +213,36 @@
       border-bottom: 1px solid var(--uv-color-line);
       font-size: var(--uv-text-lg);
     }
+  }
+}
+
+@media (760px < width <= 1080px) {
+  .header:not(.header--home) {
+    @include mobile-menu;
+  }
+}
+
+@media (max-width: 760px) {
+  @include mobile-menu;
+
+  .header--home {
+    .header__bar {
+      min-height: 66px;
+    }
+
+    .header__nav {
+      background: var(--uv-home-navy);
+      border-bottom: none;
+    }
+
+    .header__links a {
+      border-color: rgb(255 255 255 / 20%);
+    }
+  }
+
+  .header__schedule {
+    margin-left: auto;
+    font-size: 0.8125rem;
+    padding-inline: 0.85em;
   }
 }

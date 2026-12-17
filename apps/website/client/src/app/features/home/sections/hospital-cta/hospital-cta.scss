@@ -1,70 +1,90 @@
-// Follows a white section, so only the bottom padding keeps the rhythm before the footer.
-.cta {
-  padding-top: 0;
-}
+@use '../../workshop';
 
-.cta__panel {
+.cta {
   position: relative;
-  display: grid;
-  grid-template-columns: 1.4fr auto;
-  align-items: center;
-  gap: 2rem;
-  overflow: hidden;
-  padding: clamp(2rem, 5vw, 3.5rem);
-  border-radius: var(--uv-radius-lg);
-  background: var(--uv-color-blue);
+  isolation: isolate;
+  background: var(--uv-home-navy);
   color: #fff;
 
-  // Ring motif from the logo sign, echoed in the background.
-  &::after {
-    content: '';
+  .cta__visual {
     position: absolute;
-    top: 50%;
-    right: -6rem;
-    width: 22rem;
-    aspect-ratio: 1;
-    border: 2px solid rgb(255 255 255 / 18%);
-    border-radius: 50%;
-    transform: translateY(-50%);
+    inset: 0 0 0 auto;
+    z-index: -1;
+    width: 55%;
+    mask-image: linear-gradient(90deg, transparent, #0009 65%, #000b);
+  }
+
+  img {
+    object-fit: cover;
   }
 
   h2 {
+    margin-block: 1rem;
     color: #fff;
-    font-size: var(--uv-text-2xl);
-  }
-}
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 540;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
 
-.cta__text {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 0.75rem;
-  max-width: 40rem;
+    span {
+      display: block;
+      color: var(--uv-home-sky);
+    }
+  }
+
+  :focus-visible {
+    outline-color: var(--uv-home-sky);
+  }
 }
 
 .cta__eyebrow {
-  color: #fff;
+  @include workshop.eyebrow;
+}
+
+.cta__lead {
+  color: #e0e9fa;
+  max-width: min(32rem, 50%);
+  line-height: 1.55;
 }
 
 .cta__actions {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  justify-items: center;
-  gap: 0.75rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-top: 2rem;
+
+  .uv-button {
+    gap: 1em;
+  }
+
+  uv-icon {
+    font-size: 1.25em;
+  }
 }
 
 .cta__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
   color: #fff;
-  font-weight: 500;
+  text-decoration: none;
+  min-height: 44px;
+  font-weight: 540;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 @media (max-width: 760px) {
-  .cta__panel {
-    grid-template-columns: 1fr;
+  .cta .cta__visual {
+    width: 100%;
+    opacity: 0.42;
   }
 
-  .cta__actions {
-    justify-items: start;
+  .cta__lead {
+    max-width: 30rem;
   }
 }

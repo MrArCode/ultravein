@@ -19,17 +19,16 @@ interface Highlight {
 export class About {
   protected readonly highlights: readonly Highlight[] = [
     {
-      title: 'Symulacja medyczna wysokiej jakości',
-      description: 'Ćwiczysz na fantomach i aparatach USG, a nie tylko słuchasz wykładu.',
+      title: 'Symulacja medyczna',
+      description: 'Pracujesz z aparatem USG i ćwiczysz na fantomach naczyniowych.',
     },
     {
       title: 'Małe grupy',
-      description:
-        'Realny dostęp do sprzętu i instruktora oraz czas na rozmowę o wątpliwościach z Twojej codziennej praktyki.',
+      description: 'Instruktor obserwuje Twoją pracę i podpowiada, co możesz poprawić.',
     },
     {
       title: 'Aktualne wytyczne',
-      description: 'Programy opieramy na międzynarodowych standardach, m.in. INS 2024 i AVA 2026.',
+      description: 'Omawiamy, jak stosować międzynarodowe standardy w pracy na oddziale.',
     },
   ];
 

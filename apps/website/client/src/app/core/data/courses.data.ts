@@ -17,6 +17,7 @@ const PARTICIPATION_ONLINE: readonly string[] = [
 export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     slug: 'ratowac-czy-usuwac',
+    agendaLabel: { name: 'Ratować czy usuwać?', topic: 'Powikłania dostępu naczyniowego' },
     title: 'Ratować czy usuwać? Postępowanie w powikłaniach związanych z dostępem naczyniowym',
     format: 'stationary',
     summary:
@@ -34,7 +35,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
       'Osoby rozwijające kompetencje w obszarze vascular access i zaawansowanej praktyki pielęgniarskiej',
     ],
     program: [],
-    programPdfUrl: 'https://ultravein.pl/wp-content/uploads/2026/09/Kurs-Ratowac-czy-usuwac.pdf',
+    programPdfUrl: 'https://ultravein.pl/wp-content/uploads/2026/06/Kurs-Ratowac-czy-usuwac.pdf',
     included: PARTICIPATION_STATIONARY,
     durationNote: '1 dzień, 9:00–17:30',
     pricePln: 2000,
@@ -55,6 +56,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     slug: 'iv-pro-kaniulacja-naczyn-obwodowych',
     title: 'IV PRO: kaniulacja naczyń obwodowych',
+    agendaLabel: { name: 'IV PRO', topic: 'Kaniulacja naczyń obwodowych' },
     format: 'stationary',
     summary:
       'Skuteczna kaniulacja naczyń obwodowych, w tym długie kaniule pod kontrolą USG, oraz bezpieczna terapia infuzyjna w oparciu o aktualne rekomendacje.',
@@ -98,6 +100,40 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
     availability: 'open',
     registrationUrl:
       'https://docs.google.com/forms/d/e/1FAIpQLSfr1sl31KDGFIy3170NuaFdTW9U3x51bZrRqQ6LCN-29p1Qmw/viewform',
+  },
+  {
+    slug: 'central-line-care',
+    title: 'Central Line Care. Opieka nad pacjentem z dostępem centralnym',
+    agendaLabel: { name: 'Central Line Care', topic: 'Opieka nad pacjentem z dostępem centralnym' },
+    format: 'stationary',
+    summary:
+      'Warsztaty z pielęgnacji cewników centralnych, prowadzenia infuzji i rozpoznawania powikłań.',
+    description: [
+      'Podczas kursu przećwiczysz opiekę nad pacjentem z założonym cewnikiem centralnym. Zajęcia obejmują dwie godziny teorii i cztery godziny warsztatów w małych grupach. Program nie obejmuje nauki kaniulacji.',
+    ],
+    audience: ['Personel medyczny sprawujący opiekę nad pacjentami z dostępem centralnym'],
+    program: [
+      {
+        title: null,
+        items: [
+          'Rodzaje cewników centralnych i ocena położenia końcówki cewnika',
+          'Obsługa linii infuzyjnej, pobieranie krwi i pielęgnacja miejsca wkłucia',
+          'Mikroinfuzja i jednoczesne podawanie wielu leków',
+          'Zapobieganie powikłaniom infekcyjnym, zakrzepowym i mechanicznym',
+        ],
+      },
+    ],
+    programPdfUrl: null,
+    included: [],
+    durationNote: '1 dzień, 9:00–16:00',
+    pricePln: 1500,
+    priceNote: null,
+    educationalPoints: null,
+    instructors: ['Maciej Latos', 'Izabela Gosławska', 'Gabriela Świętochowska-Tauz'],
+    image: 'images/courses/cewnik-centralny.webp',
+    availability: 'open',
+    registrationUrl:
+      'https://docs.google.com/forms/d/e/1FAIpQLScxCRWlF70DULqDxZwFGz3uhHZlgd03DPNDRQeOwg5fFaMniA/viewform',
   },
   {
     slug: 'kaniulacja-pod-kontrola-usg-cewniki-posrednie',
@@ -530,9 +566,30 @@ export const COURSE_EDITIONS: readonly CourseEdition[] = [
     location: 'On-line',
   },
   {
-    id: 'iv-pro-2027-02-20',
+    id: 'iv-pro-2027-04-17',
     courseSlug: 'iv-pro-kaniulacja-naczyn-obwodowych',
-    date: '2027-02-20',
+    date: '2027-04-17',
+    timeRange: '9:00–16:30',
+    location: 'Warszawa',
+  },
+  {
+    id: 'central-line-care-2027-05-07',
+    courseSlug: 'central-line-care',
+    date: '2027-05-07',
+    timeRange: '9:00–16:00',
+    location: 'Warszawa',
+  },
+  {
+    id: 'ratowac-czy-usuwac-2027-05-22',
+    courseSlug: 'ratowac-czy-usuwac',
+    date: '2027-05-22',
+    timeRange: '9:00–17:30',
+    location: 'Warszawa',
+  },
+  {
+    id: 'iv-pro-2027-06-12',
+    courseSlug: 'iv-pro-kaniulacja-naczyn-obwodowych',
+    date: '2027-06-12',
     timeRange: '9:00–16:30',
     location: 'Warszawa',
   },

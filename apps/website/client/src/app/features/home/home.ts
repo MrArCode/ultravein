@@ -11,6 +11,7 @@ import { UpcomingCourses } from './sections/upcoming-courses/upcoming-courses';
   selector: 'uv-home',
   imports: [About, CourseFormats, Hero, HospitalCta, TrustBar, UpcomingCourses],
   templateUrl: './home.html',
+  styles: ':host { display: block; }',
 })
 export class Home {
   constructor() {
