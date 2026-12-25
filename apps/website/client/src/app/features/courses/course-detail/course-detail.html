@@ -61,7 +61,7 @@
           <div class="facts__row">
             <dt><uv-icon [name]="formatIcons[course.format]" />Miejsce</dt>
             <dd>
-              {{ editions()[0]?.location ?? placeLabels[course.format] }}
+              {{ places() || placeLabels[course.format] }}
             </dd>
           </div>
           @if (course.educationalPoints || course.educationalPointsNote) {
@@ -90,7 +90,7 @@
 
         @if (course.included.length) {
           <ul class="uv-checks facts__included">
-            @for (item of course.included; track item) {
+            @for (item of course.included; track $index) {
               <li><uv-icon name="check" />{{ item }}</li>
             }
           </ul>
@@ -116,7 +116,7 @@
         <section class="detail__block" aria-labelledby="audience">
           <h2 id="audience">Dla kogo</h2>
           <ul class="uv-checks">
-            @for (item of course.audience; track item) {
+            @for (item of course.audience; track $index) {
               <li><uv-icon name="check" />{{ item }}</li>
             }
           </ul>
@@ -131,7 +131,7 @@
               <h3 class="detail__subheading">{{ section.title }}</h3>
             }
             <ol class="detail__program">
-              @for (item of section.items; track item) {
+              @for (item of section.items; track $index) {
                 <li>{{ item }}</li>
               }
             </ol>

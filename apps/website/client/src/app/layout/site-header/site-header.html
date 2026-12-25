@@ -3,7 +3,7 @@
   [class.header--over-photo]="isHome()"
   [class.header--clear]="isHome() && !scrolled() && !menuOpen()"
   [class.header--still]="isHome() && !interactive()"
-  (keydown.escape)="closeMenu(); toggle.focus()"
+  (keydown.escape)="closeMenuOnEscape(toggle)"
   (focusout)="closeMenuOnLeave($event)"
 >
   <div class="uv-container header__bar">

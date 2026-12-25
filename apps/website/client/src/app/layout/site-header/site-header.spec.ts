@@ -130,4 +130,31 @@ describe('SiteHeader', () => {
     expect(expandedBefore).toBe('true');
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
   });
+
+  it.each([
+    [true, 1],
+    [false, 0],
+  ])(
+    'escape_WhenMenuIsOpen[%s]_MovesTheFocusToItsButton[%s]Times',
+    async (menuIsOpen: boolean, times: number) => {
+      // arrange
+      configure();
+      const fixture: ComponentFixture<SiteHeader> = TestBed.createComponent(SiteHeader);
+      const header: HTMLElement = getHeader(fixture);
+      const toggle: HTMLButtonElement = header.querySelector('button')!;
+      if (menuIsOpen) {
+        toggle.click();
+      }
+      await fixture.whenStable();
+      const focus: ReturnType<typeof vi.fn> = vi.spyOn(toggle, 'focus');
+
+      // act
+      header.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      await fixture.whenStable();
+
+      // assert
+      expect(focus).toHaveBeenCalledTimes(times);
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    },
+  );
 });

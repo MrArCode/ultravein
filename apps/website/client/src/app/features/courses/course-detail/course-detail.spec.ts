@@ -1,4 +1,6 @@
 import { render } from '../../../../testing/render';
+import { CourseEdition } from '../course';
+import { CoursesService } from '../courses-service';
 import { CourseDetail } from './course-detail';
 
 describe('CourseDetail', () => {
@@ -71,5 +73,27 @@ describe('CourseDetail', () => {
     expect(facts.querySelector('.action__button')?.getAttribute('href')).toBe(
       '/dla-placowek#zapytanie',
     );
+  });
+
+  it('render_WhenEditionsTakePlaceInDifferentCities_NamesBoth', async () => {
+    // arrange
+    const slug: string = 'iv-pro-kaniulacja-naczyn-obwodowych';
+    const editions: CourseEdition[] = ['Warszawa', 'Kraków', 'Warszawa'].map(
+      (location: string, index: number): CourseEdition => ({
+        id: String(index),
+        courseSlug: slug,
+        date: `2027-04-1${index}`,
+        timeRange: '9:00–16:30',
+        location,
+      }),
+    );
+    vi.spyOn(CoursesService.prototype, 'getEditionsOf').mockReturnValue(editions);
+
+    // act
+    const facts: HTMLElement = await renderFacts(slug);
+    vi.restoreAllMocks();
+
+    // assert
+    expect(facts.textContent).toContain('Warszawa, Kraków');
   });
 });

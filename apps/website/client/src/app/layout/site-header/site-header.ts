@@ -89,6 +89,14 @@ export class SiteHeader {
     this.menuOpen.set(false);
   }
 
+  /** Returns the focus to the button that opened the menu; without an open menu the focus stays. */
+  protected closeMenuOnEscape(toggle: HTMLElement): void {
+    if (this.menuOpen()) {
+      this.closeMenu();
+      toggle.focus();
+    }
+  }
+
   /** Closes the menu when the keyboard focus moves from the header to the page behind it. */
   protected closeMenuOnLeave(event: FocusEvent): void {
     const header: HTMLElement = event.currentTarget as HTMLElement;

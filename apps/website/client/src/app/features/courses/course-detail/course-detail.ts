@@ -66,6 +66,11 @@ export class CourseDetail {
     this.courses.getEditionsOf(this.slug()),
   );
 
+  /** Every place where the course has a date; empty when there is none. */
+  protected readonly places: Signal<string> = computed(() =>
+    [...new Set(this.editions().map((edition: CourseEdition) => edition.location))].join(', '),
+  );
+
   protected readonly availability: Signal<CourseAvailability> = computed(() => {
     const program: CourseProgram | undefined = this.program();
     return program === undefined ? 'planned' : this.courses.getAvailability(program);

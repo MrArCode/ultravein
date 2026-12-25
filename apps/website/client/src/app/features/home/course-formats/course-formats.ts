@@ -2,6 +2,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CourseProgram } from '../../courses/course';
+import { formatPriceRange } from '../../courses/course-price-pipe';
 import { CoursesService } from '../../courses/courses-service';
 import { COURSE_FORMAT_PARAMS } from '../../courses/course-format-param';
 import { Icon } from '../../../shared/icon';
@@ -35,7 +36,7 @@ export class CourseFormats {
     {
       title: 'Kursy stacjonarne',
       description: 'W Warszawie przećwiczysz procedury na fantomach z użyciem aparatów USG.',
-      priceNote: '1000–2100\u00a0zł',
+      priceNote: formatPriceRange(this.service.getOfferedPrograms('stationary')),
       courses: this.service.getOfferedPrograms('stationary'),
       image: 'images/courses/workshop-vr.webp',
       imageAlt: 'Kaniulacja na fantomie pod kontrolą USG',
@@ -46,7 +47,7 @@ export class CourseFormats {
     {
       title: 'Kursy online',
       description: 'Na żywo omówisz przypadki kliniczne i zadasz instruktorom własne pytania.',
-      priceNote: '200–400\u00a0zł',
+      priceNote: formatPriceRange(this.service.getOfferedPrograms('online')),
       courses: this.service.getOfferedPrograms('online'),
       image: 'images/format-online.webp',
       imageAlt: 'Praca z materiałami szkoleniowymi na laptopie',
