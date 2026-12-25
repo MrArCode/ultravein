@@ -2,7 +2,6 @@ import { inject, Injectable } from '@angular/core';
 import { COURSE_EDITIONS, COURSE_PROGRAMS } from '../data/courses.data';
 import { AgendaItem, CourseAvailability, CourseEdition, CourseProgram } from '../models/course';
 import { CourseFormatFilter, matchesCourseFormat } from '../utils/course-format-param';
-import { getLastDate } from '../utils/edition-date';
 import { Clock } from './clock';
 
 /**
@@ -37,7 +36,7 @@ export class CoursesService {
     );
   }
 
-  /** Editions that are not over yet, joined with their courses, earliest first. */
+  /** Editions that have not started before today, joined with their courses, earliest first. */
   getAgenda(format: CourseFormatFilter | null = null): readonly AgendaItem[] {
     const items: AgendaItem[] = [];
     for (const edition of this.getUpcomingEditions()) {
@@ -101,7 +100,7 @@ export class CoursesService {
   private getUpcomingEditions(): CourseEdition[] {
     const today: string = this.clock.today();
     return this.editions
-      .filter((edition: CourseEdition) => getLastDate(edition) >= today)
+      .filter((edition: CourseEdition) => edition.date >= today)
       .sort((a: CourseEdition, b: CourseEdition) => a.date.localeCompare(b.date));
   }
 }
