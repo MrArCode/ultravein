@@ -20,6 +20,23 @@ describe('Publications', () => {
     expect(links).toContain('https://doi.org/10.5114/ppiel.2026.165809');
   });
 
+  it('render_WhenCitationsHaveDoi_LinksAllOfThem', async () => {
+    // arrange
+    const withDoi: number = PUBLICATIONS.filter((publication: Publication) =>
+      publication.citation.includes('doi:'),
+    ).length;
+    const fixture: ComponentFixture<Publications> = TestBed.createComponent(Publications);
+
+    // act
+    await fixture.whenStable();
+    const links: NodeListOf<Element> = (fixture.nativeElement as HTMLElement).querySelectorAll(
+      '.year__item a[href^="https://doi.org/10."]',
+    );
+
+    // assert
+    expect(links).toHaveLength(withDoi);
+  });
+
   it('selectYear_WhenFilteringAndResetting_UpdatesTheListAndCountTogether', async () => {
     // arrange
     const fixture: ComponentFixture<Publications> = TestBed.createComponent(Publications);

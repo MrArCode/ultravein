@@ -33,7 +33,11 @@
     font-size: 1.35rem;
   }
 
+  // A larger area to tap without making the rows higher.
   a {
+    display: inline-block;
+    margin-block: -0.5rem;
+    padding-block: 0.5rem;
     color: var(--uv-color-ink);
     font: var(--uv-title-weight) var(--uv-title-md) / 1.2 var(--uv-font-heading);
     text-decoration: none;
@@ -55,11 +59,14 @@
 .contact__social {
   display: flex;
   gap: 1.25rem;
-  margin: 0;
+  margin: -0.5rem 0;
   padding: 0;
   list-style: none;
 
   a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-weight: 600;
     text-decoration: none;
 
@@ -87,6 +94,6 @@
 
 @media (max-width: 860px) {
   .contact {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

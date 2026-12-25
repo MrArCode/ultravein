@@ -450,6 +450,11 @@ main > * > uv-page-header:last-child {
     }
   }
 
+  p,
+  li {
+    max-width: var(--uv-measure);
+  }
+
   li::marker {
     color: var(--uv-color-blue);
   }

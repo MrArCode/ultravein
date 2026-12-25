@@ -10,16 +10,16 @@
   "
 />
 
-<section class="uv-section uv-collection" aria-labelledby="publications-title">
+<section class="uv-section uv-collection" aria-label="Lista publikacji">
   <div class="uv-container">
     <div class="publications__heading">
-      <h2 id="publications-title">Wybierz rok</h2>
+      <p class="publications__label" id="year-filter">Wybierz rok</p>
       <p aria-live="polite">
         Liczba publikacji <strong>{{ visibleCount() }}</strong>
       </p>
     </div>
 
-    <ul class="uv-chips publications__filters" aria-label="Filtruj według roku">
+    <ul class="uv-chips publications__filters" aria-labelledby="year-filter">
       <li>
         <button
           type="button"
@@ -46,14 +46,15 @@
 
     @for (group of groups(); track group.year) {
       <section class="year" [attr.aria-labelledby]="'year-' + group.year">
-        <h3 class="year__title" [id]="'year-' + group.year">{{ group.year }}</h3>
+        <h2 class="year__title" [id]="'year-' + group.year">{{ group.year }}</h2>
         <ol class="year__list">
           @for (citation of group.items; track $index) {
             <li class="year__item">
               {{ citation.text }}
               @if (citation.doi) {
                 <a [href]="'https://doi.org/' + citation.doi" target="_blank" rel="noopener"
-                  >doi:{{ citation.doi }}</a
+                  >doi:{{ citation.doi
+                  }}<span class="uv-visually-hidden"> (otwiera się w nowej karcie)</span></a
                 >
               }
             </li>

@@ -4,15 +4,16 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 1.25rem;
-
-  h2 {
-    font-size: var(--uv-title-md);
-  }
+  margin-bottom: 0.875rem;
 
   p {
     color: var(--uv-color-muted);
-    font-size: 0.875rem;
+    font-size: var(--uv-text-sm);
+  }
+
+  .publications__label {
+    color: var(--uv-color-ink);
+    font-weight: 600;
   }
 
   strong {
@@ -37,7 +38,11 @@
   border-top: 1px solid var(--uv-color-line);
 }
 
+// The year stays in sight while its long list is read.
 .year__title {
+  position: sticky;
+  top: calc(var(--uv-header-height) + 2rem);
+  align-self: start;
   color: var(--uv-color-blue);
   font-size: var(--uv-title-xl);
   font-weight: 500;
@@ -51,11 +56,12 @@
   margin: 0;
   padding-left: 1.75rem;
   list-style: decimal-leading-zero;
-  max-width: 52rem;
+  max-width: 46rem;
 }
 
 .year__item {
   padding-left: 0.7rem;
+  line-height: 1.55;
   overflow-wrap: anywhere;
   // Citations keep their page ranges whole more often with the ordinary wrapping.
   text-wrap: wrap;
@@ -63,14 +69,17 @@
 
   &::marker {
     color: var(--uv-color-blue);
-    font-weight: 550;
+    font-weight: 600;
     font-size: var(--uv-text-sm);
   }
-  line-height: 1.55;
 }
 
 @media (max-width: 680px) {
   .year {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .year__title {
+    position: static;
   }
 }
