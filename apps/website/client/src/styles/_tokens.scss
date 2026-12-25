@@ -29,8 +29,8 @@
   --uv-focus-color: var(--uv-color-blue);
 
   // Typography: text is set in Inter, titles and numbers in Outfit.
-  --uv-font-heading: 'Outfit Variable', 'Segoe UI', system-ui, sans-serif;
-  --uv-font-body: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  --uv-font-heading: 'Outfit Variable', 'Outfit Fallback', 'Segoe UI', system-ui, sans-serif;
+  --uv-font-body: 'Inter Variable', 'Inter Fallback', 'Segoe UI', system-ui, sans-serif;
 
   --uv-text-xs: 0.8125rem;
   --uv-text-sm: 0.875rem;

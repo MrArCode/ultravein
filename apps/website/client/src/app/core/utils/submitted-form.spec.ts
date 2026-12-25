@@ -11,14 +11,13 @@ describe('readSubmittedForm', () => {
 
   afterEach(() => form.remove());
 
-  function submit(): { event: SubmitEvent; values: FormValues | null } {
-    const event: SubmitEvent = new SubmitEvent('submit', { cancelable: true });
+  function submit(): FormValues | null {
     let values: FormValues | null = null;
     form.addEventListener('submit', (submitted: SubmitEvent) => {
       values = readSubmittedForm(submitted);
     });
-    form.dispatchEvent(event);
-    return { event, values };
+    form.dispatchEvent(new SubmitEvent('submit'));
+    return values;
   }
 
   it('readSubmittedForm_WhenFieldIsEmpty_FocusesItAndReturnsNull', () => {
@@ -26,12 +25,11 @@ describe('readSubmittedForm', () => {
     form.querySelector<HTMLInputElement>('[name="name"]')!.value = 'Anna';
 
     // act
-    const { event, values }: { event: SubmitEvent; values: FormValues | null } = submit();
+    const values: FormValues | null = submit();
 
     // assert
     expect(values).toBeNull();
     expect((document.activeElement as HTMLInputElement).name).toBe('city');
-    expect(event.defaultPrevented).toBe(true);
   });
 
   it('readSubmittedForm_WhenFormIsComplete_ReturnsItsValues', () => {
@@ -40,11 +38,10 @@ describe('readSubmittedForm', () => {
     form.querySelector<HTMLInputElement>('[name="city"]')!.value = 'Łódź';
 
     // act
-    const { event, values }: { event: SubmitEvent; values: FormValues | null } = submit();
+    const values: FormValues | null = submit();
 
     // assert
     expect(values?.('city')).toBe('Łódź');
     expect(values?.('missing')).toBe('');
-    expect(event.defaultPrevented).toBe(true);
   });
 });

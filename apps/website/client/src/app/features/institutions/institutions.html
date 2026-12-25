@@ -71,7 +71,8 @@
       </ul>
     </div>
 
-    <form class="inquiry__form uv-form" novalidate (submit)="submitInquiry($event)">
+    <!-- Without scripts the dialog method does nothing, so typed data never lands in the address. -->
+    <form class="inquiry__form uv-form" novalidate method="dialog" (submit)="submitInquiry($event)">
       <uv-form-field
         controlId="institution"
         label="Nazwa placówki"

@@ -2,11 +2,11 @@
 export type FormValues = (name: string) => string;
 
 /**
- * Takes over a submitted form. Returns its values, or null when a field is wrong; the first wrong
- * field then has the focus.
+ * Reads a submitted form. Returns its values, or null when a field is wrong; the first wrong field
+ * then has the focus. The form needs method="dialog", which keeps the page open: preventDefault()
+ * would throw when Angular replays a submit made before the scripts were ready.
  */
 export function readSubmittedForm(event: SubmitEvent): FormValues | null {
-  event.preventDefault();
   const form: HTMLFormElement = event.target as HTMLFormElement;
   if (focusFirstInvalid(form)) {
     return null;

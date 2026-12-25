@@ -58,10 +58,12 @@
       </p>
     </div>
 
+    <!-- Without scripts the dialog method does nothing, so typed data never lands in the address. -->
     <form
       class="uv-form"
       aria-labelledby="message-title"
       novalidate
+      method="dialog"
       (submit)="submitMessage($event)"
     >
       <div>

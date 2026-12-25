@@ -45,6 +45,8 @@ export class SiteHeader {
   protected readonly scrolled: WritableSignal<boolean> = signal(false);
   /** False in the prerendered page until the application takes it over. */
   protected readonly interactive: WritableSignal<boolean> = signal(false);
+  /** Moment when the application took the page over, on the clock of the events. */
+  private interactiveAt: number = 0;
 
   constructor() {
     inject(Router)
@@ -72,12 +74,15 @@ export class SiteHeader {
       window.addEventListener('resize', closeOnWideScreen);
       destroyRef.onDestroy(() => window.removeEventListener('resize', closeOnWideScreen));
 
+      this.interactiveAt = performance.now();
       this.interactive.set(true);
     });
   }
 
-  protected toggleMenu(): void {
-    this.menuOpen.update((open: boolean) => !open);
+  /** Taps from before the scripts started are replayed; however many there were, they open the menu. */
+  protected toggleMenu(event: MouseEvent): void {
+    const replayed: boolean = event.timeStamp < this.interactiveAt;
+    this.menuOpen.update((open: boolean) => replayed || !open);
   }
 
   protected closeMenu(): void {

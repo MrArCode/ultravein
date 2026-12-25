@@ -27,6 +27,17 @@ export class App {
       );
       const headerHeight: number = Number.parseFloat(token) || HEADER_HEIGHT_FALLBACK_PX;
       scroller.setOffset([0, headerHeight + SCROLL_MARGIN_PX]);
+
+      // The router restores the position on Back and Forward only. When the page is refreshed the
+      // browser has to do it, also when it later returns to a page it kept in memory.
+      window.addEventListener('pagehide', (): void => {
+        history.scrollRestoration = 'auto';
+      });
+      window.addEventListener('pageshow', (event: PageTransitionEvent): void => {
+        if (event.persisted) {
+          history.scrollRestoration = 'manual';
+        }
+      });
     });
   }
 

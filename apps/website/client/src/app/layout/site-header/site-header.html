@@ -31,7 +31,7 @@
       class="header__toggle"
       aria-controls="main-menu"
       [attr.aria-expanded]="menuOpen()"
-      (click)="toggleMenu()"
+      (click)="toggleMenu($event)"
     >
       <span class="uv-visually-hidden">{{ menuOpen() ? 'Zamknij menu' : 'Otwórz menu' }}</span>
       <span

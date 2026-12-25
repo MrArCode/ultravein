@@ -70,6 +70,31 @@ describe('SiteHeader', () => {
     expect(getHeader(fixture).classList).not.toContain('header--clear');
   });
 
+  it('toggleMenu_WhenTappedTwiceBeforeTheApplicationStarted_OpensTheMenu', async () => {
+    // arrange
+    configure();
+    const fixture: ComponentFixture<SiteHeader> = TestBed.createComponent(SiteHeader);
+    await fixture.whenStable();
+    const toggle: HTMLButtonElement = getHeader(fixture).querySelector('button')!;
+    const tapAt: (time: number) => void = (time: number): void => {
+      const tap: MouseEvent = new MouseEvent('click', { bubbles: true });
+      Object.defineProperty(tap, 'timeStamp', { value: time });
+      toggle.dispatchEvent(tap);
+    };
+
+    // act
+    tapAt(-2);
+    tapAt(-1);
+    await fixture.whenStable();
+    const afterReplay: string | null = toggle.getAttribute('aria-expanded');
+    tapAt(performance.now() + 1000);
+    await fixture.whenStable();
+
+    // assert
+    expect(afterReplay).toBe('true');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  });
+
   it('focusout_WhenFocusLeavesTheHeader_ClosesTheMenu', async () => {
     // arrange
     configure();

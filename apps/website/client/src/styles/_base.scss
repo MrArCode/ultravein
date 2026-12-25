@@ -2,6 +2,25 @@
 
 // Global element styles and shared utility classes used across components.
 
+// Stand-ins on Windows until the site fonts arrive, scaled to their width so the text does not jump.
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Segoe UI');
+  size-adjust: 107%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Segoe UI Semibold');
+  font-weight: 600;
+  size-adjust: 107.6%;
+}
+
+@font-face {
+  font-family: 'Outfit Fallback';
+  src: local('Segoe UI Semibold');
+}
+
 *,
 *::before,
 *::after {
