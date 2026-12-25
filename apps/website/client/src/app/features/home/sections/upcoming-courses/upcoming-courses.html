@@ -1,34 +1,33 @@
 <section class="uv-container agenda" id="terminy" aria-labelledby="courses-title">
   <div class="agenda__header">
     <h2 id="courses-title">Najbliższe szkolenia</h2>
-    <a class="uv-link-arrow" routerLink="/terminarz">
-      <span class="agenda__full">Pełny</span> terminarz
-    </a>
+    <a class="uv-link-arrow" routerLink="/terminarz"> Pełny terminarz </a>
   </div>
 
   @if (items.length) {
     <ul class="agenda__list">
       @for (item of items; track item.edition.id) {
         @let date = item.edition.date;
-        @let label = item.program.agendaLabel;
+        @let topic = item.program.topic;
         <li>
-          <a class="event" [routerLink]="['/kursy', item.program.slug]">
+          <a class="event uv-clickable" [routerLink]="['/kursy', item.program.slug]">
             <time class="event__date" [attr.datetime]="date">
-              <span class="event__day" [class.event__day--range]="item.edition.days">{{
-                item.edition | editionDays
-              }}</span>
+              <span class="event__day">{{ item.edition | editionDays }}</span>
               <span class="event__month">{{ date | date: 'MMM' }}</span>
               <span class="event__year">{{ date | date: 'yyyy' }}</span>
             </time>
-            <strong>{{ label?.name ?? item.program.title }}</strong>
-            @if (label) {
-              <span class="event__topic">{{ label.topic }}</span>
+            <strong>{{ topic ? item.program.shortTitle : item.program.title }}</strong>
+            @if (topic) {
+              <span class="event__topic">{{ topic }}</span>
             }
-            <span class="event__location">
-              <uv-icon [name]="item.program.format === 'online' ? 'monitor' : 'map-pin'" />
-              {{ item.edition.location }}
+            <span class="event__facts">
+              <span class="event__location">
+                <uv-icon [name]="item.program.format === 'online' ? 'monitor' : 'map-pin'" />
+                {{ item.edition.location }}
+              </span>
+              <span class="event__price">{{ item.program | coursePrice }}</span>
             </span>
-            <span class="uv-go"><uv-icon name="arrow-up-right" /></span>
+            <span class="uv-go"><uv-icon name="arrow-right" /></span>
           </a>
         </li>
       }

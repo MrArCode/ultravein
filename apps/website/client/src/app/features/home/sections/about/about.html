@@ -24,19 +24,7 @@
         }
       </ol>
 
-      <div class="about__team">
-        <ul class="about__portraits" aria-label="Instruktorzy">
-          @for (member of portraits; track member.name) {
-            <li>
-              <img [ngSrc]="member.photo ?? ''" fill [alt]="member.name" />
-            </li>
-          }
-        </ul>
-        <div class="about__links">
-          <a class="uv-link-arrow" routerLink="/zespol">Poznaj zespół</a>
-          <a class="uv-link-arrow" routerLink="/o-nas">Więcej o nas</a>
-        </div>
-      </div>
+      <a class="uv-link-arrow about__more" routerLink="/o-nas">Więcej o nas</a>
     </div>
   </div>
 </section>

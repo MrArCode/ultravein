@@ -1,0 +1,28 @@
+<section class="uv-section uv-section--alt" aria-labelledby="instructors-title">
+  <div class="uv-container">
+    <div class="instructors__header">
+      <div>
+        <p class="uv-eyebrow">Instruktorzy</p>
+        <h2 id="instructors-title">Uczą Cię praktycy</h2>
+      </div>
+      <a class="uv-link-arrow" routerLink="/zespol">Poznaj cały zespół</a>
+    </div>
+
+    <ul class="instructors__list">
+      @for (member of members; track member.name) {
+        <li>
+          <div class="instructors__photo">
+            <img
+              [ngSrc]="member.photo ?? ''"
+              fill
+              sizes="(max-width: 860px) 50vw, 25vw"
+              [alt]="member.name"
+            />
+          </div>
+          <h3>{{ member.name }}</h3>
+          <p>{{ member.headline }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

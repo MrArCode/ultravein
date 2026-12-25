@@ -1,5 +1,5 @@
-<section class="trust" aria-label="UltraVein w liczbach">
-  <ul class="uv-container trust__list">
+<section class="uv-container trust" aria-label="UltraVein w liczbach">
+  <ul class="trust__list">
     @for (fact of facts; track fact.value) {
       <li class="trust__item">
         <span class="trust__value">{{ fact.value }}</span>
@@ -7,4 +7,11 @@
       </li>
     }
   </ul>
+  <p class="trust__partner">
+    <span
+      >Naszym partnerem jest <strong>CLINSPEC&nbsp;Solutions</strong>, amerykańska firma
+      specjalizująca się w edukacji w zakresie dostępu naczyniowego.</span
+    >
+    <a class="uv-link-arrow" routerLink="/o-nas" fragment="wspolpraca">Z kim pracujemy</a>
+  </p>
 </section>

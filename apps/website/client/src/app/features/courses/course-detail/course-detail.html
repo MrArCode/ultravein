@@ -8,7 +8,7 @@
     [compactTitle]="true"
   >
     <div class="detail__actions">
-      <a class="uv-button uv-button--primary" routerLink="." fragment="zapisy">
+      <a class="uv-button uv-button--primary uv-button--lg" routerLink="." fragment="zapisy">
         {{ course.format === 'in-house' ? 'Warunki szkolenia' : 'Szczegóły i zapisy' }}
         <uv-icon name="arrow-right" />
       </a>
@@ -154,11 +154,9 @@
         </dl>
 
         <p class="facts__price">
+          {{ course | coursePrice }}
           @if (course.pricePln !== null) {
-            {{ course.pricePln | currency: 'PLN' : 'symbol-narrow' : '1.0-0' }}
             <span class="facts__sub">za osobę</span>
-          } @else {
-            {{ course.priceNote }}
           }
         </p>
 
@@ -198,7 +196,9 @@
 } @else {
   <uv-page-header eyebrow="Błąd 404" title="Nie znaleziono kursu" [lead]="notFoundDescription">
     <div class="detail__actions">
-      <a class="uv-button uv-button--primary" routerLink="/kursy">Zobacz wszystkie kursy</a>
+      <a class="uv-button uv-button--primary uv-button--lg" routerLink="/kursy">
+        Zobacz wszystkie kursy
+      </a>
     </div>
   </uv-page-header>
 }

@@ -44,6 +44,25 @@ describe('CoursesService', () => {
     expect(program).toBeUndefined();
   });
 
+  it('getProgramsByFormat_WhenSomeCoursesHaveDates_PutsTheNearestFirst', () => {
+    // arrange
+    clock.date = '2026-12-25';
+
+    // act
+    const names: string[] = service
+      .getProgramsByFormat('stationary')
+      .map((program: CourseProgram) => program.shortTitle);
+
+    // assert
+    expect(names).toEqual([
+      'IV PRO',
+      'Central Line Care',
+      'Ratować czy usuwać?',
+      'Kaniulacja pod kontrolą USG',
+      'Obsługa dostępów naczyniowych',
+    ]);
+  });
+
   it('getAgenda_WhenAllEditionsAreAhead_ReturnsEditionsJoinedWithCoursesInDateOrder', () => {
     // arrange
     const expectedOrder: string[] = [
@@ -113,7 +132,8 @@ describe('CoursesService', () => {
     const filtered: readonly CourseProgram[] = service.getProgramsByFormat(null);
 
     // assert
-    expect(filtered).toEqual(all);
+    expect(filtered).toHaveLength(all.length);
+    expect(filtered).toEqual(expect.arrayContaining([...all]));
   });
 
   it('getProgramsAwaitingDate_WhenCalled_ExcludesScheduledAndInHouseCourses', () => {

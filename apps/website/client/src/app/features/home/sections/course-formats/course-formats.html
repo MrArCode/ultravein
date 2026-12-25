@@ -3,13 +3,16 @@
     <h2 id="formats-title">Wybierz sposób nauki</h2>
     <ul class="formats">
       @for (offer of offers; track offer.title) {
-        <li class="format">
-          <img
-            [ngSrc]="offer.image"
-            [alt]="offer.imageAlt"
-            fill
-            sizes="(max-width: 760px) 100vw, 33vw"
-          />
+        <li class="format uv-clickable">
+          <div class="format__photo">
+            <img
+              [ngSrc]="offer.image"
+              [alt]="offer.imageAlt"
+              [style.object-position]="offer.imageFocus"
+              fill
+              sizes="(max-width: 760px) 100vw, 33vw"
+            />
+          </div>
           <h3>
             <a
               class="uv-cover-link"
@@ -18,10 +21,19 @@
               >{{ offer.title }}</a
             >
           </h3>
-          <p>{{ offer.description }}</p>
+          <div>
+            <p>{{ offer.description }}</p>
+            <ul class="format__courses" [attr.aria-label]="offer.title">
+              @for (course of offer.courses; track course.slug) {
+                <li>
+                  <a [routerLink]="['/kursy', course.slug]">{{ course.shortTitle }}</a>
+                </li>
+              }
+            </ul>
+          </div>
           <div class="format__footer">
             {{ offer.priceNote }}
-            <span class="uv-go"><uv-icon name="arrow-up-right" /></span>
+            <span class="uv-go"><uv-icon name="arrow-right" /></span>
           </div>
         </li>
       }

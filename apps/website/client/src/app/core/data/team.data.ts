@@ -5,6 +5,7 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
   {
     name: 'Artur Szymczak',
     role: 'Prezes Zarządu',
+    headline: 'Ratownik medyczny, magister pielęgniarstwa',
     credentials:
       'Były żołnierz, ratownik medyczny, magister pielęgniarstwa, specjalista w dziedzinie pielęgniarstwa anestezjologicznego i intensywnej opieki',
     bio: null,
@@ -17,6 +18,7 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
   {
     name: 'Maciej Latos',
     role: 'Członek Zarządu',
+    headline: 'Dr n. med. i n. o zdr., certyfikat\u00a0VA-BC™',
     credentials:
       'Dr n. med. i n. o zdr., magister pielęgniarstwa, specjalista pielęgniarstwa anestezjologicznego i intensywnej opieki, Vascular Access Board Certified (VA-BC™)',
     bio: 'Członek Infusion Nurses Society, Association for Vascular Access oraz Global Vascular Access Network (GloVANet/WoCoVA). Przewodniczący Grupy Roboczej „Bezpieczny Dostęp Naczyniowy” Rady Ekspertów Koalicji na Rzecz Bezpieczeństwa Szpitali. Redaktor czasopisma European Journal of Infusion Nursing.',
@@ -29,6 +31,7 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
   {
     name: 'Marceli Solecki',
     role: 'Członek Zarządu',
+    headline: 'Magister pielęgniarstwa, ratownik medyczny',
     credentials:
       'Magister pielęgniarstwa, ratownik medyczny, specjalista w dziedzinie pielęgniarstwa anestezjologicznego i intensywnej opieki',
     bio: null,
@@ -41,6 +44,7 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
   {
     name: 'Gabriela Świętochowska-Tauz',
     role: 'Instruktor',
+    headline: 'Specjalistka pielęgniarstwa anestezjologicznego i intensywnej opieki',
     credentials:
       'Magister pielęgniarstwa, specjalista w dziedzinie pielęgniarstwa anestezjologicznego i intensywnej opieki',
     bio: null,

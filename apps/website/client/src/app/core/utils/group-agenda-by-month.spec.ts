@@ -4,6 +4,7 @@ import { AgendaMonthGroup, groupAgendaByMonth } from './group-agenda-by-month';
 const PROGRAM: CourseProgram = {
   slug: 'test-course',
   title: 'Test course',
+  shortTitle: 'Test',
   format: 'online',
   summary: '',
   description: [],
@@ -23,7 +24,7 @@ const PROGRAM: CourseProgram = {
 
 function item(id: string, date: string): AgendaItem {
   return {
-    edition: { id, courseSlug: PROGRAM.slug, date, timeRange: '9:00–12:00', location: 'On-line' },
+    edition: { id, courseSlug: PROGRAM.slug, date, timeRange: '9:00–12:00', location: 'Online' },
     program: PROGRAM,
   };
 }

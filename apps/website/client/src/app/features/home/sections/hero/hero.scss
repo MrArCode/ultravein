@@ -3,7 +3,7 @@
 .hero {
   position: relative;
   isolation: isolate;
-  background: var(--uv-home-navy);
+  background: var(--uv-color-navy);
   color: #fff;
   padding-top: var(--uv-header-height);
 
@@ -23,20 +23,19 @@
   }
 
   :focus-visible {
-    outline-color: var(--uv-home-sky);
+    outline-color: var(--uv-color-sky);
   }
 }
 
 .hero__visual {
   position: absolute;
   inset: 0 0 0 auto;
-  width: 65%;
+  width: min(65%, 75rem);
   z-index: -2;
   mask-image: linear-gradient(90deg, transparent, #0002 18%, #000b 43%, #000 59%);
 
   img {
     object-fit: cover;
-    object-position: center 49%;
   }
 }
 
@@ -55,24 +54,20 @@
 
 h1 {
   margin-block: clamp(1rem, 1.65vw, 1.5rem);
+  @include workshop.display-title(var(--uv-title-3xl));
   color: #fff;
-  font-size: clamp(2.5rem, 5.82vw, 4.875rem);
-  font-weight: 540;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
 
   span {
     display: block;
-    color: var(--uv-home-sky);
+    color: var(--uv-color-sky);
   }
 }
 
 .hero__lead {
   max-width: clamp(20rem, 42vw, 29rem);
-  color: #e0e9fa;
-  font-size: clamp(0.9375rem, 1.56vw, 1.125rem);
+  color: var(--uv-color-on-dark);
+  font-size: var(--uv-text-lead);
   line-height: 1.52;
-  text-wrap: pretty;
 }
 
 .hero__actions {
@@ -81,28 +76,20 @@ h1 {
   flex-wrap: wrap;
   gap: 1rem clamp(1.25rem, 3vw, 2.5rem);
   margin-top: clamp(1.5rem, 2.9vw, 2.5rem);
-
-  .uv-button {
-    min-height: clamp(48px, 5.1vw, 56px);
-    gap: 1.45em;
-    padding-inline: 1.6em;
-    font-size: clamp(0.875rem, 1.5vw, 1rem);
-  }
-
-  uv-icon {
-    font-size: 1.5em;
-  }
 }
 
-.hero__map {
+.hero__secondary {
   display: inline-flex;
   align-items: center;
-  gap: min(0.6em, 1.3vw);
+  gap: 0.5rem;
   min-height: 44px;
   color: #fff;
-  font-size: clamp(0.875rem, 1.36vw, 1rem);
   text-decoration: none;
-  font-weight: 560;
+  font-weight: 600;
+
+  uv-icon {
+    font-size: 1.25rem;
+  }
 
   &:hover {
     text-decoration: underline;
@@ -116,6 +103,10 @@ h1 {
   display: flex;
   align-items: center;
   gap: 0.625rem;
+  // A quiet plate keeps the counter readable on every photo.
+  padding: 0.375rem 0.375rem 0.375rem 1.125rem;
+  border-radius: var(--uv-radius-pill);
+  background: rgb(7 23 49 / 70%);
 
   button {
     display: grid;
@@ -125,16 +116,19 @@ h1 {
     border-radius: 50%;
     border: 1px solid rgb(255 255 255 / 55%);
     color: #fff;
-    background: #07173147;
+    background: transparent;
     cursor: pointer;
     font-size: 1.375rem;
     transition:
       background-color 0.15s ease,
       color 0.15s ease;
 
-    &:hover {
-      background: #fff;
-      color: var(--uv-home-navy);
+    // Without this condition a tapped arrow stays white on phones.
+    @media (hover: hover) {
+      &:hover {
+        background: #fff;
+        color: var(--uv-color-navy);
+      }
     }
 
     &:first-of-type uv-icon {
@@ -148,7 +142,7 @@ h1 {
   align-items: center;
   gap: 0.75rem;
   margin-right: 0.5rem;
-  font-size: 0.8125rem;
+  font-size: var(--uv-text-xs);
   font-variant-numeric: tabular-nums;
 
   b {
@@ -173,15 +167,20 @@ h1 {
   .hero__counter {
     display: none;
   }
+
+  .hero__controls {
+    padding: 0;
+    background: none;
+
+    button {
+      background: rgb(7 23 49 / 70%);
+    }
+  }
 }
 
 @media (max-width: 620px) {
-  .hero {
-    padding-top: 66px;
-
-    &::after {
-      background: linear-gradient(#041128d9, #04112822 27%, transparent 55%);
-    }
+  .hero::after {
+    background: linear-gradient(#041128d9, #04112822 27%, transparent 55%);
   }
 
   .hero__visual {
@@ -198,34 +197,21 @@ h1 {
     bottom: auto;
     top: 1rem;
   }
+}
 
-  h1 {
-    font-size: clamp(1.875rem, 9.2vw, 3.125rem);
-  }
-
+@media (max-width: 480px) {
   .hero__actions {
-    gap: min(4vw, 1.25rem);
+    gap: 1rem;
 
     .uv-button {
-      padding-inline: 1.1em;
-      gap: 0.6em;
+      gap: 0.5rem;
+      padding-inline: 1.1rem;
+      font-size: var(--uv-text-sm);
     }
   }
 
-  .hero__map,
-  .hero__actions .uv-button {
-    font-size: clamp(0.8125rem, 3.8vw, 0.875rem);
-  }
-}
-
-@media (max-width: 385px) {
-  .hero__actions {
-    gap: 0.625rem;
-  }
-
-  .hero__actions .uv-button {
-    padding-inline: 0.85em;
-    gap: 0.25em;
+  .hero__secondary {
+    font-size: var(--uv-text-sm);
   }
 }
 

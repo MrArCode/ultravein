@@ -47,7 +47,7 @@ describe('CourseDetail', () => {
 
     // assert
     expect(facts.textContent).toContain('7–8 maja 2027');
-    expect(facts.textContent).toContain('piątek, 9:00–14:00, on-line');
+    expect(facts.textContent).toContain('piątek, 9:00–14:00, online');
     expect(facts.textContent).toContain('sobota, 9:00–15:40, Warszawa');
   });
 

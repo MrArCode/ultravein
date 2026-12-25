@@ -38,8 +38,8 @@
 }
 
 .member__name {
-  font-size: clamp(1.625rem, 2.45vw, 2.125rem);
-  line-height: 1.1;
+  font-size: var(--uv-title-lg);
+  line-height: 1.2;
 }
 
 .member__credentials,
@@ -104,7 +104,7 @@
   gap: 0.5rem;
 
   .member__name {
-    font-size: var(--uv-text-xl);
+    font-size: var(--uv-title-md);
   }
 }
 

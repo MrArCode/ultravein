@@ -17,7 +17,7 @@ function createEdition(firstDate: string, lastDate: string | null): CourseEditio
   return {
     ...edition,
     days: [
-      { date: firstDate, timeRange: '9:00–14:00', location: 'on-line' },
+      { date: firstDate, timeRange: '9:00–14:00', location: 'online' },
       { date: lastDate, timeRange: '9:00–15:40', location: 'Warszawa' },
     ],
   };

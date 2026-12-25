@@ -26,13 +26,13 @@ export class App {
         '--uv-header-height',
       );
       const headerHeight: number = Number.parseFloat(token) || HEADER_HEIGHT_FALLBACK_PX;
-      // The home header scrolls away with the hero. Only sticky headers cover the target.
-      const header: HTMLElement | null = document.querySelector('uv-site-header header');
-      scroller.setOffset(() =>
-        header && getComputedStyle(header).position === 'absolute'
-          ? [0, 0]
-          : [0, headerHeight + SCROLL_MARGIN_PX],
-      );
+      scroller.setOffset([0, headerHeight + SCROLL_MARGIN_PX]);
     });
+  }
+
+  /** Moves the focus itself, because "#tresc" alone would lead to the base address, the home page. */
+  protected skipToContent(event: Event, content: HTMLElement): void {
+    event.preventDefault();
+    content.focus();
   }
 }

@@ -23,4 +23,20 @@ describe('App', () => {
     expect(element.querySelector('main#tresc')).not.toBeNull();
     expect(element.querySelector('uv-site-footer')).not.toBeNull();
   });
+
+  it('skipToContent_WhenSkipLinkIsClicked_FocusesTheMainContent', async () => {
+    // arrange
+    const fixture: ComponentFixture<App> = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement as HTMLElement;
+    document.body.append(element);
+
+    // act
+    element.querySelector<HTMLAnchorElement>('.uv-skip-link')?.click();
+    const focused: Element | null = document.activeElement;
+    element.remove();
+
+    // assert
+    expect(focused?.id).toBe('tresc');
+  });
 });

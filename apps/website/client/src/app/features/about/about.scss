@@ -23,6 +23,10 @@
   .story__text {
     grid-column: 1 / -1;
     max-width: 55rem;
+
+    p {
+      max-width: var(--uv-measure);
+    }
   }
 }
 
@@ -37,7 +41,7 @@
   color: var(--uv-color-muted);
 
   h2 {
-    font-size: var(--uv-text-2xl);
+    font-size: var(--uv-title-xl);
   }
 }
 
@@ -65,7 +69,7 @@
   border-top: 1px solid var(--uv-color-line);
 
   h3 {
-    font-size: var(--uv-text-xl);
+    font-size: var(--uv-title-md);
   }
 
   p {

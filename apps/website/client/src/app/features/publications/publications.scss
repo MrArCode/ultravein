@@ -7,7 +7,7 @@
   margin-bottom: 1.25rem;
 
   h2 {
-    font-size: var(--uv-text-xl);
+    font-size: var(--uv-title-md);
   }
 
   p {
@@ -39,10 +39,10 @@
 
 .year__title {
   color: var(--uv-color-blue);
-  font-size: var(--uv-text-2xl);
+  font-size: var(--uv-title-xl);
   font-weight: 500;
+  letter-spacing: 0;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
 }
 
 .year__list {
@@ -57,6 +57,8 @@
 .year__item {
   padding-left: 0.7rem;
   overflow-wrap: anywhere;
+  // Citations keep their page ranges whole more often with the ordinary wrapping.
+  text-wrap: wrap;
   color: var(--uv-color-text);
 
   &::marker {

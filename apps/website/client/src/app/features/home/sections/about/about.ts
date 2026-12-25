@@ -1,8 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TEAM_MEMBERS } from '../../../../core/data/team.data';
-import { TeamMember } from '../../../../core/models/team-member';
 
 /** A reason to choose UltraVein trainings. */
 interface Highlight {
@@ -31,8 +29,4 @@ export class About {
       description: 'Wspólnie omawiamy, jak stosować zalecenia na oddziale.',
     },
   ];
-
-  protected readonly portraits: readonly TeamMember[] = TEAM_MEMBERS.filter(
-    (member: TeamMember) => member.photo !== null,
-  );
 }

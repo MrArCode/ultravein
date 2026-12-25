@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe, NgOptimizedImage } from '@angular/common';
+import { DatePipe, NgOptimizedImage } from '@angular/common';
 import {
   Component,
   computed,
@@ -24,6 +24,7 @@ import { TeamMember } from '../../../core/models/team-member';
 import { CoursesService } from '../../../core/services/courses.service';
 import { PageMetaService } from '../../../core/services/page-meta.service';
 import { buildNotifyMailto, buildWaitlistMailto } from '../../../core/utils/course-mailto';
+import { CoursePricePipe } from '../../../core/utils/course-price';
 import { EditionDatePipe } from '../../../core/utils/edition-date';
 import { COURSE_FORMAT_ICONS } from '../../../shared/ui/icon/course-format-icons';
 import { Icon, IconName } from '../../../shared/ui/icon/icon';
@@ -52,7 +53,7 @@ const NOT_FOUND_DESCRIPTION: string =
 @Component({
   selector: 'uv-course-detail',
   imports: [
-    CurrencyPipe,
+    CoursePricePipe,
     DatePipe,
     EditionDatePipe,
     Icon,
@@ -130,7 +131,7 @@ function buildCallToAction(program: CourseProgram, availability: CourseAvailabil
     case 'open':
       return {
         label: 'Zapisz się na kurs',
-        hint: 'Zapisy prowadzimy przez formularz zgłoszeniowy. Po wysłaniu zgłoszenia potwierdzimy miejsce e-mailem.',
+        hint: 'Zapisy prowadzimy przez formularz zgłoszeniowy. Po wysłaniu zgłoszenia potwierdzimy miejsce mailowo.',
         href: program.registrationUrl,
         route: program.registrationUrl === null ? '/kontakt' : null,
         fragment: null,

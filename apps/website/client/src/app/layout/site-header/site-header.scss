@@ -6,19 +6,33 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--uv-home-navy);
+  background: var(--uv-color-navy);
   color: #fff;
   font-size: clamp(0.875rem, 1.27vw, 1rem);
 
   :focus-visible {
-    outline-color: var(--uv-home-sky);
+    outline-color: var(--uv-color-sky);
   }
 }
 
-.header--home {
-  position: absolute;
-  inset: 0 0 auto;
+// On the home page the header lies on the hero photo and turns navy once the page is scrolled.
+.header--over-photo {
+  margin-bottom: calc(-1 * var(--uv-header-height));
+}
+
+.header--clear {
   background: transparent;
+}
+
+// Until the scripts can turn it navy, the transparent header scrolls away with the photo.
+.header--still {
+  position: relative;
+}
+
+@media print {
+  .header {
+    position: relative;
+  }
 }
 
 .header__bar {
@@ -38,8 +52,14 @@
   }
 }
 
-.header__logo img {
-  width: clamp(7rem, 16.3vw, 12rem);
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+
+  img {
+    width: clamp(7rem, 16.3vw, 12rem);
+  }
 }
 
 .header__toggle {
@@ -117,7 +137,7 @@
     }
 
     &.is-active {
-      text-decoration-color: #ff514f;
+      text-decoration-color: var(--uv-color-red-on-dark);
       text-decoration-thickness: 2px;
     }
   }
@@ -132,7 +152,7 @@
   border: 1px solid rgb(255 255 255 / 55%);
   border-radius: var(--uv-radius-pill);
   color: #fff;
-  font-weight: 560;
+  font-weight: 600;
   text-decoration: none;
 
   uv-icon {
@@ -141,7 +161,7 @@
 
   &:hover,
   &.is-active {
-    color: var(--uv-home-navy);
+    color: var(--uv-color-navy);
     background: #fff;
   }
 }
@@ -150,20 +170,16 @@
   .header__schedule {
     order: 1;
   }
-
-  .header--home .header__links {
-    gap: clamp(1.25rem, 3vw, 2.75rem);
-  }
 }
 
 @media (max-width: 760px) {
-  .header__bar {
-    min-height: 66px;
+  .header__logo img {
+    width: 9rem;
   }
 
   .header__schedule {
     margin-left: auto;
-    font-size: 0.8125rem;
+    font-size: var(--uv-text-xs);
     padding-inline: 0.85em;
   }
 
@@ -175,11 +191,10 @@
     position: absolute;
     inset: 100% 0 auto;
     display: none;
-    max-height: calc(100dvh - 66px);
+    height: calc(100dvh - var(--uv-header-height));
     overflow: auto;
     padding: 1rem var(--uv-gutter) 1.5rem;
-    background: var(--uv-home-navy);
-    box-shadow: var(--uv-shadow-float);
+    background: var(--uv-color-navy);
   }
 
   .header__nav--open {
@@ -196,5 +211,11 @@
       border-bottom: 1px solid rgb(255 255 255 / 20%);
       font-size: var(--uv-text-lg);
     }
+  }
+}
+
+@media (max-width: 345px) {
+  .header__logo img {
+    width: 7rem;
   }
 }

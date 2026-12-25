@@ -5,10 +5,6 @@
   align-items: center;
   gap: 0.5rem 1.5rem;
 
-  .uv-button {
-    gap: 0.8rem;
-  }
-
   uv-icon {
     transform: rotate(90deg);
   }
@@ -25,7 +21,7 @@
   }
 
   :focus-visible {
-    outline-color: var(--uv-home-sky);
+    outline-color: var(--uv-color-sky);
   }
 }
 
@@ -55,8 +51,8 @@
   gap: 0.9rem;
 
   h2 {
-    font-size: clamp(1.625rem, 2.5vw, 2.125rem);
-    letter-spacing: -0.035em;
+    font-size: var(--uv-title-lg);
+    line-height: 1.2;
     margin-bottom: 0.25rem;
   }
 
@@ -72,7 +68,8 @@
 
 .detail__subheading {
   margin-top: 0.5rem;
-  font-size: 1.2rem;
+  font-size: var(--uv-title-sm);
+  letter-spacing: 0;
 }
 
 .detail__checks,
@@ -215,7 +212,7 @@
 }
 
 .facts__date::first-letter,
-.facts__sub::first-letter {
+.facts__list .facts__sub::first-letter {
   text-transform: uppercase;
 }
 
@@ -240,15 +237,12 @@
   border-top: 1px solid var(--uv-color-line);
   color: var(--uv-color-ink);
   font-family: var(--uv-font-heading);
-  font-size: clamp(1.75rem, 2.6vw, 2.375rem);
-  letter-spacing: -0.035em;
-  font-weight: 600;
+  font-size: var(--uv-title-lg);
+  font-weight: var(--uv-title-weight);
   line-height: 1.1;
-  font-variant-numeric: tabular-nums;
 
   .facts__sub {
     font-family: var(--uv-font-body);
-    letter-spacing: 0;
     margin-top: 0.25rem;
   }
 }

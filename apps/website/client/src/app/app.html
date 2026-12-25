@@ -1,6 +1,6 @@
-<a class="uv-skip-link" href="#tresc">Przejdź do treści</a>
+<a class="uv-skip-link" href="#tresc" (click)="skipToContent($event, content)">Przejdź do treści</a>
 <uv-site-header />
-<main id="tresc">
+<main #content id="tresc" tabindex="-1">
   <router-outlet />
 </main>
 <uv-site-footer />

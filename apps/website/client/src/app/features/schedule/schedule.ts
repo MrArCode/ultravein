@@ -47,7 +47,7 @@ export class Schedule {
   protected readonly filters: readonly FormatFilter[] = [
     { label: 'Wszystkie', param: null, format: null },
     { label: 'Stacjonarne', param: COURSE_FORMAT_PARAMS.stationary, format: 'stationary' },
-    { label: 'On-line', param: COURSE_FORMAT_PARAMS.online, format: 'online' },
+    { label: 'Online', param: COURSE_FORMAT_PARAMS.online, format: 'online' },
   ];
 
   protected readonly activeFilter: Signal<FormatFilter> = computed(() => {
@@ -75,7 +75,7 @@ export class Schedule {
 
   constructor() {
     inject(PageMetaService).setDescription(
-      'Terminy najbliższych kursów UltraVein: szkolenia stacjonarne w Warszawie i kursy on-line na żywo z dostępu naczyniowego i terapii infuzyjnej.',
+      'Terminy najbliższych kursów UltraVein: szkolenia stacjonarne w Warszawie i kursy online na żywo z dostępu naczyniowego i terapii infuzyjnej.',
     );
   }
 }

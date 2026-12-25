@@ -16,7 +16,7 @@ const DESCRIPTION: string = 'Strona o tym adresie nie istnieje albo została prz
       image="images/workshop-ultrasound.webp"
     >
       <div class="actions">
-        <a class="uv-button uv-button--primary" routerLink="/kursy">Zobacz kursy</a>
+        <a class="uv-button uv-button--primary uv-button--lg" routerLink="/kursy">Zobacz kursy</a>
         <a class="home" routerLink="/">Strona główna</a>
       </div>
     </uv-page-header>
@@ -36,7 +36,7 @@ const DESCRIPTION: string = 'Strona o tym adresie nie istnieje albo została prz
     }
 
     :focus-visible {
-      outline-color: var(--uv-home-sky);
+      outline-color: var(--uv-color-sky);
     }
   `,
 })

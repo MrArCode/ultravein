@@ -1,0 +1,28 @@
+section {
+  padding-block: var(--uv-section-space);
+  // Light on purpose: a navy section would merge with the footer right below it.
+  background: var(--uv-color-blue-soft);
+}
+
+// The invitation with the list of cities on the left, the map on the right.
+.training {
+  display: grid;
+  grid-template-areas:
+    'cta map'
+    'cities map';
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: 2.25rem clamp(2rem, 5vw, 5rem);
+}
+
+uv-hospital-cta {
+  grid-area: cta;
+}
+
+@media (max-width: 760px) {
+  .training {
+    grid-template-areas: 'cta' 'map' 'cities';
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.75rem;
+  }
+}

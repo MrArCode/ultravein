@@ -1,3 +1,5 @@
+@use '../../workshop';
+
 .about {
   display: grid;
   grid-template-columns: 0.86fr 1.14fr;
@@ -18,13 +20,13 @@
 .about__content {
   padding-block: 0.25rem;
 
+  // The list starts with a line of its own, so it needs less space than other sections.
   .uv-section-header {
-    margin-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
   }
 
   p:not(.uv-eyebrow) {
     color: var(--uv-color-muted);
-    font-size: clamp(0.9375rem, 1.36vw, 1.0625rem);
     line-height: 1.55;
   }
 }
@@ -38,8 +40,8 @@
   li {
     counter-increment: highlight;
     display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 1.25rem;
+    grid-template-columns: 1.5rem 1fr;
+    column-gap: 1rem;
     padding-block: 0.875rem;
     border-top: 1px solid var(--uv-color-line);
 
@@ -47,55 +49,18 @@
       grid-row: span 2;
       content: counter(highlight, decimal-leading-zero);
       color: var(--uv-color-blue);
-      font-family: var(--uv-font-heading);
-      font-weight: 550;
+      font: 500 1rem/1.55 var(--uv-font-heading);
     }
   }
 
   h3 {
-    font-size: 1.25rem;
-    font-weight: 550;
+    @include workshop.small-title;
     margin-bottom: 0.3rem;
   }
 }
 
-.about__team,
-.about__links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.3rem;
-  font-size: clamp(0.875rem, 1.3vw, 1rem);
-}
-
-.about__team {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--uv-color-line);
-}
-
-.about__portraits {
-  display: flex;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    position: relative;
-    width: 3rem;
-    height: 3rem;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    overflow: hidden;
-  }
-
-  li + li {
-    margin-left: -0.75rem;
-  }
-
-  img {
-    object-fit: cover;
-    object-position: center 30%;
-  }
+.about__more {
+  margin-top: 1rem;
 }
 
 @media (max-width: 760px) {

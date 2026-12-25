@@ -1,3 +1,5 @@
+@use '../../../../styles/workshop';
+
 :host {
   display: block;
   height: 100%;
@@ -22,7 +24,7 @@
   min-height: clamp(14.5rem, 19vw, 17rem);
   gap: 2.5rem;
   border-radius: var(--uv-radius-md) var(--uv-radius-md) 0 0;
-  background: var(--uv-home-navy);
+  background: var(--uv-color-navy);
   padding: clamp(1.125rem, 1.8vw, 1.5rem);
 
   img,
@@ -50,8 +52,8 @@
   display: inline-flex;
   gap: 0.5rem;
   align-items: center;
-  font-size: 0.8125rem;
-  font-weight: 550;
+  font-size: var(--uv-text-xs);
+  font-weight: 600;
   padding: 0.35rem 0.8rem;
   background: #071731db;
   color: white;
@@ -64,10 +66,9 @@
 }
 
 .card__title {
+  @include workshop.title(var(--uv-title-md));
   color: white;
   z-index: 1;
-  font-size: clamp(1.3125rem, 1.85vw, 1.625rem);
-  line-height: 1.16;
   text-wrap: pretty;
 }
 
@@ -81,7 +82,7 @@
 }
 
 .card__summary {
-  font-size: 0.9375rem;
+  font-size: var(--uv-text-md);
   line-height: 1.55;
 }
 
@@ -92,18 +93,11 @@
   gap: 0.75rem;
   padding-top: 1rem;
   border-top: 1px solid var(--uv-color-line);
-
-  .uv-go {
-    width: 2.5rem;
-    height: 2.5rem;
-    font-size: 1.125rem;
-    border-width: 1px;
-  }
 }
 
 .card__status {
-  font-size: 0.8125rem;
-  font-weight: 550;
+  font-size: var(--uv-text-xs);
+  font-weight: 600;
   margin-bottom: 0.25rem;
 }
 
@@ -113,8 +107,7 @@
 
 .card__price {
   color: var(--uv-color-ink);
-  font: 560 1.25rem/1.2 var(--uv-font-heading);
-  letter-spacing: -0.02em;
+  font: var(--uv-title-weight) 1.25rem/1.2 var(--uv-font-heading);
 }
 
 .card::after {

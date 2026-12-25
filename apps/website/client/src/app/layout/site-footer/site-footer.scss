@@ -1,7 +1,11 @@
 .footer {
   padding-top: clamp(3rem, 6vw, 4.5rem);
-  background: var(--uv-color-navy-strong);
+  background: var(--uv-color-navy);
   color: rgb(255 255 255 / 78%);
+
+  :focus-visible {
+    outline-color: var(--uv-color-sky);
+  }
 
   a {
     color: #fff;
@@ -36,6 +40,7 @@
   color: #fff;
   font-size: var(--uv-text-md);
   font-weight: 600;
+  letter-spacing: 0;
 }
 
 .footer__list {
@@ -45,6 +50,10 @@
   padding: 0;
   font-style: normal;
   list-style: none;
+
+  a {
+    justify-self: start;
+  }
 }
 
 .footer__bottom {
@@ -59,7 +68,7 @@
 
 @media (max-width: 860px) {
   .footer__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .footer__brand {
@@ -67,8 +76,39 @@
   }
 }
 
-@media (max-width: 520px) {
+// The two link lists stand side by side, with rows high enough for a thumb.
+@media (max-width: 640px) {
   .footer__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: auto 1fr;
+    gap: 2rem clamp(1.75rem, 14vw, 5rem);
+
+    > div {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .footer__title {
+    margin-bottom: 0.5rem;
+  }
+
+  .footer__list {
+    gap: 0;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-block: 0.5rem;
+      line-height: 1.3;
+    }
+  }
+
+  // Text without the high rows of links starts at the same distance from its title.
+  address.footer__list {
+    padding-top: 0.5625rem;
+  }
+
+  .footer__bottom {
+    margin-top: 2rem;
   }
 }

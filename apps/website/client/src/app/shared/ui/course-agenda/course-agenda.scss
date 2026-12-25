@@ -1,3 +1,5 @@
+@use '../../../../styles/workshop';
+
 :host {
   display: block;
 }
@@ -11,8 +13,7 @@
   align-items: center;
   gap: 1rem;
   color: var(--uv-color-ink);
-  font-size: clamp(1.5rem, 2.45vw, 2rem);
-  letter-spacing: -0.035em;
+  @include workshop.title(var(--uv-title-lg));
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--uv-color-line);
 
@@ -62,8 +63,7 @@
   font-size: 2.75rem;
   font-weight: 500;
   line-height: 0.9;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .row__day--range {
@@ -93,10 +93,8 @@
 .row__title {
   color: var(--uv-color-ink);
   font-family: var(--uv-font-heading);
-  font-size: var(--uv-text-xl);
-  font-weight: 550;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
+  @include workshop.title(var(--uv-title-md));
+  font-weight: var(--uv-title-weight);
 }
 
 .row__meta {
@@ -128,19 +126,14 @@
   grid-area: price;
   color: var(--uv-color-ink);
   font-family: var(--uv-font-heading);
-  font-size: var(--uv-text-xl);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-size: var(--uv-title-md);
+  font-weight: var(--uv-title-weight);
   white-space: nowrap;
 }
 
 .row__go {
   grid-area: go;
   justify-self: end;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-width: 1px;
-  font-size: 1.125rem;
 }
 
 @media (max-width: 760px) {
@@ -154,7 +147,8 @@
   }
 
   .row__title {
-    font-size: 1.125rem;
+    font-size: var(--uv-title-sm);
+    letter-spacing: 0;
   }
 
   .row__date {
@@ -169,6 +163,10 @@
     font-size: 1.5rem;
   }
 
+  .row__price {
+    white-space: normal;
+  }
+
   // Full weekday names such as "poniedziałek" do not fit the narrow date column.
   .row__weekday--long {
     display: none;
@@ -176,10 +174,5 @@
 
   .row__weekday--short {
     display: block;
-  }
-
-  .row__go {
-    width: 2.5rem;
-    height: 2.5rem;
   }
 }

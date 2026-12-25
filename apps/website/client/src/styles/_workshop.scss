@@ -1,22 +1,44 @@
-@mixin eyebrow($line: #ff514f) {
+// Shared text styles. The sizes come from the tokens, so every title of one role looks the same.
+
+@mixin eyebrow($line: var(--uv-color-red-on-dark)) {
   display: flex;
   align-items: center;
   gap: 1em;
-  font-size: clamp(0.6875rem, 1.1vw, 0.8125rem);
-  font-weight: 560;
-  letter-spacing: 0.15em;
+  font-size: var(--uv-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
   text-transform: uppercase;
 
   &::before {
     content: '';
+    flex: none;
     width: 1.875rem;
     height: 3px;
     background: $line;
   }
 }
 
+@mixin display-title($size) {
+  font-size: $size;
+  letter-spacing: var(--uv-tracking-display);
+  line-height: 1.05;
+}
+
 @mixin section-title {
-  font-size: var(--uv-text-2xl);
-  font-weight: 570;
-  letter-spacing: -0.035em;
+  font-size: var(--uv-title-xl);
+  letter-spacing: var(--uv-tracking-display);
+  line-height: 1.15;
+}
+
+@mixin title($size) {
+  font-size: $size;
+  letter-spacing: var(--uv-tracking-title);
+  line-height: 1.2;
+}
+
+@mixin small-title {
+  font-size: var(--uv-title-sm);
+  letter-spacing: 0;
+  line-height: 1.25;
 }

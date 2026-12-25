@@ -32,7 +32,7 @@ export class CourseCatalog {
   protected readonly filters: readonly FormatFilter[] = [
     { label: 'Wszystkie', param: null },
     { label: 'Stacjonarne', param: COURSE_FORMAT_PARAMS.stationary },
-    { label: 'On-line', param: COURSE_FORMAT_PARAMS.online },
+    { label: 'Online', param: COURSE_FORMAT_PARAMS.online },
     { label: 'W placówce', param: COURSE_FORMAT_PARAMS['in-house'] },
   ];
 
@@ -52,7 +52,7 @@ export class CourseCatalog {
 
   constructor() {
     inject(PageMetaService).setDescription(
-      'Katalog kursów UltraVein: kaniulacja pod kontrolą USG, cewniki pośrednie, dostępy centralne, porty naczyniowe i postępowanie w powikłaniach. Stacjonarnie, on-line i w placówkach.',
+      'Katalog kursów UltraVein: kaniulacja pod kontrolą USG, cewniki pośrednie, dostępy centralne, porty naczyniowe i postępowanie w powikłaniach. Stacjonarnie, online i w placówkach.',
     );
   }
 }

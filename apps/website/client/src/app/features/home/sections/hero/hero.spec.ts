@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { Hero } from './hero';
 
 describe('Hero', () => {
-  it('render_WhenChoosingTraining_LinksToCoursesAndTheWorkshopMap', async () => {
+  it('render_WhenChoosingTraining_LinksToCoursesAndHospitalOffer', async () => {
     // arrange
     TestBed.configureTestingModule({ imports: [Hero], providers: [provideRouter([])] });
 
@@ -14,7 +14,7 @@ describe('Hero', () => {
 
     // assert
     expect(element.querySelector('a[href="/kursy"]')).not.toBeNull();
-    expect(element.querySelector('a[href="/#mapa"]')?.textContent).toContain('Gdzie szkoliliśmy');
+    expect(element.querySelector('a[href="/dla-placowek"]')).not.toBeNull();
   });
 
   it('changePhoto_WhenMovingAcrossBothEnds_WrapsAndUpdatesAlternativeText', async () => {
@@ -35,9 +35,9 @@ describe('Hero', () => {
     await fixture.whenStable();
 
     // assert
-    expect(lastPhoto).toContain('workshop-vr.webp');
-    expect(lastDescription).toContain('symulatorem');
-    expect(image.src).toContain('hero-cannulation.webp');
+    expect(lastPhoto).toContain('workshop-vr-goggles.webp');
+    expect(lastDescription).toContain('goglach VR');
+    expect(image.src).toContain('workshop-room.webp');
     expect(image.alt).not.toBe(lastDescription);
   });
 });

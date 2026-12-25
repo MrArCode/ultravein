@@ -1,72 +1,62 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { WORKSHOP_LOCATIONS, WorkshopLocation } from '../../../../core/data/workshops.data';
 import { WorkshopMap } from './workshop-map';
 
 describe('WorkshopMap', () => {
-  let fixture: ComponentFixture<WorkshopMap>;
-  let element: HTMLElement;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [WorkshopMap],
-      providers: [provideRouter([])],
-    }).compileComponents();
-    fixture = TestBed.createComponent(WorkshopMap);
+  async function render(): Promise<HTMLElement> {
+    const fixture: ComponentFixture<WorkshopMap> = TestBed.createComponent(WorkshopMap);
     await fixture.whenStable();
-    element = fixture.nativeElement as HTMLElement;
-  });
+    return fixture.nativeElement as HTMLElement;
+  }
 
-  it('selectCity_WhenWarsawIsChosen_ShowsTheCourseProgram', async () => {
+  it('render_WhenLocationsAreKnown_ShowsEachOnTheMapAndInTheList', async () => {
     // arrange
-    const markers: HTMLButtonElement[] = Array.from(element.querySelectorAll('.marker'));
-    const warsaw: HTMLButtonElement = markers.find((marker: HTMLButtonElement) =>
-      marker.textContent.includes('Warszawa'),
-    )!;
+    const cities: string[] = WORKSHOP_LOCATIONS.map((place: WorkshopLocation) => place.city);
 
     // act
-    warsaw.click();
-    await fixture.whenStable();
+    const element: HTMLElement = await render();
+    const pins: string[] = Array.from(
+      element.querySelectorAll('.map__name'),
+      (name: Element) => name.textContent,
+    );
+    const rows: string[] = Array.from(
+      element.querySelectorAll('.places strong'),
+      (name: Element) => name.textContent,
+    );
 
     // assert
-    expect(element.querySelectorAll('[aria-pressed="true"]')).toHaveLength(1);
-    expect(warsaw.getAttribute('aria-pressed')).toBe('true');
-    expect(element.querySelector('h3')?.textContent).toContain('Warszawa');
-    expect(element.querySelector('#workshop-details a')?.getAttribute('href')).toBe(
-      '/kursy/ratowac-czy-usuwac',
-    );
+    expect(pins).toEqual(cities);
+    expect(rows).toEqual(cities);
   });
 
-  it('changeLocation_WhenMovingPastTheLastCity_WrapsToTheKrosnoReport', async () => {
+  it('render_WhenLocationsAreProjected_PlacesPinsByGeography', async () => {
     // arrange
-    const controls: NodeListOf<HTMLButtonElement> = element.querySelectorAll('.controls button');
-    element.querySelector<HTMLButtonElement>('.marker:last-child')?.click();
-    await fixture.whenStable();
+    const cities: string[] = ['Jelenia Góra', 'Warszawa', 'Krosno'];
 
     // act
-    controls[1].click();
-    await fixture.whenStable();
+    const element: HTMLElement = await render();
+    const pins: HTMLElement[] = Array.from(element.querySelectorAll<HTMLElement>('.map__pin'));
+    const [jeleniaGora, warszawa, krosno]: CSSStyleDeclaration[] = cities.map(
+      (city: string) => pins.find((pin: HTMLElement) => pin.textContent.includes(city))!.style,
+    );
 
     // assert
-    expect(element.querySelector('.marker')?.getAttribute('aria-pressed')).toBe('true');
-    expect(element.querySelector('h3')?.textContent).toContain('Krosno');
-    expect(element.querySelector('h4')?.textContent).toContain('USG');
-    expect(element.querySelector<HTMLAnchorElement>('#workshop-details a')?.hostname).toBe(
-      'pans.krosno.pl',
-    );
+    expect(parseFloat(jeleniaGora.left)).toBeLessThan(parseFloat(warszawa.left));
+    expect(parseFloat(warszawa.left)).toBeLessThan(parseFloat(krosno.left));
+    expect(parseFloat(warszawa.top)).toBeLessThan(parseFloat(jeleniaGora.top));
+    expect(parseFloat(jeleniaGora.top)).toBeLessThan(parseFloat(krosno.top));
   });
 
-  it('changeLocation_WhenMovingBeforeTheFirstCity_IdentifiesThePreviewLocation', async () => {
+  it('render_WhenLocationHasNoReport_OmitsTheLink', async () => {
     // arrange
-    const previous: HTMLButtonElement | null = element.querySelector('.controls button');
+    const reported: number = WORKSHOP_LOCATIONS.filter(
+      (place: WorkshopLocation) => place.reportUrl !== null,
+    ).length;
 
     // act
-    previous?.click();
-    await fixture.whenStable();
+    const element: HTMLElement = await render();
 
     // assert
-    expect(element.querySelector('.marker:last-child')?.getAttribute('aria-pressed')).toBe('true');
-    expect(element.querySelector('#workshop-details')?.textContent).toContain(
-      'Przykładowa lokalizacja',
-    );
+    expect(element.querySelectorAll('.places a')).toHaveLength(reported);
   });
 });

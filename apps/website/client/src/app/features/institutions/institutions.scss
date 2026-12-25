@@ -1,9 +1,8 @@
 .programs__cta {
   margin-top: 1.75rem;
-  gap: 1rem;
 
   &:focus-visible {
-    outline-color: var(--uv-home-sky);
+    outline-color: var(--uv-color-sky);
   }
 }
 
@@ -33,7 +32,7 @@
   align-content: start;
 
   h3 {
-    font-size: var(--uv-text-xl);
+    font-size: var(--uv-title-md);
   }
 
   p {
@@ -44,8 +43,8 @@
 .step__number {
   margin-bottom: 0.375rem;
   color: var(--uv-color-blue);
-  font: 520 clamp(2.125rem, 3.5vw, 3rem)/1 var(--uv-font-heading);
-  letter-spacing: -0.035em;
+  font: 500 var(--uv-title-xl) / 1 var(--uv-font-heading);
+  letter-spacing: var(--uv-tracking-display);
 }
 
 .inquiry {
@@ -71,7 +70,7 @@
 
   a {
     color: var(--uv-color-ink);
-    font: 550 clamp(1.125rem, 1.7vw, 1.375rem)/1.3 var(--uv-font-heading);
+    font: var(--uv-title-weight) var(--uv-title-md) / 1.3 var(--uv-font-heading);
     text-decoration: none;
 
     &:hover {

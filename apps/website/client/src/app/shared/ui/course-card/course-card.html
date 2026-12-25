@@ -26,14 +26,10 @@
           {{ availabilityLabels[availability()] }}
         </p>
         <p class="card__price">
-          @if (item.pricePln !== null) {
-            {{ item.pricePln | currency: 'PLN' : 'symbol-narrow' : '1.0-0' }}
-          } @else {
-            {{ item.priceNote }}
-          }
+          {{ item | coursePrice }}
         </p>
       </div>
-      <span class="uv-go" aria-hidden="true"><uv-icon name="arrow-up-right" /></span>
+      <span class="uv-go" aria-hidden="true"><uv-icon name="arrow-right" /></span>
     </div>
   </div>
 </a>

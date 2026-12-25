@@ -1,7 +1,10 @@
 <header
   class="header"
-  [class.header--home]="isHome()"
+  [class.header--over-photo]="isHome()"
+  [class.header--clear]="isHome() && !scrolled() && !menuOpen()"
+  [class.header--still]="isHome() && !interactive()"
   (keydown.escape)="closeMenu(); toggle.focus()"
+  (focusout)="closeMenuOnLeave($event)"
 >
   <div class="uv-container header__bar">
     <a
@@ -46,7 +49,7 @@
     >
       <ul class="header__links">
         @for (item of navItems; track item.path) {
-          <li [hidden]="isHome() && item.path === '/o-nas'">
+          <li>
             <a
               [routerLink]="item.path"
               routerLinkActive="is-active"

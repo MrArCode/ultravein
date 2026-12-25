@@ -2,49 +2,78 @@
 // Colors are derived from the UltraVein logo (blue "V", red arcs, black ring).
 
 :root {
-  // Brand colors.
+  // Brand colors. There is one navy: header, photo banners, cards and footer share it.
   --uv-color-blue: #2555b2;
   --uv-color-blue-strong: #173f91;
   --uv-color-blue-soft: #e8eef8;
-  --uv-color-navy: #1e3153;
-  --uv-color-navy-strong: #14233d;
+  --uv-color-navy: #071731;
   --uv-color-red: #d82724;
   --uv-color-red-strong: #b8150e;
-  --uv-color-red-soft: #fdecea;
+
+  // Colors used on navy only.
+  --uv-color-sky: #a1c9ff;
+  --uv-color-on-dark: #e0e9fa;
+  --uv-color-red-on-dark: #ff514f;
 
   // Neutrals with a slight blue bias.
   --uv-color-ink: #101e35;
   --uv-color-text: #2b3850;
   --uv-color-muted: #4a5c75;
   --uv-color-line: #dbe3ef;
+  --uv-color-field-line: #7488a6;
   --uv-color-surface: #ffffff;
   --uv-color-surface-alt: #f3f6fb;
 
-  // Typography.
+  // Typography: text is set in Inter, titles and numbers in Outfit.
   --uv-font-heading: 'Outfit Variable', 'Segoe UI', system-ui, sans-serif;
   --uv-font-body: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --uv-text-xs: 0.8125rem;
   --uv-text-sm: 0.875rem;
   --uv-text-md: 1rem;
+  --uv-text-caption: clamp(0.875rem, 0.8rem + 0.3vw, 1rem);
   --uv-text-lg: 1.125rem;
-  --uv-text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --uv-text-2xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
-  --uv-text-3xl: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  --uv-text-lead: clamp(1rem, 0.85rem + 0.5vw, 1.125rem);
 
-  // Shapes and depth. Surfaces are flat with a hairline border;
-  // the shadow is reserved for floating elements such as the mobile menu.
+  --uv-title-sm: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --uv-title-md: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --uv-title-lg: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --uv-title-xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --uv-title-2xl: clamp(2.125rem, 3.65vw, 3.25rem);
+  --uv-title-3xl: clamp(2.5rem, 5.2vw, 4.5rem);
+  --uv-title-weight: 560;
+
+  // Outfit has narrow word spaces: only large titles can be set tighter. Titles of 20px
+  // and less, prices, dates and phone numbers keep the normal spacing.
+  --uv-tracking-display: -0.02em;
+  --uv-tracking-title: -0.01em;
+
+  // Longest comfortable line of running text.
+  --uv-measure: 42rem;
+
+  // Shapes. Surfaces are flat with a hairline border, without shadows.
   --uv-radius-sm: 6px;
   --uv-radius-md: 12px;
   --uv-radius-lg: 20px;
   --uv-radius-pill: 999px;
-  --uv-shadow-float: 0 1px 2px rgb(19 32 58 / 6%), 0 10px 28px rgb(19 32 58 / 10%);
 
   // Layout.
   --uv-container: 1200px;
   --uv-gutter: max(1.25rem, 5.25vw);
   --uv-section-space: clamp(3rem, 5.5vw, 5rem);
   --uv-header-height: 76px;
+}
 
-  // Workshop theme used by the navigation, page banners and map.
-  --uv-home-navy: #071731;
-  --uv-home-sky: #a1c9ff;
+@media (max-width: 760px) {
+  :root {
+    --uv-header-height: 66px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --uv-title-xl: clamp(1.5rem, 6.95vw, 1.75rem);
+    --uv-title-2xl: clamp(1.75rem, 7.2vw, 2rem);
+    --uv-title-3xl: clamp(2rem, 8.5vw, 2.5rem);
+  }
 }

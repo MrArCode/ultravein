@@ -12,7 +12,7 @@
       <h2 class="footer__title">Kontakt</h2>
       <address class="footer__list">
         <span>{{ company.name }}</span>
-        <span>{{ company.street }}, {{ company.city }}</span>
+        <span>{{ company.street }}<br />{{ company.city }}</span>
         <a [href]="company.phoneHref">{{ company.phone }}</a>
         <a href="mailto:{{ company.email }}">{{ company.email }}</a>
       </address>
@@ -37,8 +37,16 @@
             <a [routerLink]="item.path">{{ item.label }}</a>
           </li>
         }
-        <li><a [href]="company.facebookUrl" target="_blank" rel="noopener">Facebook</a></li>
-        <li><a [href]="company.instagramUrl" target="_blank" rel="noopener">Instagram</a></li>
+        <li>
+          <a [href]="company.facebookUrl" target="_blank" rel="noopener"
+            >Facebook<span class="uv-visually-hidden"> (otwiera się w nowej karcie)</span></a
+          >
+        </li>
+        <li>
+          <a [href]="company.instagramUrl" target="_blank" rel="noopener"
+            >Instagram<span class="uv-visually-hidden"> (otwiera się w nowej karcie)</span></a
+          >
+        </li>
       </ul>
     </nav>
   </div>

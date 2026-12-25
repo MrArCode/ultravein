@@ -3,6 +3,7 @@
     <img
       [ngSrc]="photos[index()].src"
       [alt]="photos[index()].alt"
+      [style.object-position]="photos[index()].focus"
       fill
       priority
       sizes="(max-width: 620px) 100vw, 65vw"
@@ -17,11 +18,11 @@
       cewników.
     </p>
     <div class="hero__actions">
-      <a class="uv-button uv-button--primary" routerLink="/kursy">
+      <a class="uv-button uv-button--primary uv-button--lg" routerLink="/kursy">
         Wybierz kurs <uv-icon name="arrow-right" />
       </a>
-      <a class="hero__map" routerLink="/" fragment="mapa">
-        <uv-icon name="map-pin" /> Gdzie szkoliliśmy
+      <a class="hero__secondary" routerLink="/dla-placowek">
+        <uv-icon name="building" /> Dla placówek
       </a>
     </div>
 

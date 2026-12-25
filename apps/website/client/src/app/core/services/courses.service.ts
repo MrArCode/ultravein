@@ -23,10 +23,13 @@ export class CoursesService {
     return this.programs.find((program: CourseProgram) => program.slug === slug);
   }
 
+  /** Courses of a format: first those with a date, the nearest one on top, then the others. */
   getProgramsByFormat(format: CourseFormatFilter | null): readonly CourseProgram[] {
-    return this.programs.filter((program: CourseProgram) =>
-      matchesCourseFormat(program.format, format),
-    );
+    const nextDate: (program: CourseProgram) => string = (program: CourseProgram): string =>
+      this.getEditionsOf(program.slug)[0]?.date ?? '9999';
+    return this.programs
+      .filter((program: CourseProgram) => matchesCourseFormat(program.format, format))
+      .sort((a: CourseProgram, b: CourseProgram) => nextDate(a).localeCompare(nextDate(b)));
   }
 
   /** Editions that are not over yet, joined with their courses, earliest first. */

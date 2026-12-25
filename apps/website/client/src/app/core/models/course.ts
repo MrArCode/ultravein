@@ -14,9 +14,11 @@ export interface ProgramSection {
 export interface CourseProgram {
   readonly slug: string;
   readonly title: string;
+  /** Compact name for lists where the full title does not fit. */
+  readonly shortTitle: string;
+  /** Explains the short title in the list of the nearest courses; without it the full title is shown. */
+  readonly topic?: string;
   readonly format: CourseFormat;
-  /** Compact title and topic for a single-line calendar entry. */
-  readonly agendaLabel?: { readonly name: string; readonly topic: string };
   /** One or two sentences shown on cards and in page headers. */
   readonly summary: string;
   readonly description: readonly string[];
@@ -73,7 +75,7 @@ export interface AgendaItem {
 /** Human-readable labels for course formats. */
 export const COURSE_FORMAT_LABELS: Readonly<Record<CourseFormat, string>> = {
   stationary: 'Stacjonarnie',
-  online: 'On-line na żywo',
+  online: 'Online na żywo',
   hybrid: 'Hybrydowo',
   'in-house': 'W placówce',
 };
@@ -81,8 +83,8 @@ export const COURSE_FORMAT_LABELS: Readonly<Record<CourseFormat, string>> = {
 /** Where a course takes place when it has no scheduled edition. */
 export const COURSE_PLACE_LABELS: Readonly<Record<CourseFormat, string>> = {
   stationary: 'Warszawa',
-  online: 'On-line na żywo',
-  hybrid: 'On-line i Warszawa',
+  online: 'Online na żywo',
+  hybrid: 'Online i Warszawa',
   'in-house': 'W Twojej placówce',
 };
 

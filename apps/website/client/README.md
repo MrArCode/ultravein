@@ -26,7 +26,7 @@ The prerendered static site is written to `dist/ultravein-website/browser/` and 
 
 | Path | Page |
 | --- | --- |
-| `/` | Home: hero, facts, nearest course editions, course formats, short about, call to action for institutions |
+| `/` | Home: hero, nearest course editions, course formats, teaching approach, instructors, facts and partner, trainings for institutions |
 | `/kursy` | Course catalog with a format filter (`?forma=stacjonarne`, `online`, `w-placowce`) |
 | `/kursy/:slug` | Course page: description, audience, program, instructors, price, upcoming editions and registration |
 | `/terminarz` | Calendar of all scheduled editions plus courses awaiting a date |
@@ -38,12 +38,15 @@ The prerendered static site is written to `dist/ultravein-website/browser/` and 
 ## Structure
 
 - `src/styles/_tokens.scss` – design tokens (colors, fonts, radii, spacing). Change the look of the whole site here.
-- `src/styles/_base.scss` – element defaults and shared utility classes (`uv-container`, `uv-button`, `uv-surface`, `uv-chip`, `uv-field`).
+- `src/styles/_base.scss` – element defaults and shared utility classes (`uv-container`, `uv-button`, `uv-chip`, `uv-field`).
+- `src/styles/_workshop.scss` – shared title and eyebrow mixins.
 - `src/app/layout/` – site header, footer, and navigation.
 - `src/app/features/` – one folder per page.
 - `src/app/shared/ui/` – reusable UI components: page header, course agenda, course card, icons.
 - `src/app/core/models/` – data models (course programs and editions, team members, publications).
 - `src/app/core/data/` – temporary static content copied from the current website, to be replaced by the backend API.
+- `src/app/core/utils/` – pipes and helpers for prices, dates, filters and e-mail links.
+- `src/app/core/typography/` – binds one-letter words and units to their neighbors in every rendered text, so write ordinary spaces in templates and data.
 - `src/app/core/services/` – `CoursesService` (catalog and calendar) and `PageMetaService`.
 - `public/images/` – optimized WebP photos and logos.
 

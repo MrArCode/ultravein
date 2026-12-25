@@ -1,7 +1,7 @@
 <uv-page-header
   eyebrow="Informacje"
   title="Warunki uczestnictwa"
-  lead="Zasady zgłoszenia, płatności i rezygnacji obowiązujące na kursach stacjonarnych i on-line."
+  lead="Zasady zgłoszenia, płatności i rezygnacji obowiązujące na kursach stacjonarnych i online."
 />
 
 <div class="uv-container uv-section terms">
@@ -23,8 +23,11 @@
     <h2 id="platnosc">Płatność</h2>
     <p>
       Opłatę za szkolenie w wysokości podanej przez Organizatora należy wnieść na rachunek bankowy
-      <strong>{{ company.bankAccount }}</strong
-      >, z dopiskiem: data szkolenia oraz imię i nazwisko Uczestnika.
+      <span class="uv-together"
+        ><strong>{{ company.bankAccount }}</strong
+        >,</span
+      >
+      z dopiskiem: data szkolenia oraz imię i nazwisko Uczestnika.
     </p>
     <p>
       Opłaty należy dokonać w ciągu 5 dni od rejestracji na wydarzenie i otrzymania od Organizatora
@@ -54,7 +57,10 @@
     </ul>
 
     <h2 id="organizator">Organizator</h2>
-    <p>{{ company.name }}, {{ company.street }}, {{ company.city }}.</p>
+    <p>
+      {{ company.name }}, {{ company.street }},
+      <span class="uv-together">{{ company.city }}.</span>
+    </p>
     <p>Masz pytania o warunki? <a routerLink="/kontakt">Napisz do nas</a>.</p>
   </div>
 </div>

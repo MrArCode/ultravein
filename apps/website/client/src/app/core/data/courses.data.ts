@@ -17,7 +17,8 @@ const PARTICIPATION_ONLINE: readonly string[] = [
 export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     slug: 'ratowac-czy-usuwac',
-    agendaLabel: { name: 'Ratować czy usuwać?', topic: 'Powikłania dostępu naczyniowego' },
+    shortTitle: 'Ratować czy usuwać?',
+    topic: 'Powikłania dostępu naczyniowego',
     title: 'Ratować czy usuwać? Postępowanie w powikłaniach związanych z dostępem naczyniowym',
     format: 'stationary',
     summary:
@@ -79,7 +80,8 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     slug: 'iv-pro-kaniulacja-naczyn-obwodowych',
     title: 'IV PRO: kaniulacja naczyń obwodowych',
-    agendaLabel: { name: 'IV PRO', topic: 'Kaniulacja naczyń obwodowych' },
+    shortTitle: 'IV PRO',
+    topic: 'Kaniulacja naczyń obwodowych',
     format: 'stationary',
     summary:
       'Skuteczna kaniulacja naczyń obwodowych, w tym długie kaniule pod kontrolą USG, oraz bezpieczna terapia infuzyjna w oparciu o aktualne rekomendacje.',
@@ -138,10 +140,11 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     slug: 'central-line-care',
     title: 'Central Line Care. Opieka nad pacjentem z dostępem centralnym',
-    agendaLabel: { name: 'Central Line Care', topic: 'Opieka nad pacjentem z dostępem centralnym' },
+    shortTitle: 'Central Line Care',
+    topic: 'Opieka nad pacjentem z dostępem centralnym',
     format: 'hybrid',
     summary:
-      'Intensywny hybrydowy kurs praktyczny: dzień wykładów on-line i dzień warsztatów w Warszawie, poświęcone kompleksowej opiece nad pacjentem z centralnym dostępem naczyniowym.',
+      'Intensywny hybrydowy kurs praktyczny: dzień wykładów online i dzień warsztatów w Warszawie, poświęcone kompleksowej opiece nad pacjentem z centralnym dostępem naczyniowym.',
     description: [
       'Prawidłowe wprowadzenie cewnika centralnego to dopiero początek bezpiecznej terapii infuzyjnej. Jakość codziennej opieki, sposób użytkowania dostępu oraz odpowiednio wczesne rozpoznawanie powikłań mają istotny wpływ na bezpieczeństwo pacjenta i funkcjonalność cewnika.',
       'Kurs poświęcony jest codziennej praktyce klinicznej związanej z użytkowaniem centralnych dostępów naczyniowych (CVAD). Opiera się na aktualnych międzynarodowych standardach i doświadczeniu klinicznym. Program został opracowany z myślą o personelu medycznym, który chce uporządkować swoją wiedzę, rozwijać kompetencje praktyczne i wdrażać aktualne standardy opieki nad pacjentem z dostępem centralnym.',
@@ -175,7 +178,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
         ],
       },
       {
-        title: 'Dzień 1: wykłady on-line',
+        title: 'Dzień 1: wykłady online',
         items: [
           'Terminologia i rodzaje dostępów centralnych: klasyfikacja, konstrukcja, właściwości i specyfika użytkowania poszczególnych cewników',
           'Aktualne standardy wprowadzania CVAD: wybór miejsca implantacji, lokalizacja końcówki cewnika, metody potwierdzania jej położenia oraz znaczenie tych elementów dla dalszej opieki',
@@ -202,7 +205,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
     programPdfUrl:
       'https://ultravein.pl/wp-content/uploads/2026/12/CENTRAL_LINE_CARE_program_hybrydowy.pdf',
     included: PARTICIPATION_STATIONARY,
-    durationNote: '2 dni: wykłady on-line i warsztaty stacjonarne',
+    durationNote: '2 dni: wykłady online i warsztaty stacjonarne',
     pricePln: 2000,
     priceNote: null,
     educationalPoints: null,
@@ -221,6 +224,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     slug: 'kaniulacja-pod-kontrola-usg-cewniki-posrednie',
     title: 'Kaniulacja pod kontrolą USG: cewniki pośrednie i długie kaniule obwodowe',
+    shortTitle: 'Kaniulacja pod kontrolą USG',
     format: 'stationary',
     summary:
       'Dobór, wprowadzanie i pielęgnacja cewników pośrednich oraz długich kaniul obwodowych, z warsztatami techniki Seldingera pod kontrolą USG.',
@@ -281,6 +285,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     slug: 'obsluga-dostepow-srednio-i-dlugoterminowych',
     title: 'Obsługa średnio- i długoterminowych dostępów naczyniowych',
+    shortTitle: 'Obsługa dostępów naczyniowych',
     format: 'stationary',
     summary:
       'Codzienna obsługa, pielęgnacja i monitorowanie cewników pośrednich, PICC, dostępów centralnych i portów naczyniowych.',
@@ -318,6 +323,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     slug: 'krotkie-i-dlugie-kaniule-obwodowe',
     title: 'Krótkie kaniule i długie kaniule obwodowe',
+    shortTitle: 'Krótkie i długie kaniule',
     format: 'online',
     summary:
       'Praktyczne aspekty kaniulacji naczyń obwodowych, prowadzenia bezpiecznej linii infuzyjnej i postępowania w przypadku komplikacji.',
@@ -358,6 +364,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     slug: 'opieka-nad-pacjentem-z-cewnikiem-centralnym',
     title: 'Opieka nad pacjentem z dożylnym cewnikiem centralnym',
+    shortTitle: 'Opieka nad cewnikiem centralnym',
     format: 'online',
     summary:
       'Rodzaje cewników centralnych, zasady ich obsługi i pielęgnacji, podawanie leków oraz postępowanie w powikłaniach.',
@@ -393,6 +400,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     slug: 'porty-naczyniowe-w-praktyce',
     title: 'Wykorzystanie portów naczyniowych w praktyce',
+    shortTitle: 'Porty naczyniowe',
     format: 'online',
     summary:
       'Zasady użytkowania, pielęgnacji i rozwiązywania najczęstszych problemów związanych z portami naczyniowymi (TIVAD).',
@@ -430,11 +438,12 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     slug: 'midline-pro',
     title: 'Midline PRO dla zaawansowanych',
+    shortTitle: 'Midline PRO',
     format: 'online',
     summary:
       'Intensywny kurs dla osób z doświadczeniem w cewnikach pośrednich: techniki, mocowanie, bezpieczeństwo i trudne przypadki kliniczne.',
     description: [
-      'Intensywny kurs on-line dla personelu medycznego, koncentrujący się na wyzwaniach związanych z wprowadzaniem cewników pośrednich. Wydarzenie jest skierowane do osób posiadających doświadczenie kliniczne we wprowadzaniu, obsłudze oraz postępowaniu w przypadku powikłań związanych z tego typu dostępem naczyniowym.',
+      'Intensywny kurs online dla personelu medycznego, koncentrujący się na wyzwaniach związanych z wprowadzaniem cewników pośrednich. Wydarzenie jest skierowane do osób posiadających doświadczenie kliniczne we wprowadzaniu, obsłudze oraz postępowaniu w przypadku powikłań związanych z tego typu dostępem naczyniowym.',
       'Kurs w formie interaktywnej prezentacji i filmów skierowany jest do pielęgniarek, lekarzy, ratowników medycznych i położnych, którzy chcą podnieść swoje kompetencje w różnych aspektach wykorzystania cewników pośrednich.',
     ],
     audience: [
@@ -507,6 +516,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     slug: 'midline-basic-w-placowce',
     title: 'Midline Basic: cewniki pośrednie w praktyce',
+    shortTitle: 'Midline Basic',
     format: 'in-house',
     summary:
       'Jednodniowe warsztaty w Twojej placówce: dobór, wprowadzanie i pielęgnacja cewników pośrednich, USG w praktyce i symulacja kliniczna.',
@@ -583,6 +593,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     slug: 'iv-steps',
     title: 'IV Steps: skuteczna kaniulacja i bezpieczna infuzja',
+    shortTitle: 'IV Steps',
     format: 'in-house',
     summary:
       'Projekt edukacyjny realizowany z firmą Medica w szpitalach w całej Polsce: wykłady i warsztaty z wprowadzania krótkich kaniul dożylnych.',
@@ -671,14 +682,14 @@ export const COURSE_EDITIONS: readonly CourseEdition[] = [
     courseSlug: 'porty-naczyniowe-w-praktyce',
     date: '2026-12-02',
     timeRange: '9:00–12:00',
-    location: 'On-line',
+    location: 'Online',
   },
   {
     id: 'cewnik-centralny-2026-12-14',
     courseSlug: 'opieka-nad-pacjentem-z-cewnikiem-centralnym',
     date: '2026-12-14',
     timeRange: '9:00–12:00',
-    location: 'On-line',
+    location: 'Online',
   },
   {
     id: 'iv-pro-2027-04-17',
@@ -692,9 +703,9 @@ export const COURSE_EDITIONS: readonly CourseEdition[] = [
     courseSlug: 'central-line-care',
     date: '2027-05-07',
     timeRange: '2 dni, od 9:00',
-    location: 'On-line i Warszawa',
+    location: 'Online i Warszawa',
     days: [
-      { date: '2027-05-07', timeRange: '9:00–14:00', location: 'on-line' },
+      { date: '2027-05-07', timeRange: '9:00–14:00', location: 'online' },
       { date: '2027-05-08', timeRange: '9:00–15:40', location: 'Warszawa' },
     ],
   },

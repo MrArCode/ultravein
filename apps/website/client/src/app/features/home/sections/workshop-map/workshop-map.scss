@@ -1,207 +1,105 @@
-section {
-  padding-block: clamp(3rem, 4.25vw, 4rem);
-  color: #c8d8f1;
-  background: radial-gradient(ellipse at 75% 48%, #153566, transparent 55%), var(--uv-home-navy);
-}
+@use '../../workshop';
 
-:focus-visible {
-  outline-color: var(--uv-home-sky);
-}
-
-.workshops {
-  display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-  column-gap: clamp(2rem, 5vw, 5rem);
-  row-gap: 2rem;
-}
-
-.workshops__graphic {
-  grid-area: 1 / 2 / 3;
-  place-self: center;
-  width: min(100%, 37rem);
+// The map and the list are placed separately in the grid of the hospital section.
+:host {
+  display: contents;
 }
 
 .map {
   position: relative;
+  grid-area: map;
+  align-self: center;
+  width: min(100%, 36rem);
+  margin-inline: auto 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
 }
 
-button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 50%;
-  cursor: pointer;
-  color: white;
-  background: transparent;
-}
-
-.marker {
+.map__pin {
   position: absolute;
+  width: 14px;
+  height: 14px;
   transform: translate(-50%, -50%);
-  border: none;
-  font: 560 0.8125rem/1.35 var(--uv-font-body);
-}
-
-.marker::before,
-.legend span::before {
-  content: '';
-  width: 15px;
-  height: 15px;
-  background: var(--pin, #acd3ff);
-  border: 3px solid var(--pin, #acd3ff);
   border-radius: 50%;
-}
-
-.marker::before {
+  background: var(--uv-color-red);
   box-shadow:
-    0 0 0 3px #102444,
-    0 0 0 8px #80b3ff4a;
-  transition: transform 160ms ease;
+    0 0 0 3px #fff,
+    0 0 0 10px rgb(216 39 36 / 22%);
 }
 
-.marker--example::before,
-.legend span:last-child::before {
-  background: var(--uv-home-navy);
-}
-
-.marker__name {
+.map__name {
   position: absolute;
-  bottom: 40px;
-  white-space: nowrap;
-  padding: 0.25rem 0.6rem;
-  background: #0a2145;
-  border: 1px solid #5476a7;
+  bottom: calc(100% + 0.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.2rem 0.6rem;
   border-radius: var(--uv-radius-sm);
+  background: var(--uv-color-navy);
+  color: #fff;
+  font-size: var(--uv-text-xs);
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
 }
 
-.marker:is(:hover, :focus-visible, [aria-pressed='true']) {
-  z-index: 1;
-
-  &::before {
-    transform: scale(1.2);
-  }
-
-  .marker__name {
-    color: var(--uv-home-navy);
-    background: white;
-    border-color: white;
-  }
+.visited {
+  grid-area: cities;
+  container-type: inline-size;
 }
 
-.marker[aria-pressed='true']::before {
-  --pin: #ff4947;
-  box-shadow:
-    0 0 0 2px white,
-    0 0 0 9px #ff474740;
+.places__title {
+  @include workshop.small-title;
 }
 
-.legend,
-.legend span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
+// Rows, not columns: three narrow columns of links looked like a second footer.
+.places {
+  display: grid;
+  grid-template-columns: fit-content(10rem) minmax(0, 1fr) auto;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--uv-text-sm);
+  line-height: 1.45;
 
-.legend {
-  column-gap: 1.25rem;
-  flex-wrap: wrap;
-  margin-top: 1rem;
-  font-size: 0.8125rem;
-
-  span::before {
-    width: 11px;
-    height: 11px;
-    border-width: 2px;
-  }
-}
-
-.workshops__details {
-  border-top: 1px solid #ffffff3d;
-  padding-top: 1.5rem;
-  min-height: 16.75rem;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-
-  h3 {
-    display: flex;
-    align-items: center;
-    gap: 0.3em;
-    font-size: clamp(1.375rem, 2vw, 1.625rem);
-    color: white;
-
-    uv-icon {
-      color: #ff615f;
-      font-size: 0.87em;
-    }
+  li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    gap: 0.15rem 1.25rem;
+    padding-block: 0.7rem;
+    border-top: 1px solid rgb(7 23 49 / 16%);
   }
 
-  .date {
-    clear: right;
-    margin-top: 0.25rem;
-    font-size: 0.8125rem;
+  strong {
+    color: var(--uv-color-ink);
+    font-size: var(--uv-text-md);
+    font-weight: 600;
   }
 
-  h4 {
-    margin: 1.125rem 0 0.4rem;
-    color: white;
-    font-size: 1.125rem;
-    font-weight: 550;
-  }
-
+  // A larger area to tap without making the rows higher.
   a {
-    color: var(--uv-home-sky);
-    margin-top: 0.875rem;
+    margin-block: -0.75rem;
+    padding-block: 0.75rem;
+    font-weight: 600;
   }
 }
 
-.controls {
-  float: right;
-  display: flex;
-  gap: 0.5rem;
-  margin-top: -0.5rem;
-
-  button {
-    border: 1px solid #ffffff80;
-    font-size: 1.25rem;
-
-    &:first-child uv-icon {
-      transform: rotate(180deg);
-    }
-
-    &:hover {
-      background: white;
-      color: var(--uv-home-navy);
-    }
+// The map shares its row with the text on tablets, so its own width decides, not the screen.
+@container (max-width: 26rem) {
+  .places li {
+    grid-template-columns: 1fr;
+    justify-items: start;
   }
 }
 
 @media (max-width: 760px) {
-  .workshops {
-    grid-template-columns: 1fr;
-    row-gap: 1.5rem;
-  }
-
-  .workshops__graphic {
-    grid-area: auto;
-    max-width: 25rem;
-  }
-}
-
-@media (max-width: 480px), (min-width: 761px) and (max-width: 960px) {
-  .marker {
-    font-size: 0.6875rem;
-  }
-
-  .marker__name {
-    bottom: 37px;
-    padding: 0.2rem 0.35rem;
-  }
-
-  .marker--south .marker__name {
-    top: 37px;
-    bottom: auto;
+  .map {
+    width: min(100%, 27rem);
+    margin-inline: auto;
   }
 }
