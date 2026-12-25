@@ -1,0 +1,2 @@
+# Apache reads this file on Linux, also when it is uploaded from Windows.
+.htaccess text eol=lf
