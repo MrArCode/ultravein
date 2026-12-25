@@ -1,3 +1,9 @@
+/** A public profile of a team member in a social network. */
+export interface ProfileLink {
+  readonly network: 'LinkedIn' | 'Instagram';
+  readonly url: string;
+}
+
 /** An instructor or board member presented on the website. */
 export interface TeamMember {
   readonly name: string;
@@ -7,4 +13,5 @@ export interface TeamMember {
   readonly bio: string | null;
   /** Path to the portrait relative to the public folder; null when no portrait is published. */
   readonly photo: string | null;
+  readonly profiles?: readonly ProfileLink[];
 }

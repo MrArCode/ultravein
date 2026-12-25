@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe, NgOptimizedImage } from '@angular/common';
+import { CurrencyPipe, NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject, input, InputSignal, Signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -10,13 +10,14 @@ import {
   CourseProgram,
 } from '../../../core/models/course';
 import { CoursesService } from '../../../core/services/courses.service';
+import { EditionDatePipe } from '../../../core/utils/edition-date';
 import { COURSE_FORMAT_ICONS } from '../icon/course-format-icons';
 import { Icon, IconName } from '../icon/icon';
 
 /** Catalog card of a course, clickable as a whole. */
 @Component({
   selector: 'uv-course-card',
-  imports: [CurrencyPipe, DatePipe, Icon, NgOptimizedImage, RouterLink],
+  imports: [CurrencyPipe, EditionDatePipe, Icon, NgOptimizedImage, RouterLink],
   templateUrl: './course-card.html',
   styleUrl: './course-card.scss',
 })

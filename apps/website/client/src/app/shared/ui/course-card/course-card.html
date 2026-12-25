@@ -21,7 +21,7 @@
       <div>
         <p class="card__status" [class.card__status--open]="availability() === 'open'">
           @if (edition(); as date) {
-            <time [attr.datetime]="date.date">{{ date.date | date: 'd MMMM y' }}</time> ·
+            <time [attr.datetime]="date.date">{{ date | editionDate }}</time> ·
           }
           {{ availabilityLabels[availability()] }}
         </p>

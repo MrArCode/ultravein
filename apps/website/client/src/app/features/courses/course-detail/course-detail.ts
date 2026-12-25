@@ -14,6 +14,7 @@ import { TEAM_MEMBERS } from '../../../core/data/team.data';
 import {
   COURSE_AVAILABILITY_LABELS,
   COURSE_FORMAT_LABELS,
+  COURSE_PLACE_LABELS,
   CourseAvailability,
   CourseEdition,
   CourseFormat,
@@ -23,6 +24,7 @@ import { TeamMember } from '../../../core/models/team-member';
 import { CoursesService } from '../../../core/services/courses.service';
 import { PageMetaService } from '../../../core/services/page-meta.service';
 import { buildNotifyMailto, buildWaitlistMailto } from '../../../core/utils/course-mailto';
+import { EditionDatePipe } from '../../../core/utils/edition-date';
 import { COURSE_FORMAT_ICONS } from '../../../shared/ui/icon/course-format-icons';
 import { Icon, IconName } from '../../../shared/ui/icon/icon';
 import { PageHeader } from '../../../shared/ui/page-header/page-header';
@@ -49,7 +51,15 @@ const NOT_FOUND_DESCRIPTION: string =
 
 @Component({
   selector: 'uv-course-detail',
-  imports: [CurrencyPipe, DatePipe, Icon, NgOptimizedImage, PageHeader, RouterLink],
+  imports: [
+    CurrencyPipe,
+    DatePipe,
+    EditionDatePipe,
+    Icon,
+    NgOptimizedImage,
+    PageHeader,
+    RouterLink,
+  ],
   templateUrl: './course-detail.html',
   styleUrl: './course-detail.scss',
 })
@@ -66,8 +76,8 @@ export class CourseDetail {
     this.courses.getProgram(this.slug()),
   );
 
-  protected readonly nextEdition: Signal<CourseEdition | null> = computed(
-    () => this.courses.getEditionsOf(this.slug())[0] ?? null,
+  protected readonly editions: Signal<readonly CourseEdition[]> = computed(() =>
+    this.courses.getEditionsOf(this.slug()),
   );
 
   protected readonly availability: Signal<CourseAvailability> = computed(() => {
@@ -95,6 +105,7 @@ export class CourseDetail {
 
   protected readonly notFoundDescription: string = NOT_FOUND_DESCRIPTION;
   protected readonly formatLabels: Readonly<Record<CourseFormat, string>> = COURSE_FORMAT_LABELS;
+  protected readonly placeLabels: Readonly<Record<CourseFormat, string>> = COURSE_PLACE_LABELS;
   protected readonly formatIcons: Readonly<Record<CourseFormat, IconName>> = COURSE_FORMAT_ICONS;
   protected readonly availabilityLabels: Readonly<Record<CourseAvailability, string>> =
     COURSE_AVAILABILITY_LABELS;
@@ -127,7 +138,7 @@ function buildCallToAction(program: CourseProgram, availability: CourseAvailabil
     case 'planned':
       return {
         label: 'Powiadom mnie o terminie',
-        hint: 'Termin kolejnej edycji ogłosimy wkrótce. Zostaw e-mail, a damy znać jako pierwszym.',
+        hint: 'Termin kolejnej edycji ogłosimy wkrótce. Napisz do nas, a powiadomimy Cię o nowym terminie.',
         href: buildNotifyMailto(program),
         route: null,
         fragment: null,
@@ -156,5 +167,13 @@ function buildCallToAction(program: CourseProgram, availability: CourseAvailabil
             route: null,
             fragment: null,
           };
+    case 'closed':
+      return {
+        label: 'Zapytaj o szkolenie',
+        hint: 'Nabór placówek został zakończony. Napisz do nas, jeśli interesuje Cię szkolenie dla zespołu.',
+        href: null,
+        route: '/dla-placowek',
+        fragment: 'zapytanie',
+      };
   }
 }

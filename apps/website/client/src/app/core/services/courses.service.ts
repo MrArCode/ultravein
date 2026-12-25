@@ -1,12 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { COURSE_EDITIONS, COURSE_PROGRAMS } from '../data/courses.data';
-import {
-  AgendaItem,
-  CourseAvailability,
-  CourseEdition,
-  CourseFormat,
-  CourseProgram,
-} from '../models/course';
+import { AgendaItem, CourseAvailability, CourseEdition, CourseProgram } from '../models/course';
+import { CourseFormatFilter, matchesCourseFormat } from '../utils/course-format-param';
+import { getLastDate } from '../utils/edition-date';
 import { Clock } from './clock';
 
 /**
@@ -27,14 +23,13 @@ export class CoursesService {
     return this.programs.find((program: CourseProgram) => program.slug === slug);
   }
 
-  getProgramsByFormat(format: CourseFormat | null): readonly CourseProgram[] {
-    if (format === null) {
-      return this.programs;
-    }
-    return this.programs.filter((program: CourseProgram) => program.format === format);
+  getProgramsByFormat(format: CourseFormatFilter | null): readonly CourseProgram[] {
+    return this.programs.filter((program: CourseProgram) =>
+      matchesCourseFormat(program.format, format),
+    );
   }
 
-  /** Editions that have not taken place yet, joined with their courses, earliest first. */
+  /** Editions that are not over yet, joined with their courses, earliest first. */
   getAgenda(): readonly AgendaItem[] {
     const items: AgendaItem[] = [];
     for (const edition of this.getUpcomingEditions()) {
@@ -84,7 +79,7 @@ export class CoursesService {
   private getUpcomingEditions(): CourseEdition[] {
     const today: string = this.clock.today();
     return this.editions
-      .filter((edition: CourseEdition) => edition.date >= today)
+      .filter((edition: CourseEdition) => getLastDate(edition) >= today)
       .sort((a: CourseEdition, b: CourseEdition) => a.date.localeCompare(b.date));
   }
 }

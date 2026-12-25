@@ -1,10 +1,11 @@
 import { Component, computed, inject, input, InputSignal, Signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CourseFormat, CourseProgram } from '../../../core/models/course';
+import { CourseProgram } from '../../../core/models/course';
 import { CoursesService } from '../../../core/services/courses.service';
 import { PageMetaService } from '../../../core/services/page-meta.service';
 import {
   COURSE_FORMAT_PARAMS,
+  CourseFormatFilter,
   parseCourseFormatParam,
 } from '../../../core/utils/course-format-param';
 import { CourseCard } from '../../../shared/ui/course-card/course-card';
@@ -35,13 +36,13 @@ export class CourseCatalog {
     { label: 'W placówce', param: COURSE_FORMAT_PARAMS['in-house'] },
   ];
 
-  protected readonly activeFormat: Signal<CourseFormat | null> = computed(() =>
+  protected readonly activeFormat: Signal<CourseFormatFilter | null> = computed(() =>
     parseCourseFormatParam(this.forma()),
   );
 
   /** The "forma" value of the active filter, or null when all courses are shown. */
   protected readonly activeParam: Signal<string | null> = computed(() => {
-    const format: CourseFormat | null = this.activeFormat();
+    const format: CourseFormatFilter | null = this.activeFormat();
     return format === null ? null : COURSE_FORMAT_PARAMS[format];
   });
 

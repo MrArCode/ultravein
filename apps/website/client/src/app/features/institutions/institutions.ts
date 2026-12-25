@@ -25,6 +25,10 @@ export class Institutions {
   protected readonly company: CompanyInfo = COMPANY;
   protected readonly programs: readonly CourseProgram[] =
     inject(CoursesService).getProgramsByFormat('in-house');
+  /** Programs that can be chosen in the inquiry form. */
+  protected readonly openPrograms: readonly CourseProgram[] = this.programs.filter(
+    (program: CourseProgram) => program.availability !== 'closed',
+  );
 
   protected readonly steps: readonly Step[] = [
     {
@@ -40,7 +44,7 @@ export class Institutions {
     {
       title: 'Przyjedziemy ze sprzętem',
       description:
-        'Zapewniamy fantomy naczyniowe, aparaty USG i sprzęt jednorazowy. Uczestnicy otrzymują certyfikat udziału.',
+        'Zapewniamy fantomy naczyniowe, aparaty USG i sprzęt jednorazowy. W projekcie IV Steps aparaty USG zapewnia placówka. Uczestnicy otrzymują certyfikat udziału.',
     },
   ];
 
@@ -49,7 +53,7 @@ export class Institutions {
 
   constructor() {
     inject(PageMetaService).setDescription(
-      'Szkolenia zamknięte dla szpitali i placówek medycznych: cewniki pośrednie, kaniulacja pod kontrolą USG i projekt IV Steps. Przyjeżdżamy ze sprzętem i fantomami.',
+      'Szkolenia zamknięte dla szpitali i placówek medycznych: cewniki pośrednie i kaniulacja pod kontrolą USG. Przyjeżdżamy ze sprzętem i fantomami.',
     );
   }
 

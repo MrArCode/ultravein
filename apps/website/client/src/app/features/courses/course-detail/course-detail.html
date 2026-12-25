@@ -53,7 +53,10 @@
           }
           @if (course.programPdfUrl) {
             <a class="uv-link-arrow" [href]="course.programPdfUrl" target="_blank" rel="noopener">
-              {{ course.program.length ? 'Program kursu w PDF' : 'Pobierz program kursu (PDF)' }}
+              {{
+                course.pdfLabel ??
+                  (course.program.length ? 'Program kursu w PDF' : 'Pobierz program kursu (PDF)')
+              }}
             </a>
           }
         </section>
@@ -104,15 +107,24 @@
           <div class="facts__row">
             <dt><uv-icon name="calendar" />Termin</dt>
             <dd>
-              @if (nextEdition(); as edition) {
-                <span class="facts__date">{{ edition.date | date: 'd MMMM y' }}</span>
-                <span class="facts__sub"
-                  >{{ edition.date | date: 'EEEE' }}, {{ edition.timeRange }}</span
-                >
-              } @else if (course.format === 'in-house') {
-                Ustalany indywidualnie
-              } @else {
-                Wkrótce
+              @for (edition of editions(); track edition.id) {
+                <div class="facts__edition">
+                  <span class="facts__date">{{ edition | editionDate }}</span>
+                  @for (day of edition.days; track day.date) {
+                    <span class="facts__sub"
+                      >{{ day.date | date: 'EEEE' }}, {{ day.timeRange }}, {{ day.location }}</span
+                    >
+                  } @empty {
+                    <span class="facts__sub"
+                      >{{ edition.date | date: 'EEEE' }}, {{ edition.timeRange }}</span
+                    >
+                  }
+                </div>
+              } @empty {
+                {{
+                  course.nextDateNote ??
+                    (course.format === 'in-house' ? 'Ustalany indywidualnie' : 'Wkrótce')
+                }}
               }
             </dd>
           </div>
@@ -123,21 +135,20 @@
           <div class="facts__row">
             <dt><uv-icon [name]="formatIcons[course.format]" />Miejsce</dt>
             <dd>
-              @if (nextEdition(); as edition) {
-                {{ edition.location }}
-              } @else if (course.format === 'online') {
-                On-line na żywo
-              } @else if (course.format === 'in-house') {
-                W Twojej placówce
-              } @else {
-                Warszawa
-              }
+              {{ editions()[0]?.location ?? placeLabels[course.format] }}
             </dd>
           </div>
-          @if (course.educationalPoints) {
+          @if (course.educationalPoints || course.educationalPointsNote) {
             <div class="facts__row">
               <dt><uv-icon name="check" />Punkty edukacyjne</dt>
-              <dd>{{ course.educationalPoints }} pkt NRPiP</dd>
+              <dd>
+                @if (course.educationalPoints) {
+                  {{ course.educationalPoints }} pkt NRPiP
+                } @else {
+                  {{ course.educationalPointsNote }}
+                }
+                <span class="facts__sub">Uchwała nr 166/VIII/2025 NRPiP</span>
+              </dd>
             </div>
           }
         </dl>

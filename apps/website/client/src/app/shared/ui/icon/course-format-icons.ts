@@ -5,5 +5,6 @@ import { IconName } from './icon';
 export const COURSE_FORMAT_ICONS: Readonly<Record<CourseFormat, IconName>> = {
   stationary: 'map-pin',
   online: 'monitor',
+  hybrid: 'map-pin',
   'in-house': 'building',
 };

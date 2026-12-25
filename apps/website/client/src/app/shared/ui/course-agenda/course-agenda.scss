@@ -66,6 +66,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.row__day--range {
+  font-size: 2.25rem;
+}
+
 .row__weekday {
   color: var(--uv-color-blue);
   font-size: var(--uv-text-sm);
@@ -73,6 +77,10 @@
 
 .row__weekday--short {
   display: none;
+}
+
+.row__weekday--range {
+  white-space: nowrap;
 }
 
 .row__main {
@@ -155,6 +163,10 @@
 
   .row__day {
     font-size: 2.25rem;
+  }
+
+  .row__day--range {
+    font-size: 1.5rem;
   }
 
   // Full weekday names such as "poniedziałek" do not fit the narrow date column.

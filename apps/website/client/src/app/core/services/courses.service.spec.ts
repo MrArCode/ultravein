@@ -94,6 +94,17 @@ describe('CoursesService', () => {
     expect(agenda[0].edition.date).toBe('2026-11-07');
   });
 
+  it('getAgenda_WhenMultiDayEditionIsOnItsLastDay_StillIncludesIt', () => {
+    // arrange
+    clock.date = '2027-05-08';
+
+    // act
+    const agenda: readonly AgendaItem[] = service.getAgenda();
+
+    // assert
+    expect(agenda[0].program.slug).toBe('central-line-care');
+  });
+
   it('getProgramsByFormat_WhenFormatIsNull_ReturnsAllCourses', () => {
     // arrange
     const all: readonly CourseProgram[] = service.getPrograms();

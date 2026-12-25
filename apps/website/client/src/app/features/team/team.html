@@ -28,6 +28,21 @@
             @if (profile.member.bio) {
               <p class="member__bio">{{ profile.member.bio }}</p>
             }
+            @if (profile.member.profiles; as links) {
+              <ul class="member__profiles">
+                @for (link of links; track link.network) {
+                  <li>
+                    <a
+                      [href]="link.url"
+                      target="_blank"
+                      rel="noopener"
+                      [attr.aria-label]="link.network + ': ' + profile.member.name"
+                      >{{ link.network }}</a
+                    >
+                  </li>
+                }
+              </ul>
+            }
           </div>
           @if (profile.courses.length) {
             <div class="member__links">

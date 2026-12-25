@@ -91,6 +91,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.event__day--range {
+  font-size: clamp(1.375rem, 2.7vw, 2.125rem);
+}
+
 .event__month {
   color: var(--uv-color-blue);
   font-weight: 650;

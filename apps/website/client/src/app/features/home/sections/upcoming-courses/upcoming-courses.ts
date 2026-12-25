@@ -3,6 +3,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AgendaItem } from '../../../../core/models/course';
 import { CoursesService } from '../../../../core/services/courses.service';
+import { EditionDaysPipe } from '../../../../core/utils/edition-date';
 import { Icon } from '../../../../shared/ui/icon/icon';
 
 const UPCOMING_LIMIT: number = 3;
@@ -10,7 +11,7 @@ const UPCOMING_LIMIT: number = 3;
 /** Home page section with the nearest course editions. */
 @Component({
   selector: 'uv-upcoming-courses',
-  imports: [DatePipe, Icon, RouterLink],
+  imports: [DatePipe, EditionDaysPipe, Icon, RouterLink],
   templateUrl: './upcoming-courses.html',
   styleUrl: './upcoming-courses.scss',
 })

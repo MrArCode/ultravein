@@ -48,8 +48,15 @@
       <section class="year" [attr.aria-labelledby]="'year-' + group.year">
         <h3 class="year__title" [id]="'year-' + group.year">{{ group.year }}</h3>
         <ol class="year__list">
-          @for (publication of group.items; track publication.citation) {
-            <li class="year__item">{{ publication.citation }}</li>
+          @for (citation of group.items; track $index) {
+            <li class="year__item">
+              {{ citation.text }}
+              @if (citation.doi) {
+                <a [href]="'https://doi.org/' + citation.doi" target="_blank" rel="noopener"
+                  >doi:{{ citation.doi }}</a
+                >
+              }
+            </li>
           }
         </ol>
       </section>

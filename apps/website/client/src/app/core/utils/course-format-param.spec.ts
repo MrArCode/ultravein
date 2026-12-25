@@ -1,5 +1,5 @@
 import { CourseFormat } from '../models/course';
-import { parseCourseFormatParam } from './course-format-param';
+import { matchesCourseFormat, parseCourseFormatParam } from './course-format-param';
 
 describe('parseCourseFormatParam', () => {
   it('parseCourseFormatParam_WhenParamIsKnown_ReturnsMatchingFormat', () => {
@@ -35,5 +35,29 @@ describe('parseCourseFormatParam', () => {
 
     // assert
     expect(formats).toEqual([null, null, null, null]);
+  });
+});
+
+describe('matchesCourseFormat', () => {
+  it('matchesCourseFormat_WhenHybridCourseMeetsOnSiteFilter_ReturnsTrue', () => {
+    // arrange
+    const format: CourseFormat = 'hybrid';
+
+    // act
+    const matches: boolean = matchesCourseFormat(format, 'stationary');
+
+    // assert
+    expect(matches).toBe(true);
+  });
+
+  it('matchesCourseFormat_WhenHybridCourseMeetsOnlineFilter_ReturnsFalse', () => {
+    // arrange
+    const format: CourseFormat = 'hybrid';
+
+    // act
+    const matches: boolean = matchesCourseFormat(format, 'online');
+
+    // assert
+    expect(matches).toBe(false);
   });
 });

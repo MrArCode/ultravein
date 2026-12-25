@@ -42,7 +42,7 @@ export class About {
         'Nasze doświadczenia kliniczne konfrontujemy z aktualnymi standardami bezpiecznej kaniulacji i prowadzenia linii naczyniowej, opracowywanymi przez wiodące organizacje międzynarodowe. Debatę na temat poprawy jakości w obszarze doboru odpowiedniego dostępu naczyniowego dla właściwego pacjenta, we właściwym czasie, rozpoczęliśmy w 2020 roku. Od tego czasu realizujemy liczne inicjatywy lokalne i ogólnopolskie, których celem jest zwiększanie świadomości potrzeby standaryzacji w dziedzinie, z której elementów personel medyczny korzysta każdego dnia.',
       ],
       image: 'images/courses/workshop-vr.webp',
-      imageAlt: 'Ćwiczenia z wykorzystaniem gogli VR i aparatu USG',
+      imageAlt: 'Ćwiczenia z symulatorem kaniulacji',
     },
     {
       title: 'Dostęp naczyniowy oparty na nauce',
@@ -57,6 +57,7 @@ export class About {
       title: 'Wspieramy rozwój',
       paragraphs: [
         'Globalne zmiany zaczynają się lokalnie. Dzięki doświadczeniu zdobytemu podczas budowania pierwszych zespołów dostępów naczyniowych w Polsce chętnie dzielimy się wiedzą i praktycznymi rozwiązaniami ze wszystkimi, którzy chcą rozwijać i zmieniać swoją praktykę kliniczną. Aktywnie angażujemy się w działalność środowiskową i naukową, współpracując m.in. z Polskim Towarzystwem Pielęgniarstwa Infuzyjnego oraz partnerami eksperckimi z całego świata.',
+        'Misją UltraVein jest dostarczanie usług najwyższej jakości, łączących światowe standardy z lokalną wiedzą i potrzebami praktyków.',
       ],
       image: null,
       imageAlt: '',
@@ -64,6 +65,11 @@ export class About {
   ];
 
   protected readonly partners: readonly Partner[] = [
+    {
+      name: 'CLINSPEC Solutions',
+      description:
+        'Amerykańska firma specjalizująca się w innowacyjnej edukacji w zakresie dostępu naczyniowego, wykorzystująca wirtualną rzeczywistość (VR), sztuczną inteligencję (AI) oraz zaawansowaną symulację medyczną. Nasza współpraca opiera się na wspólnej wizji rozwoju kompetencji klinicznych, międzynarodowej wymianie doświadczeń oraz wykorzystaniu nowoczesnych technologii edukacyjnych na rzecz poprawy jakości i bezpieczeństwa opieki nad pacjentem.',
+    },
     {
       name: 'Polskie Towarzystwo Pielęgniarstwa Infuzyjnego',
       description: 'Programy kursów opracowane przez ekspertów PTPI, rekomendacje i stanowiska.',

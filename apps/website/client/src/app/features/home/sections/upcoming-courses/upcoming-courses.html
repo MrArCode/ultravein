@@ -14,7 +14,9 @@
         <li>
           <a class="event" [routerLink]="['/kursy', item.program.slug]">
             <time class="event__date" [attr.datetime]="date">
-              <span class="event__day">{{ date | date: 'dd' }}</span>
+              <span class="event__day" [class.event__day--range]="item.edition.days">{{
+                item.edition | editionDays
+              }}</span>
               <span class="event__month">{{ date | date: 'MMM' }}</span>
               <span class="event__year">{{ date | date: 'yyyy' }}</span>
             </time>

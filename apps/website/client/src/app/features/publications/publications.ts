@@ -4,10 +4,23 @@ import { Publication } from '../../core/models/publication';
 import { PageMetaService } from '../../core/services/page-meta.service';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
 
+/** A citation split for display; the DOI is null when the citation does not end with one. */
+interface CitationView {
+  readonly text: string;
+  readonly doi: string | null;
+}
+
 /** Publications of one year, newest year first. */
 interface YearGroup {
   readonly year: number;
-  readonly items: readonly Publication[];
+  readonly items: readonly CitationView[];
+}
+
+function toCitationView(publication: Publication): CitationView {
+  const match: RegExpMatchArray | null = publication.citation.match(/^(.*)doi:\s*(10\.\S+?)\.?$/);
+  return match === null
+    ? { text: publication.citation, doi: null }
+    : { text: match[1], doi: match[2] };
 }
 
 @Component({
@@ -30,7 +43,9 @@ export class Publications {
       .filter((year: number) => selected === null || year === selected)
       .map((year: number): YearGroup => ({
         year,
-        items: PUBLICATIONS.filter((publication: Publication) => publication.year === year),
+        items: PUBLICATIONS.filter((publication: Publication) => publication.year === year).map(
+          toCitationView,
+        ),
       }));
   });
 

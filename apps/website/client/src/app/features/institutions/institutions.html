@@ -54,7 +54,7 @@
       <div class="uv-section-header">
         <p class="uv-eyebrow">Kontakt z zespołem</p>
         <h2 id="inquiry-title">Zapytaj o szkolenie</h2>
-        <p>Odpowiadamy zwykle w ciągu kilku dni roboczych. Możesz też po prostu zadzwonić.</p>
+        <p>Opisz, czego potrzebuje Wasz zespół. Możesz też po prostu zadzwonić.</p>
       </div>
       <ul class="inquiry__contact">
         <li>
@@ -107,7 +107,7 @@
       <div class="uv-field inquiry__wide">
         <label for="topic">Temat szkolenia</label>
         <select id="topic" name="topic">
-          @for (program of programs; track program.slug) {
+          @for (program of openPrograms; track program.slug) {
             <option [value]="program.title">{{ program.title }}</option>
           }
           <option value="Inny temat">Inny temat</option>

@@ -4,6 +4,22 @@ import { Publication } from '../../core/models/publication';
 import { Publications } from './publications';
 
 describe('Publications', () => {
+  it('render_WhenCitationEndsWithDoi_LinksToTheArticle', async () => {
+    // arrange
+    const fixture: ComponentFixture<Publications> = TestBed.createComponent(Publications);
+
+    // act
+    await fixture.whenStable();
+    const links: string[] = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('.year__item a'),
+      (link: HTMLAnchorElement) => link.href,
+    );
+
+    // assert
+    expect(links).toContain('https://doi.org/10.15374/EJIN2026011');
+    expect(links).toContain('https://doi.org/10.5114/ppiel.2026.165809');
+  });
+
   it('selectYear_WhenFilteringAndResetting_UpdatesTheListAndCountTogether', async () => {
     // arrange
     const fixture: ComponentFixture<Publications> = TestBed.createComponent(Publications);

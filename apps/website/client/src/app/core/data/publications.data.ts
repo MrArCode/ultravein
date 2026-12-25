@@ -5,6 +5,41 @@ export const PUBLICATIONS: readonly Publication[] = [
   {
     year: 2026,
     citation:
+      'Misterka K, Latos M. Zakażenia związane z portami naczyniowymi w onkologii i hematologii: Retrospektywne badanie jednoośrodkowe.',
+  },
+  {
+    year: 2026,
+    citation:
+      'Latos M, Zakrzewska B. Learning Curve in Nurse-led Ultrasound-guided PICC Placement: Impact on First-attempt Success and Bleeding Complications. 40th Annual Association for Vascular Access (AVA) Scientific Meeting, October 2–4, 2026. Grapevine, Texas.',
+  },
+  {
+    year: 2026,
+    citation:
+      'Zakrzewska B, Latos M. Wprowadzanie i utrzymanie obwodowych kaniul dotętniczych – aktualne protokoły postępowania. European Journal of Infusion Nursing. 2026;3(1):E59-E64. doi:10.15374/EJIN2026011',
+  },
+  {
+    year: 2026,
+    citation:
+      'Latos M, Szymczak A. Peripheral vasopressor administration and the vascular access strategy: are we changing practice faster than we change our framework? European Journal of Infusion Nursing. 2026;3(1):E65-E66.',
+  },
+  {
+    year: 2026,
+    citation:
+      'Zakrzewska B, Zieniewicz J, Latos M. Wprowadzenie cewnika pośredniego przez żyłę pachową z zastosowaniem pseudotunelingu w warunkach krytycznie ograniczonego dostępu naczyniowego – clinical vignette. European Journal of Infusion Nursing. 2026;3(1):E67-E69. doi:10.15374/EJIN2026012',
+  },
+  {
+    year: 2026,
+    citation:
+      'Sadownik B, Latos M, Szymczak A, et al. Peripherally inserted central catheters placed by a nurse-led vascular access team: initial outcomes from a prospective single-center study. J Vasc Access. Published online November 2, 2026.',
+  },
+  {
+    year: 2026,
+    citation:
+      'Latos M, Szot W. Organisation, clinical practice, and knowledge of physicians and nurses in anaesthesiology and intensive care regarding vascular access. Problemy Pielęgniarstwa / Nursing Problems. 2026. doi:10.5114/ppiel.2026.165809.',
+  },
+  {
+    year: 2026,
+    citation:
       'Sarek M, Latos M. Comparison of use and maintenance of two types of long peripheral intravenous catheters inserted using the direct Seldinger technique and the over-the-needle method: a retrospective study. Nursing Problems. 2026; 34(2): 1-8.',
   },
   {
@@ -20,7 +55,7 @@ export const PUBLICATIONS: readonly Publication[] = [
   {
     year: 2026,
     citation:
-      'Zieniewicz J, Mastalerek J, Latos M, Lewandowska P, Andruszkiewicz P, Zawadka M. Randomized controlled trial comparing axillary vein cannulation with „hockey” probe versus linear probe for central venous access. Eur J Infus Nurs. 2026;3(1):E53-E59.',
+      'Zieniewicz J, Mastalerek J, Latos M, Lewandowska P, Andruszkiewicz P, Zawadka M. Randomized controlled trial comparing axillary vein cannulation with “hockey” probe versus linear probe for central venous access. Eur J Infus Nurs. 2026;3(1):E53-E59.',
   },
   {
     year: 2026,
@@ -215,7 +250,7 @@ export const PUBLICATIONS: readonly Publication[] = [
   {
     year: 2023,
     citation:
-      'Latos M, Solecki M, Szymczak A i wsp. „Mini-midline”: Vascular Access in Specific Situations. Emerg Med Serv 2023;X(1):46–53.',
+      'Latos M, Solecki M, Szymczak A i wsp. “Mini-midline”: Vascular Access in Specific Situations. Emerg Med Serv 2023;X(1):46–53.',
   },
   {
     year: 2023,

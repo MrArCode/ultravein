@@ -6,6 +6,8 @@ export interface CompanyInfo {
   readonly phone: string;
   readonly phoneHref: string;
   readonly email: string;
+  /** Bank and account number for course fees, as published in the participation terms. */
+  readonly bankAccount: string;
   readonly facebookUrl: string;
   readonly instagramUrl: string;
 }
@@ -17,6 +19,7 @@ export const COMPANY: CompanyInfo = {
   phone: '+48 512 444 885',
   phoneHref: 'tel:+48512444885',
   email: 'ultravein@ultravein.pl',
+  bankAccount: 'Santander 26 1090 1753 0000 0001 6534 3109',
   facebookUrl: 'https://www.facebook.com/ultravein.education/',
   instagramUrl: 'https://www.instagram.com/ultravein',
 };

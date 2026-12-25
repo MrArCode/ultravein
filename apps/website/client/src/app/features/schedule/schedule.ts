@@ -1,9 +1,19 @@
 import { Component, computed, inject, input, InputSignal, Signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AgendaItem, CourseFormat, CourseProgram } from '../../core/models/course';
+import {
+  AgendaItem,
+  COURSE_FORMAT_LABELS,
+  COURSE_PLACE_LABELS,
+  CourseProgram,
+} from '../../core/models/course';
 import { CoursesService } from '../../core/services/courses.service';
 import { PageMetaService } from '../../core/services/page-meta.service';
-import { COURSE_FORMAT_PARAMS, parseCourseFormatParam } from '../../core/utils/course-format-param';
+import {
+  COURSE_FORMAT_PARAMS,
+  CourseFormatFilter,
+  matchesCourseFormat,
+  parseCourseFormatParam,
+} from '../../core/utils/course-format-param';
 import { buildNotifyMailto } from '../../core/utils/course-mailto';
 import { CourseAgenda } from '../../shared/ui/course-agenda/course-agenda';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
@@ -12,12 +22,13 @@ import { PageHeader } from '../../shared/ui/page-header/page-header';
 interface FormatFilter {
   readonly label: string;
   readonly param: string | null;
-  readonly format: CourseFormat | null;
+  readonly format: CourseFormatFilter | null;
 }
 
 /** A course without a scheduled date, with a link to ask about the next edition. */
 interface AwaitingCourse {
   readonly program: CourseProgram;
+  readonly place: string;
   readonly notifyHref: string;
 }
 
@@ -40,22 +51,25 @@ export class Schedule {
   ];
 
   protected readonly activeFilter: Signal<FormatFilter> = computed(() => {
-    const format: CourseFormat | null = parseCourseFormatParam(this.forma());
+    const format: CourseFormatFilter | null = parseCourseFormatParam(this.forma());
     return this.filters.find((filter: FormatFilter) => filter.format === format) ?? this.filters[0];
   });
 
   protected readonly items: Signal<readonly AgendaItem[]> = computed(() => {
-    const format: CourseFormat | null = this.activeFilter().format;
-    const agenda: readonly AgendaItem[] = this.courses.getAgenda();
-    return format === null
-      ? agenda
-      : agenda.filter((item: AgendaItem) => item.program.format === format);
+    const format: CourseFormatFilter | null = this.activeFilter().format;
+    return this.courses
+      .getAgenda()
+      .filter((item: AgendaItem) => matchesCourseFormat(item.program.format, format));
   });
 
   protected readonly awaiting: readonly AwaitingCourse[] = this.courses
     .getProgramsAwaitingDate()
     .map((program: CourseProgram): AwaitingCourse => ({
       program,
+      place:
+        program.format === 'online'
+          ? COURSE_FORMAT_LABELS.online
+          : `${COURSE_FORMAT_LABELS[program.format]}, ${COURSE_PLACE_LABELS[program.format]}`,
       notifyHref: buildNotifyMailto(program),
     }));
 
