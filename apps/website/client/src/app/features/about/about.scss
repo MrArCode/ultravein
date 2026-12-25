@@ -6,9 +6,24 @@
 
 .story {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
+}
+
+.story__number {
+  color: var(--uv-color-blue);
+  font: 520 1.25rem/1.2 var(--uv-font-heading);
+}
+
+.story--plain {
+  border-top: 1px solid var(--uv-color-line);
+  padding-top: var(--uv-section-space);
+
+  .story__text {
+    grid-column: 1 / -1;
+    max-width: 55rem;
+  }
 }
 
 .story--reverse .story__text {
@@ -19,6 +34,7 @@
   display: grid;
   gap: 1rem;
   max-width: 40rem;
+  color: var(--uv-color-muted);
 
   h2 {
     font-size: var(--uv-text-2xl);
@@ -28,7 +44,7 @@
 .story__image {
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: var(--uv-radius-lg);
+  border-radius: var(--uv-radius-md);
   object-fit: cover;
 }
 
@@ -44,11 +60,12 @@
 .partner {
   display: grid;
   gap: 0.4rem;
-  padding-left: 1.25rem;
-  border-left: 3px solid var(--uv-color-blue);
+  align-content: start;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--uv-color-line);
 
   h3 {
-    font-size: var(--uv-text-lg);
+    font-size: var(--uv-text-xl);
   }
 
   p {

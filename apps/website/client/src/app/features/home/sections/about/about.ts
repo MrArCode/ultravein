@@ -20,15 +20,15 @@ export class About {
   protected readonly highlights: readonly Highlight[] = [
     {
       title: 'Symulacja medyczna',
-      description: 'Pracujesz z aparatem USG i ćwiczysz na fantomach naczyniowych.',
+      description: 'Pod kontrolą USG ćwiczysz wkłucia na fantomach naczyniowych.',
     },
     {
       title: 'Małe grupy',
-      description: 'Instruktor obserwuje Twoją pracę i podpowiada, co możesz poprawić.',
+      description: 'Instruktor obserwuje Twoją technikę i podpowiada, co poprawić.',
     },
     {
       title: 'Aktualne wytyczne',
-      description: 'Omawiamy, jak stosować międzynarodowe standardy w pracy na oddziale.',
+      description: 'Wspólnie omawiamy, jak stosować zalecenia na oddziale.',
     },
   ];
 

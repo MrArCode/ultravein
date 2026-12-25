@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 640" fill="none">
+  <!-- Natural Earth, Admin 0 Countries 1:50m (public domain). Each dash marks an interior grid point.
+       Bounds: 13.6 to 24.6 degrees east, 48.8 to 55.2 degrees north. -->
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0.9">
+      <stop stop-color="#afc7ef"/>
+      <stop offset="0.55" stop-color="#7f9fd4"/>
+      <stop offset="1" stop-color="#557dbd"/>
+    </linearGradient>
+  </defs>
+  <path stroke="url(#ink)" stroke-width="5.8" stroke-linecap="round" stroke-dasharray="0.1 10.9"
+    d="M258 39H281 M214 50H303 M203 61H292 M181 72H292 M170 83H314 M346 83H490
+        M555 83H556 M148 94H578 M115 105H589 M82 116H589 M38 127H589 M60 138H589
+        M60 149H589 M49 160H600 M49 171H600 M49 182H600 M49 193H611 M49 204H611
+        M49 215H611 M38 226H611 M38 237H611 M49 248H611 M60 259H600 M71 270H578
+        M60 281H578 M71 292H567 M71 303H589 M71 314H600 M71 325H600 M71 336H600
+        M71 347H589 M71 358H589 M71 369H600 M82 380H600 M93 391H600 M93 402H611
+        M82 413H611 M82 424H83 M104 424H622 M104 435H622 M137 446H622 M170 457H622
+        M170 468H622 M159 479H193 M214 479H622 M170 490H193 M225 490H237 M258 490H600
+        M181 501H193 M247 501H589 M247 512H578 M280 523H567 M302 534H556 M302 545H556
+        M313 556H545 M324 567H336 M357 567H534 M324 578H325 M368 578H446 M478 578H545
+        M379 589H391 M511 589H545 M511 600H545 M533 611H545"/>
+</svg>

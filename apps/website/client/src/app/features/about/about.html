@@ -1,7 +1,9 @@
 <uv-page-header
   eyebrow="O nas"
-  title="Globalne standardy. Lokalna praktyka."
-  lead="UltraVein to inicjatywa szkoleniowa skoncentrowana na praktycznych aspektach dostępu naczyniowego i bezpiecznej terapii infuzyjnej. Nasze programy powstają w oparciu o aktualne międzynarodowe wytyczne i doświadczenie kliniczne."
+  title="Globalne standardy."
+  accent="Lokalna praktyka."
+  image="images/workshop-ultrasound.webp"
+  lead="Uczymy bezpiecznej terapii infuzyjnej i pracy z dostępem naczyniowym. Łączymy międzynarodowe wytyczne z doświadczeniem z polskich oddziałów."
 />
 
 <div class="uv-container stories">
@@ -9,9 +11,11 @@
     <section
       class="story"
       [class.story--reverse]="i % 2 === 1"
+      [class.story--plain]="!story.image"
       [attr.aria-labelledby]="'story-' + i"
     >
       <div class="story__text">
+        <span class="story__number" aria-hidden="true">0{{ i + 1 }}</span>
         <h2 [id]="'story-' + i">{{ story.title }}</h2>
         @for (paragraph of story.paragraphs; track $index) {
           <p>{{ paragraph }}</p>
@@ -21,6 +25,7 @@
         <img
           class="story__image"
           [ngSrc]="story.image"
+          [priority]="$first"
           width="960"
           height="720"
           [alt]="story.imageAlt"

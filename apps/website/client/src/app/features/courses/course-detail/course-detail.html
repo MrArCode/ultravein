@@ -4,16 +4,18 @@
     [eyebrow]="formatLabels[course.format]"
     [title]="course.title"
     [lead]="course.summary"
+    [image]="course.image"
+    [compactTitle]="true"
   >
-    <img
-      uvPageHeaderAside
-      class="detail__photo"
-      [ngSrc]="course.image"
-      width="960"
-      height="720"
-      priority
-      alt=""
-    />
+    <div class="detail__actions">
+      <a class="uv-button uv-button--primary" routerLink="." fragment="zapisy">
+        {{ course.format === 'in-house' ? 'Warunki szkolenia' : 'Szczegóły i zapisy' }}
+        <uv-icon name="arrow-right" />
+      </a>
+      @if (course.program.length || course.programPdfUrl) {
+        <a class="detail__jump" routerLink="." fragment="program">Program kursu</a>
+      }
+    </div>
   </uv-page-header>
 
   <div class="uv-container detail">
@@ -64,7 +66,9 @@
             @for (instructor of instructors(); track instructor.name) {
               <li class="instructor">
                 @if (instructor.photo) {
-                  <img [ngSrc]="instructor.photo" width="480" height="600" alt="" />
+                  <span class="instructor__portrait">
+                    <img [ngSrc]="instructor.photo" fill disableOptimizedSrcset alt="" />
+                  </span>
                 } @else {
                   <span class="instructor__placeholder" aria-hidden="true"
                     ><uv-icon name="users"
@@ -84,8 +88,8 @@
       }
     </div>
 
-    <aside class="detail__aside">
-      <div class="facts uv-surface">
+    <aside class="detail__aside" id="zapisy" aria-label="Informacje organizacyjne">
+      <div class="facts">
         <p class="facts__status">
           <span
             class="uv-pill"
@@ -158,7 +162,7 @@
         @if (callToAction(); as cta) {
           @if (cta.href) {
             <a class="uv-button uv-button--primary facts__cta" [href]="cta.href" rel="noopener">
-              {{ cta.label }}
+              {{ cta.label }} <uv-icon name="arrow-up-right" />
             </a>
           } @else {
             <a
@@ -166,7 +170,7 @@
               [routerLink]="cta.route"
               [fragment]="cta.fragment ?? undefined"
             >
-              {{ cta.label }}
+              {{ cta.label }} <uv-icon name="arrow-right" />
             </a>
           }
           <p class="facts__hint">{{ cta.hint }}</p>
@@ -181,8 +185,9 @@
     </aside>
   </div>
 } @else {
-  <uv-page-header eyebrow="Błąd 404" title="Nie znaleziono kursu" [lead]="notFoundDescription" />
-  <div class="uv-container uv-section">
-    <a class="uv-button uv-button--secondary" routerLink="/kursy">Zobacz wszystkie kursy</a>
-  </div>
+  <uv-page-header eyebrow="Błąd 404" title="Nie znaleziono kursu" [lead]="notFoundDescription">
+    <div class="detail__actions">
+      <a class="uv-button uv-button--primary" routerLink="/kursy">Zobacz wszystkie kursy</a>
+    </div>
+  </uv-page-header>
 }

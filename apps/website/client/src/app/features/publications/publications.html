@@ -1,20 +1,23 @@
 <uv-page-header
   eyebrow="Nauka i praktyka"
-  title="Publikacje"
+  title="Publikacje zespołu"
   [lead]="
-    'Najważniejsze prace, których autorami są eksperci UltraVein: ' +
-    total +
-    ' pozycje z lat ' +
+    'Artykuły, książki i rekomendacje z lat ' +
     years[years.length - 1] +
     '–' +
     years[0] +
-    ', w tym artykuły, książki, rekomendacje i stanowiska towarzystw naukowych.'
+    ' współtworzone przez ekspertów UltraVein.'
   "
 />
 
-<section class="uv-section" aria-labelledby="publications-title">
+<section class="uv-section uv-collection" aria-labelledby="publications-title">
   <div class="uv-container">
-    <h2 id="publications-title" class="uv-visually-hidden">Lista publikacji</h2>
+    <div class="publications__heading">
+      <h2 id="publications-title">Wybierz rok</h2>
+      <p aria-live="polite">
+        Liczba publikacji <strong>{{ visibleCount() }}</strong>
+      </p>
+    </div>
 
     <ul class="uv-chips publications__filters" aria-label="Filtruj według roku">
       <li>

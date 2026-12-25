@@ -94,10 +94,10 @@ h1 {
   }
 }
 
-.hero__about {
+.hero__map {
   display: inline-flex;
   align-items: center;
-  gap: 0.6em;
+  gap: min(0.6em, 1.3vw);
   min-height: 44px;
   color: #fff;
   font-size: clamp(0.875rem, 1.36vw, 1rem);
@@ -204,7 +204,7 @@ h1 {
   }
 
   .hero__actions {
-    gap: clamp(0.6rem, 4vw, 1.25rem);
+    gap: min(4vw, 1.25rem);
 
     .uv-button {
       padding-inline: 1.1em;
@@ -212,8 +212,25 @@ h1 {
     }
   }
 
-  .hero__about,
+  .hero__map,
   .hero__actions .uv-button {
     font-size: clamp(0.8125rem, 3.8vw, 0.875rem);
+  }
+}
+
+@media (max-width: 385px) {
+  .hero__actions {
+    gap: 0.625rem;
+  }
+
+  .hero__actions .uv-button {
+    padding-inline: 0.85em;
+    gap: 0.25em;
+  }
+}
+
+@media (max-width: 345px) {
+  .uv-button uv-icon {
+    display: none;
   }
 }

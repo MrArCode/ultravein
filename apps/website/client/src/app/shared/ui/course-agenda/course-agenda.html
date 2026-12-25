@@ -6,7 +6,7 @@
     <ul class="agenda__list">
       @for (item of group.items; track item.edition.id) {
         <li class="row uv-clickable">
-          <p class="row__date">
+          <time class="row__date" [attr.datetime]="item.edition.date">
             <span class="row__day">{{ item.edition.date | date: 'dd' }}</span>
             <span class="row__weekday row__weekday--long">{{
               item.edition.date | date: 'EEEE'
@@ -14,7 +14,7 @@
             <span class="row__weekday row__weekday--short">{{
               item.edition.date | date: 'EEE'
             }}</span>
-          </p>
+          </time>
 
           <div class="row__main">
             <a class="row__title uv-cover-link" [routerLink]="['/kursy', item.program.slug]">
@@ -44,7 +44,7 @@
               {{ item.program.priceNote }}
             }
           </p>
-          <span class="row__go uv-go" aria-hidden="true"><uv-icon name="arrow-right" /></span>
+          <span class="row__go uv-go" aria-hidden="true"><uv-icon name="arrow-up-right" /></span>
         </li>
       }
     </ul>

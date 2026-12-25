@@ -3,6 +3,20 @@ import { provideRouter } from '@angular/router';
 import { Hero } from './hero';
 
 describe('Hero', () => {
+  it('render_WhenChoosingTraining_LinksToCoursesAndTheWorkshopMap', async () => {
+    // arrange
+    TestBed.configureTestingModule({ imports: [Hero], providers: [provideRouter([])] });
+
+    // act
+    const fixture: ComponentFixture<Hero> = TestBed.createComponent(Hero);
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement as HTMLElement;
+
+    // assert
+    expect(element.querySelector('a[href="/kursy"]')).not.toBeNull();
+    expect(element.querySelector('a[href="/#mapa"]')?.textContent).toContain('Gdzie szkoliliśmy');
+  });
+
   it('changePhoto_WhenMovingAcrossBothEnds_WrapsAndUpdatesAlternativeText', async () => {
     // arrange
     TestBed.configureTestingModule({ imports: [Hero], providers: [provideRouter([])] });

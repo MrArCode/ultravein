@@ -1,7 +1,3 @@
-.schedule__filters {
-  margin-bottom: 2rem;
-}
-
 .schedule__empty {
   padding: 2rem;
   border: 1px dashed var(--uv-color-line);
@@ -31,13 +27,15 @@
   display: grid;
   gap: 0.25rem;
   min-width: 0;
+  flex: 1 1 20rem;
 }
 
 .awaiting__title {
   color: var(--uv-color-ink);
   font-family: var(--uv-font-heading);
-  font-size: var(--uv-text-lg);
-  font-weight: 600;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  font-weight: 550;
+  line-height: 1.3;
   text-decoration: none;
 
   &:hover {
@@ -48,6 +46,11 @@
 .awaiting__meta {
   color: var(--uv-color-muted);
   font-size: var(--uv-text-sm);
+}
+
+.awaiting__cta {
+  font-size: 0.9375rem;
+  border-width: 1px;
 }
 
 @media (max-width: 600px) {

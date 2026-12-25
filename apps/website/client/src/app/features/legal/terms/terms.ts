@@ -8,6 +8,7 @@ import { PageHeader } from '../../../shared/ui/page-header/page-header';
   selector: 'uv-terms',
   imports: [PageHeader, RouterLink],
   templateUrl: './terms.html',
+  styleUrl: './terms.scss',
 })
 export class Terms {
   protected readonly company: CompanyInfo = COMPANY;

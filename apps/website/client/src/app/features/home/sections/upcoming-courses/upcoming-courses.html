@@ -19,7 +19,13 @@
               <span class="event__year">{{ date | date: 'yyyy' }}</span>
             </time>
             <strong>{{ label?.name ?? item.program.title }}</strong>
-            <span class="event__topic">{{ label?.topic ?? item.edition.location }}</span>
+            @if (label) {
+              <span class="event__topic">{{ label.topic }}</span>
+            }
+            <span class="event__location">
+              <uv-icon [name]="item.program.format === 'online' ? 'monitor' : 'map-pin'" />
+              {{ item.edition.location }}
+            </span>
             <span class="uv-go"><uv-icon name="arrow-up-right" /></span>
           </a>
         </li>

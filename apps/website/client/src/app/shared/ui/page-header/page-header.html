@@ -1,0 +1,24 @@
+<div class="band" [class.band--photo]="image()" [class.band--compact]="compactTitle()">
+  @if (image(); as src) {
+    <div class="band__photo">
+      <img [ngSrc]="src" alt="" fill priority sizes="(max-width: 640px) 100vw, 60vw" />
+    </div>
+  }
+  <div class="uv-container">
+    <div class="band__text">
+      @if (eyebrow()) {
+        <p class="band__eyebrow">{{ eyebrow() }}</p>
+      }
+      <h1>
+        {{ title() }}
+        @if (accent()) {
+          <span> {{ accent() }}</span>
+        }
+      </h1>
+      @if (lead()) {
+        <p class="band__lead">{{ lead() }}</p>
+      }
+      <ng-content />
+    </div>
+  </div>
+</div>

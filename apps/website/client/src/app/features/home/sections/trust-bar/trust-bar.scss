@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-block: 0;
-  padding-bottom: var(--uv-section-space);
+  padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
   list-style: none;
 }
 
@@ -10,7 +10,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  padding-top: clamp(1.75rem, 3.5vw, 3rem);
+  padding-top: clamp(1.5rem, 2.8vw, 2.5rem);
   border-top: 1px solid var(--uv-color-line);
 
   &:not(:last-child) {
@@ -19,8 +19,8 @@
 }
 
 .trust__value {
-  color: var(--uv-color-ink);
-  font: 520 clamp(1.85rem, 3.5vw, 3.125rem)/1.1 var(--uv-font-heading);
+  color: var(--uv-color-blue);
+  font: 560 clamp(2rem, 3.85vw, 3.5rem)/1.1 var(--uv-font-heading);
   letter-spacing: -0.035em;
 }
 
@@ -42,6 +42,6 @@
   }
 
   .trust__value {
-    font-size: clamp(1.5rem, 6vw, 2rem);
+    font-size: clamp(1.625rem, 7.2vw, 2.25rem);
   }
 }

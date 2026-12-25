@@ -1,5 +1,3 @@
-@use '../../workshop';
-
 .about {
   display: grid;
   grid-template-columns: 0.86fr 1.14fr;
@@ -18,22 +16,13 @@
 }
 
 .about__content {
-  padding-block: 0.75rem;
+  padding-block: 0.25rem;
 
   .uv-section-header {
-    margin-bottom: 1.25rem;
+    margin-bottom: 0.75rem;
   }
 
-  .uv-eyebrow {
-    @include workshop.eyebrow(var(--uv-color-red));
-    color: var(--uv-color-ink);
-  }
-
-  h2 {
-    @include workshop.section-title;
-  }
-
-  p {
+  p:not(.uv-eyebrow) {
     color: var(--uv-color-muted);
     font-size: clamp(0.9375rem, 1.36vw, 1.0625rem);
     line-height: 1.55;
@@ -51,7 +40,7 @@
     display: grid;
     grid-template-columns: auto 1fr;
     column-gap: 1.25rem;
-    padding-block: 1rem;
+    padding-block: 0.875rem;
     border-top: 1px solid var(--uv-color-line);
 
     &::before {
@@ -80,7 +69,7 @@
 }
 
 .about__team {
-  padding-top: 1.5rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--uv-color-line);
 }
 

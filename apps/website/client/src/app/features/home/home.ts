@@ -3,13 +3,13 @@ import { PageMetaService } from '../../core/services/page-meta.service';
 import { About } from './sections/about/about';
 import { CourseFormats } from './sections/course-formats/course-formats';
 import { Hero } from './sections/hero/hero';
-import { HospitalCta } from './sections/hospital-cta/hospital-cta';
 import { TrustBar } from './sections/trust-bar/trust-bar';
 import { UpcomingCourses } from './sections/upcoming-courses/upcoming-courses';
+import { WorkshopMap } from './sections/workshop-map/workshop-map';
 
 @Component({
   selector: 'uv-home',
-  imports: [About, CourseFormats, Hero, HospitalCta, TrustBar, UpcomingCourses],
+  imports: [About, CourseFormats, Hero, TrustBar, UpcomingCourses, WorkshopMap],
   templateUrl: './home.html',
   styles: ':host { display: block; }',
 })

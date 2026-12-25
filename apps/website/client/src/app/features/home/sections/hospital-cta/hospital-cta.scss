@@ -1,61 +1,49 @@
 @use '../../workshop';
 
-.cta {
-  position: relative;
-  isolation: isolate;
-  background: var(--uv-home-navy);
+:host {
+  display: block;
+  align-self: end;
   color: #fff;
-
-  .cta__visual {
-    position: absolute;
-    inset: 0 0 0 auto;
-    z-index: -1;
-    width: 55%;
-    mask-image: linear-gradient(90deg, transparent, #0009 65%, #000b);
-  }
-
-  img {
-    object-fit: cover;
-  }
-
-  h2 {
-    margin-block: 1rem;
-    color: #fff;
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    font-weight: 540;
-    letter-spacing: -0.035em;
-    line-height: 1.08;
-
-    span {
-      display: block;
-      color: var(--uv-home-sky);
-    }
-  }
-
-  :focus-visible {
-    outline-color: var(--uv-home-sky);
-  }
 }
 
 .cta__eyebrow {
   @include workshop.eyebrow;
 }
 
+h2 {
+  margin-block: 1rem 1.25rem;
+  color: inherit;
+  font-size: clamp(2.25rem, 4.3vw, 3.75rem);
+  font-weight: 540;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+
+  span {
+    display: block;
+    color: var(--uv-home-sky);
+  }
+}
+
 .cta__lead {
-  color: #e0e9fa;
-  max-width: min(32rem, 50%);
+  color: #dae6fb;
+  max-width: 32rem;
+  font-size: clamp(0.9375rem, 1.32vw, 1.0625rem);
   line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .cta__actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem 1.75rem;
-  margin-top: 2rem;
+  gap: 0.5rem clamp(1rem, 2.25vw, 2rem);
+  margin-top: clamp(1.25rem, 2.25vw, 2rem);
+  font-size: clamp(0.875rem, 1.25vw, 1rem);
 
   .uv-button {
-    gap: 1em;
+    gap: 0.9em;
+    min-height: clamp(48px, 4vw, 54px);
+    font-size: inherit;
   }
 
   uv-icon {
@@ -66,7 +54,7 @@
 .cta__phone {
   display: inline-flex;
   align-items: center;
-  gap: 0.6em;
+  gap: 0.5em;
   color: #fff;
   text-decoration: none;
   min-height: 44px;
@@ -78,13 +66,21 @@
   }
 }
 
-@media (max-width: 760px) {
-  .cta .cta__visual {
-    width: 100%;
-    opacity: 0.42;
+:focus-visible {
+  outline-color: var(--uv-home-sky);
+}
+
+@media (max-width: 480px) {
+  h2 {
+    font-size: clamp(2.125rem, 9.5vw, 2.75rem);
   }
 
-  .cta__lead {
-    max-width: 30rem;
+  .cta__actions {
+    gap: 0.25rem 1rem;
+
+    .uv-button {
+      padding-inline: 1em;
+      gap: 0.5em;
+    }
   }
 }

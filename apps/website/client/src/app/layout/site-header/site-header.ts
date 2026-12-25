@@ -16,9 +16,8 @@ export class SiteHeader {
     queryParams: 'ignored',
     fragment: 'ignored',
   });
-  protected readonly navItems: readonly NavItem[] = NAV_ITEMS;
-  protected readonly homeLinks: readonly NavItem[] = NAV_ITEMS.filter(
-    (item: NavItem) => item.path !== '/terminarz' && item.path !== '/o-nas',
+  protected readonly navItems: readonly NavItem[] = NAV_ITEMS.filter(
+    (item: NavItem) => item.path !== '/terminarz',
   );
   protected readonly menuOpen: WritableSignal<boolean> = signal(false);
 

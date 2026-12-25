@@ -39,6 +39,7 @@ describe('UpcomingCourses', () => {
       '/kursy/central-line-care',
       '/kursy/ratowac-czy-usuwac',
     ]);
+    expect(element.querySelector('.event__location')?.textContent).toContain('Warszawa');
     expect(element.querySelector('time')?.dateTime).toBe('2027-04-17');
     expect(element.querySelector('time')?.textContent).toContain('kwi');
   });

@@ -1,31 +1,39 @@
 @let item = program();
-<article class="card uv-surface uv-clickable">
-  <img class="card__image" [ngSrc]="item.image" width="960" height="720" alt="" />
-  <div class="card__body">
-    <p class="card__format" [class.card__format--online]="item.format === 'online'">
+<a class="card uv-clickable" [routerLink]="['/kursy', item.slug]" [attr.aria-label]="item.title">
+  <div class="card__visual">
+    <img
+      [ngSrc]="item.image"
+      fill
+      sizes="(max-width: 680px) 100vw, (max-width: 1080px) 50vw, 33vw"
+      alt=""
+    />
+    <p class="card__format">
       <uv-icon [name]="formatIcons[item.format]" />
       {{ formatLabels[item.format] }}
     </p>
     <h3 class="card__title">
-      <a class="uv-cover-link" [routerLink]="['/kursy', item.slug]">{{ item.title }}</a>
+      {{ item.title }}
     </h3>
-    <p class="card__summary">{{ item.summary }}</p>
-    <p class="card__footer">
-      <span class="card__price">
-        @if (item.pricePln !== null) {
-          {{ item.pricePln | currency: 'PLN' : 'symbol-narrow' : '1.0-0' }}
-        } @else {
-          {{ item.priceNote }}
-        }
-      </span>
-      <span
-        class="uv-pill"
-        [class.uv-pill--info]="availability() === 'open'"
-        [class.uv-pill--muted]="availability() !== 'open'"
-      >
-        {{ availabilityLabels[availability()] }}
-      </span>
-      <span class="uv-go" aria-hidden="true"><uv-icon name="arrow-right" /></span>
-    </p>
   </div>
-</article>
+  <div class="card__body">
+    <p class="card__summary">{{ item.summary }}</p>
+    <div class="card__footer">
+      <div>
+        <p class="card__status" [class.card__status--open]="availability() === 'open'">
+          @if (edition(); as date) {
+            <time [attr.datetime]="date.date">{{ date.date | date: 'd MMMM y' }}</time> ·
+          }
+          {{ availabilityLabels[availability()] }}
+        </p>
+        <p class="card__price">
+          @if (item.pricePln !== null) {
+            {{ item.pricePln | currency: 'PLN' : 'symbol-narrow' : '1.0-0' }}
+          } @else {
+            {{ item.priceNote }}
+          }
+        </p>
+      </div>
+      <span class="uv-go" aria-hidden="true"><uv-icon name="arrow-up-right" /></span>
+    </div>
+  </div>
+</a>

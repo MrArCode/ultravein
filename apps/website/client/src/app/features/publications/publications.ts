@@ -17,8 +17,6 @@ interface YearGroup {
   styleUrl: './publications.scss',
 })
 export class Publications {
-  protected readonly total: number = PUBLICATIONS.length;
-
   protected readonly years: readonly number[] = [
     ...new Set(PUBLICATIONS.map((publication: Publication) => publication.year)),
   ].sort((a: number, b: number) => b - a);
@@ -35,6 +33,10 @@ export class Publications {
         items: PUBLICATIONS.filter((publication: Publication) => publication.year === year),
       }));
   });
+
+  protected readonly visibleCount: Signal<number> = computed(() =>
+    this.groups().reduce((count: number, group: YearGroup) => count + group.items.length, 0),
+  );
 
   constructor() {
     inject(PageMetaService).setDescription(

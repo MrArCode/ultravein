@@ -1,27 +1,31 @@
 <uv-page-header
-  eyebrow="Kalendarz"
+  eyebrow="Kalendarz szkoleń"
   title="Terminarz kursów"
-  lead="Wszystkie zaplanowane edycje w jednym miejscu. Kliknij kurs, żeby zobaczyć program i zapisać się."
+  image="images/courses/workshop-kits.webp"
+  lead="Wybierz termin w Warszawie lub online. W szczegółach kursu znajdziesz program i informacje o zapisach."
 />
 
-<section class="uv-section" aria-labelledby="schedule-title">
+<section class="uv-section uv-collection" aria-labelledby="schedule-title">
   <div class="uv-container">
     <h2 id="schedule-title" class="uv-visually-hidden">Zaplanowane terminy</h2>
 
-    <ul class="uv-chips schedule__filters" aria-label="Filtruj według formy">
-      @for (filter of filters; track filter.label) {
-        <li>
-          <a
-            class="uv-chip"
-            [class.uv-chip--active]="activeFilter() === filter"
-            routerLink="/terminarz"
-            [queryParams]="filter.param ? { forma: filter.param } : {}"
-            [attr.aria-current]="activeFilter() === filter ? 'true' : null"
-            >{{ filter.label }}</a
-          >
-        </li>
-      }
-    </ul>
+    <div class="uv-filter-bar">
+      <ul class="uv-chips schedule__filters" aria-label="Filtruj według formy">
+        @for (filter of filters; track filter.label) {
+          <li>
+            <a
+              class="uv-chip"
+              [class.uv-chip--active]="activeFilter() === filter"
+              routerLink="/terminarz"
+              [queryParams]="filter.param ? { forma: filter.param } : {}"
+              [attr.aria-current]="activeFilter() === filter ? 'true' : null"
+              >{{ filter.label }}</a
+            >
+          </li>
+        }
+      </ul>
+      <a routerLink="/kursy" class="uv-link-arrow">Wszystkie kursy</a>
+    </div>
 
     @if (items().length) {
       <uv-course-agenda [items]="items()" />

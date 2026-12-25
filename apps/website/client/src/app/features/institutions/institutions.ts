@@ -1,4 +1,5 @@
 import { Component, inject, signal, WritableSignal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { COMPANY, CompanyInfo } from '../../core/data/company.data';
 import { CourseProgram } from '../../core/models/course';
 import { CoursesService } from '../../core/services/courses.service';
@@ -16,7 +17,7 @@ interface Step {
 
 @Component({
   selector: 'uv-institutions',
-  imports: [CourseCard, Icon, PageHeader],
+  imports: [CourseCard, Icon, PageHeader, RouterLink],
   templateUrl: './institutions.html',
   styleUrl: './institutions.scss',
 })

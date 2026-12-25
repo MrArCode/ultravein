@@ -1,14 +1,15 @@
 <uv-page-header
   eyebrow="Kontakt"
-  title="Napisz do nas"
-  lead="Pytania o kursy, terminy, faktury dla pracodawcy albo szkolenie w placówce. Odpowiadamy zwykle w ciągu kilku dni roboczych."
+  title="Porozmawiajmy"
+  accent="o szkoleniu."
+  image="images/format-online.webp"
+  lead="Pomożemy Ci wybrać kurs, ustalić szczegóły udziału lub uzyskać fakturę dla pracodawcy. Zwykle odpowiadamy w ciągu kilku dni roboczych."
 />
 
 <section class="uv-section" aria-labelledby="contact-title">
   <div class="uv-container contact">
-    <h2 id="contact-title" class="uv-visually-hidden">Dane kontaktowe i formularz</h2>
-
     <div class="contact__details">
+      <h2 id="contact-title">Dane kontaktowe</h2>
       <ul class="contact__list">
         <li>
           <uv-icon name="phone" />
@@ -47,11 +48,18 @@
 
       <p class="contact__hint">
         Szukasz szkolenia dla całego zespołu?
-        <a routerLink="/dla-placowek" fragment="zapytanie">Wypełnij zapytanie dla placówek</a>.
+        <a class="uv-link-arrow" routerLink="/dla-placowek" fragment="zapytanie"
+          >Zapytaj o warsztaty w placówce</a
+        >
       </p>
     </div>
 
-    <form class="contact__form uv-surface" (submit)="submitMessage($event)">
+    <form
+      class="contact__form uv-form"
+      aria-labelledby="message-title"
+      (submit)="submitMessage($event)"
+    >
+      <h2 id="message-title">Napisz do nas</h2>
       <div class="uv-field">
         <label for="name">Imię i nazwisko</label>
         <input id="name" name="name" type="text" required autocomplete="name" />
@@ -68,11 +76,15 @@
         <label for="message">Wiadomość</label>
         <textarea id="message" name="message" required></textarea>
       </div>
-      <div class="contact__actions">
-        <button type="submit" class="uv-button uv-button--primary">Wyślij wiadomość</button>
-        <p class="contact__note">
+      <div class="uv-form__actions">
+        <button type="submit" class="uv-button uv-button--primary">
+          Przygotuj wiadomość <uv-icon name="arrow-right" />
+        </button>
+        <p role="status">
           @if (handedOver()) {
-            Otworzyliśmy wiadomość w Twoim programie pocztowym. Wyślij ją, a odezwiemy się.
+            Wyślij wiadomość w programie pocztowym. Jeśli się nie otworzył, napisz na
+            <a href="mailto:{{ company.email }}">{{ company.email }}</a
+            >.
           } @else {
             Formularz przygotuje wiadomość w Twoim programie pocztowym.
           }

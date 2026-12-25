@@ -1,0 +1,74 @@
+<section id="mapa" class="uv-section" aria-labelledby="cta-title">
+  <div class="uv-container workshops">
+    <uv-hospital-cta />
+
+    <div class="workshops__graphic">
+      <div class="map" role="group" aria-label="Mapa warsztatów. Wybierz miasto">
+        <img src="images/poland-dots.svg" width="660" height="640" loading="lazy" alt="" />
+        @for (point of points; track point.city) {
+          <button
+            type="button"
+            class="marker"
+            [class.marker--example]="point.example"
+            [class.marker--south]="point.y > 85"
+            [style.left.%]="point.x"
+            [style.top.%]="point.y"
+            [attr.aria-pressed]="selectedIndex() === $index"
+            aria-controls="workshop-details"
+            (click)="selectLocation($index, details)"
+          >
+            <span class="marker__name">{{ point.city }}</span>
+            @if (point.example) {
+              <span class="uv-visually-hidden"> – przykładowa lokalizacja</span>
+            }
+          </button>
+        }
+      </div>
+      @if (hasExamples) {
+        <div class="legend">
+          <span>Szkolenia</span>
+          <span>Przykładowe lokalizacje</span>
+        </div>
+      }
+    </div>
+
+    <div class="workshops__details" #details>
+      <div class="controls">
+        <button
+          type="button"
+          aria-label="Poprzednie miasto"
+          aria-controls="workshop-details"
+          (click)="changeLocation(-1)"
+        >
+          <uv-icon name="arrow-right" />
+        </button>
+        <button
+          type="button"
+          aria-label="Następne miasto"
+          aria-controls="workshop-details"
+          (click)="changeLocation(1)"
+        >
+          <uv-icon name="arrow-right" />
+        </button>
+      </div>
+      @let place = selected();
+      <div id="workshop-details" aria-live="polite" aria-atomic="true">
+        <h3><uv-icon name="map-pin" />{{ place.city }}</h3>
+        <p class="date">{{ place.example ? 'Przykładowa lokalizacja' : place.dateLabel }}</p>
+        <h4>{{ place.title }}</h4>
+        <p>{{ place.description }}</p>
+        @if (place.courseSlug) {
+          <a class="uv-link-arrow" [routerLink]="['/kursy', place.courseSlug]"
+            >Zobacz program kursu</a
+          >
+        } @else if (place.reportUrl) {
+          <a class="uv-link-arrow" [href]="place.reportUrl" target="_blank" rel="noopener"
+            >Relacja z warsztatów<span class="uv-visually-hidden">
+              (otwiera się w nowej karcie)</span
+            ></a
+          >
+        }
+      </div>
+    </div>
+  </div>
+</section>

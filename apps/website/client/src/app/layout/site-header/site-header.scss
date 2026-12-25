@@ -1,33 +1,55 @@
+:host {
+  display: contents;
+}
+
 .header {
   position: sticky;
   top: 0;
   z-index: 50;
-  border-bottom: 1px solid var(--uv-color-line);
-  background: rgb(255 255 255 / 94%);
-  backdrop-filter: blur(10px);
+  background: var(--uv-home-navy);
+  color: #fff;
+  font-size: clamp(0.875rem, 1.27vw, 1rem);
+
+  :focus-visible {
+    outline-color: var(--uv-home-sky);
+  }
+}
+
+.header--home {
+  position: absolute;
+  inset: 0 0 auto;
+  background: transparent;
 }
 
 .header__bar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: clamp(0.4rem, 2vw, 1.5rem);
   min-height: var(--uv-header-height);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto var(--uv-gutter) 0;
+    height: 1px;
+    background: rgb(255 255 255 / 24%);
+  }
 }
 
 .header__logo img {
-  width: auto;
-  height: 30px;
+  width: clamp(7rem, 16.3vw, 12rem);
 }
 
 .header__toggle {
   display: none;
-  width: 48px;
+  width: 40px;
   height: 48px;
   border: 0;
   border-radius: var(--uv-radius-md);
   background: transparent;
-  color: var(--uv-color-navy);
+  color: inherit;
   cursor: pointer;
 }
 
@@ -76,74 +98,28 @@
   }
 }
 
-.header__nav {
-  display: flex;
-  align-items: center;
-  gap: 1.75rem;
-}
-
 .header__links {
   display: flex;
-  gap: 1.5rem;
+  gap: clamp(1rem, 2.2vw, 2.25rem);
   margin: 0;
   padding: 0;
   list-style: none;
 
   a {
-    color: var(--uv-color-ink);
+    color: #fff;
     font-weight: 500;
     text-decoration: none;
 
     &:hover,
     &.is-active {
-      color: var(--uv-color-blue);
-    }
-  }
-}
-
-.header--home {
-  position: absolute;
-  inset: 0 0 auto;
-  background: transparent;
-  border: none;
-  backdrop-filter: none;
-  color: #fff;
-  font-size: clamp(0.875rem, 1.27vw, 1rem);
-
-  .header__bar {
-    position: relative;
-    gap: clamp(0.4rem, 2vw, 1.5rem);
-
-    &::after {
-      content: '';
-      position: absolute;
-      inset: auto var(--uv-gutter) 0;
-      height: 1px;
-      background: rgb(255 255 255 / 24%);
-    }
-  }
-
-  .header__logo img {
-    width: clamp(7rem, 16.3vw, 12rem);
-    height: auto;
-  }
-
-  .header__toggle {
-    color: inherit;
-    width: 40px;
-  }
-
-  .header__links a {
-    color: #fff;
-
-    &:hover {
       text-decoration: underline;
-      text-underline-offset: 0.4em;
+      text-underline-offset: 0.45em;
     }
-  }
 
-  :focus-visible {
-    outline-color: var(--uv-home-sky);
+    &.is-active {
+      text-decoration-color: #ff514f;
+      text-decoration-thickness: 2px;
+    }
   }
 }
 
@@ -163,7 +139,8 @@
     font-size: 1.25em;
   }
 
-  &:hover {
+  &:hover,
+  &.is-active {
     color: var(--uv-home-navy);
     background: #fff;
   }
@@ -179,28 +156,34 @@
   }
 }
 
-@mixin mobile-menu {
+@media (max-width: 760px) {
+  .header__bar {
+    min-height: 66px;
+  }
+
+  .header__schedule {
+    margin-left: auto;
+    font-size: 0.8125rem;
+    padding-inline: 0.85em;
+  }
+
   .header__toggle {
     display: block;
   }
 
   .header__nav {
     position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
+    inset: 100% 0 auto;
     display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1rem;
+    max-height: calc(100dvh - 66px);
+    overflow: auto;
     padding: 1rem var(--uv-gutter) 1.5rem;
-    border-bottom: 1px solid var(--uv-color-line);
-    background: var(--uv-color-surface);
+    background: var(--uv-home-navy);
     box-shadow: var(--uv-shadow-float);
   }
 
   .header__nav--open {
-    display: flex;
+    display: block;
   }
 
   .header__links {
@@ -210,39 +193,8 @@
     a {
       display: block;
       padding: 0.85rem 0;
-      border-bottom: 1px solid var(--uv-color-line);
+      border-bottom: 1px solid rgb(255 255 255 / 20%);
       font-size: var(--uv-text-lg);
     }
-  }
-}
-
-@media (760px < width <= 1080px) {
-  .header:not(.header--home) {
-    @include mobile-menu;
-  }
-}
-
-@media (max-width: 760px) {
-  @include mobile-menu;
-
-  .header--home {
-    .header__bar {
-      min-height: 66px;
-    }
-
-    .header__nav {
-      background: var(--uv-home-navy);
-      border-bottom: none;
-    }
-
-    .header__links a {
-      border-color: rgb(255 255 255 / 20%);
-    }
-  }
-
-  .header__schedule {
-    margin-left: auto;
-    font-size: 0.8125rem;
-    padding-inline: 0.85em;
   }
 }

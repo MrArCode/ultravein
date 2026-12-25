@@ -1,17 +1,23 @@
 <uv-page-header
   eyebrow="Dla szpitali i placówek"
-  title="Przeszkolimy cały zespół na miejscu"
-  lead="Jednodniowe szkolenia zamknięte w szpitalach i innych placówkach, w małych grupach od 6 do 18 osób. Program, termin i warunki ustalamy indywidualnie."
-/>
+  title="Przeszkolimy zespół"
+  accent="na miejscu."
+  image="images/format-hospital.webp"
+  lead="Jednodniowe warsztaty dla 6–18 osób. Przywieziemy aparaty USG, fantomy i zestawy do ćwiczeń. Program i termin uzgodnimy z Twoim zespołem."
+>
+  <a class="uv-button uv-button--primary programs__cta" routerLink="." fragment="zapytanie">
+    Zapytaj o szkolenie <uv-icon name="arrow-right" />
+  </a>
+</uv-page-header>
 
 <section class="uv-section" aria-labelledby="programs-title">
   <div class="uv-container">
     <div class="uv-section-header">
-      <p class="uv-eyebrow">Programy</p>
-      <h2 id="programs-title">Co możemy poprowadzić w Twojej placówce</h2>
+      <p class="uv-eyebrow">Oferta</p>
+      <h2 id="programs-title">Warsztaty w Twojej placówce</h2>
       <p>
-        Realizujemy także inne, spersonalizowane formy szkoleń teoretycznych i warsztatowych.
-        Napisz, a zaproponujemy program.
+        Wybierz jeden z programów lub napisz, co chcecie przećwiczyć. Dopasujemy zajęcia do potrzeb
+        oddziału.
       </p>
     </div>
 
@@ -33,7 +39,7 @@
     <ol class="steps">
       @for (step of steps; track step.title; let i = $index) {
         <li class="step">
-          <span class="step__number">{{ i + 1 }}</span>
+          <span class="step__number" aria-hidden="true">0{{ i + 1 }}</span>
           <h3>{{ step.title }}</h3>
           <p>{{ step.description }}</p>
         </li>
@@ -46,7 +52,7 @@
   <div class="uv-container inquiry">
     <div class="inquiry__intro">
       <div class="uv-section-header">
-        <p class="uv-eyebrow">Zapytanie</p>
+        <p class="uv-eyebrow">Kontakt z zespołem</p>
         <h2 id="inquiry-title">Zapytaj o szkolenie</h2>
         <p>Odpowiadamy zwykle w ciągu kilku dni roboczych. Możesz też po prostu zadzwonić.</p>
       </div>
@@ -60,7 +66,7 @@
       </ul>
     </div>
 
-    <form class="inquiry__form uv-surface" (submit)="submitInquiry($event)">
+    <form class="inquiry__form uv-form" (submit)="submitInquiry($event)">
       <div class="uv-field">
         <label for="institution">Nazwa placówki</label>
         <input
@@ -115,11 +121,15 @@
           placeholder="Czego potrzebuje Wasz zespół? Orientacyjny termin?"
         ></textarea>
       </div>
-      <div class="inquiry__actions inquiry__wide">
-        <button type="submit" class="uv-button uv-button--primary">Wyślij zapytanie</button>
-        <p class="inquiry__note">
+      <div class="uv-form__actions inquiry__wide">
+        <button type="submit" class="uv-button uv-button--primary">
+          Przygotuj zapytanie <uv-icon name="arrow-right" />
+        </button>
+        <p role="status">
           @if (handedOver()) {
-            Otworzyliśmy wiadomość w Twoim programie pocztowym. Wyślij ją, a odezwiemy się.
+            Wyślij zapytanie w programie pocztowym. Jeśli się nie otworzył, napisz na
+            <a href="mailto:{{ company.email }}">{{ company.email }}</a
+            >.
           } @else {
             Formularz przygotuje wiadomość w Twoim programie pocztowym.
           }
