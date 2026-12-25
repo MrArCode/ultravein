@@ -1,3 +1,5 @@
+@use '../../../styles/workshop';
+
 .stories {
   display: grid;
   gap: clamp(3rem, 7vw, 5.5rem);
@@ -13,25 +15,16 @@
 
 .story__number {
   color: var(--uv-color-blue);
-  font: 520 1.25rem/1.2 var(--uv-font-heading);
+  font: 500 1.25rem/1.2 var(--uv-font-heading);
 }
 
-.story--plain {
-  border-top: 1px solid var(--uv-color-line);
-  padding-top: var(--uv-section-space);
+// The columns are swapped too, so all photos have the same size.
+.story--reverse {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
 
   .story__text {
-    grid-column: 1 / -1;
-    max-width: 55rem;
-
-    p {
-      max-width: var(--uv-measure);
-    }
+    order: 2;
   }
-}
-
-.story--reverse .story__text {
-  order: 2;
 }
 
 .story__text {
@@ -41,22 +34,26 @@
   color: var(--uv-color-muted);
 
   h2 {
-    font-size: var(--uv-title-xl);
+    @include workshop.section-title;
   }
 }
 
-.story__image {
-  width: 100%;
+.story__photo {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 4 / 3;
   border-radius: var(--uv-radius-md);
-  object-fit: cover;
+
+  img {
+    object-fit: cover;
+  }
 }
 
 .partners {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-  margin: 0 0 2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  margin: 0 0 2.5rem;
   padding: 0;
   list-style: none;
 }
@@ -73,7 +70,13 @@
   }
 
   p {
+    max-width: var(--uv-measure);
     color: var(--uv-color-muted);
+  }
+
+  // The main partner has the longest description and takes the whole first row.
+  &:first-child {
+    grid-column: 1 / -1;
   }
 }
 
@@ -85,7 +88,7 @@
 
 @media (max-width: 860px) {
   .story {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .story--reverse .story__text {
@@ -93,6 +96,6 @@
   }
 
   .partners {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

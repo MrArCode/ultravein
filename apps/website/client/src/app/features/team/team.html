@@ -1,7 +1,8 @@
 <uv-page-header
   eyebrow="Zespół UltraVein"
   title="Poznaj instruktorów"
-  image="images/format-stationary.webp"
+  image="images/hero/workshop-instructor.webp"
+  imageFocus="center 20%"
   lead="Na warsztatach spotkasz specjalistów pielęgniarstwa anestezjologicznego i intensywnej opieki, ratowników medycznych i autorów publikacji naukowych."
 />
 
@@ -32,12 +33,11 @@
               <ul class="member__profiles">
                 @for (link of links; track link.network) {
                   <li>
-                    <a
-                      [href]="link.url"
-                      target="_blank"
-                      rel="noopener"
-                      [attr.aria-label]="link.network + ': ' + profile.member.name"
-                      >{{ link.network }}</a
+                    <a [href]="link.url" target="_blank" rel="noopener"
+                      >{{ link.network
+                      }}<span class="uv-visually-hidden">
+                        – {{ profile.member.name }} (otwiera się w nowej karcie)</span
+                      ></a
                     >
                   </li>
                 }
@@ -50,7 +50,7 @@
               <ul class="member__courses">
                 @for (course of profile.courses; track course.slug) {
                   <li>
-                    <a [routerLink]="['/kursy', course.slug]">{{ course.title }}</a>
+                    <a [routerLink]="['/kursy', course.slug]">{{ course.shortTitle }}</a>
                   </li>
                 }
               </ul>
@@ -82,7 +82,7 @@
               <ul class="member__courses collab__courses">
                 @for (course of profile.courses; track course.slug) {
                   <li>
-                    <a [routerLink]="['/kursy', course.slug]">{{ course.title }}</a>
+                    <a [routerLink]="['/kursy', course.slug]">{{ course.shortTitle }}</a>
                   </li>
                 }
               </ul>

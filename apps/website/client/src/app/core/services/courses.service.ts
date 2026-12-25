@@ -25,11 +25,9 @@ export class CoursesService {
 
   /** Courses of a format: first those with a date, the nearest one on top, then the others. */
   getProgramsByFormat(format: CourseFormatFilter | null): readonly CourseProgram[] {
-    const nextDate: (program: CourseProgram) => string = (program: CourseProgram): string =>
-      this.getEditionsOf(program.slug)[0]?.date ?? '9999';
-    return this.programs
-      .filter((program: CourseProgram) => matchesCourseFormat(program.format, format))
-      .sort((a: CourseProgram, b: CourseProgram) => nextDate(a).localeCompare(nextDate(b)));
+    return this.sortByNextDate(
+      this.programs.filter((program: CourseProgram) => matchesCourseFormat(program.format, format)),
+    );
   }
 
   /** Editions that are not over yet, joined with their courses, earliest first. */
@@ -66,8 +64,10 @@ export class CoursesService {
   }
 
   getProgramsTaughtBy(instructorName: string): readonly CourseProgram[] {
-    return this.programs.filter((program: CourseProgram) =>
-      program.instructors.includes(instructorName),
+    return this.sortByNextDate(
+      this.programs.filter((program: CourseProgram) =>
+        program.instructors.includes(instructorName),
+      ),
     );
   }
 
@@ -77,6 +77,15 @@ export class CoursesService {
       return 'planned';
     }
     return program.availability;
+  }
+
+  /** Courses with a date first, the nearest one on top; the others keep their order. */
+  private sortByNextDate(programs: readonly CourseProgram[]): readonly CourseProgram[] {
+    const nextDate: (program: CourseProgram) => string = (program: CourseProgram): string =>
+      this.getEditionsOf(program.slug)[0]?.date ?? '9999';
+    return [...programs].sort((a: CourseProgram, b: CourseProgram) =>
+      nextDate(a).localeCompare(nextDate(b)),
+    );
   }
 
   private getUpcomingEditions(): CourseEdition[] {

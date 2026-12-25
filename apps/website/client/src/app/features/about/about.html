@@ -11,7 +11,6 @@
     <section
       class="story"
       [class.story--reverse]="i % 2 === 1"
-      [class.story--plain]="!story.image"
       [attr.aria-labelledby]="'story-' + i"
     >
       <div class="story__text">
@@ -21,16 +20,16 @@
           <p>{{ paragraph }}</p>
         }
       </div>
-      @if (story.image) {
+      <div class="story__photo">
         <img
-          class="story__image"
           [ngSrc]="story.image"
-          [priority]="$first"
-          width="960"
-          height="720"
           [alt]="story.imageAlt"
+          [style.object-position]="story.imageFocus"
+          [priority]="$first"
+          fill
+          sizes="(max-width: 860px) 100vw, 40vw"
         />
-      }
+      </div>
     </section>
   }
 </div>

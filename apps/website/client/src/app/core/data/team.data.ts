@@ -18,9 +18,9 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
   {
     name: 'Maciej Latos',
     role: 'Członek Zarządu',
-    headline: 'Dr n. med. i n. o zdr., certyfikat\u00a0VA-BC™',
+    headline: 'Dr n. med. i n. o zdr., certyfikat\u00a0VA-\u2060BC™',
     credentials:
-      'Dr n. med. i n. o zdr., magister pielęgniarstwa, specjalista pielęgniarstwa anestezjologicznego i intensywnej opieki, Vascular Access Board Certified (VA-BC™)',
+      'Dr n. med. i n. o zdr., magister pielęgniarstwa, specjalista pielęgniarstwa anestezjologicznego i intensywnej opieki, Vascular Access Board Certified (VA-\u2060BC™)',
     bio: 'Członek Infusion Nurses Society, Association for Vascular Access oraz Global Vascular Access Network (GloVANet/WoCoVA). Przewodniczący Grupy Roboczej „Bezpieczny Dostęp Naczyniowy” Rady Ekspertów Koalicji na Rzecz Bezpieczeństwa Szpitali. Redaktor czasopisma European Journal of Infusion Nursing.',
     photo: 'images/team/maciej-latos.webp',
     profiles: [
@@ -55,14 +55,14 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
     name: 'Bartosz Sadownik',
     role: 'Instruktor',
     credentials:
-      'Współautor książek „Dostępy naczyniowe w praktyce klinicznej” (PZWL 2022) i „Cewniki pośrednie i długie kaniule dożylne w praktyce klinicznej” (PZWL 2025)',
+      'Współautor książek „Dostępy naczyniowe w praktyce klinicznej” (PZWL\u00a02022) i „Cewniki pośrednie i długie kaniule dożylne w praktyce klinicznej” (PZWL\u00a02025)',
     bio: null,
     photo: null,
   },
   {
     name: 'Natalia Sak-Dankosky',
     role: 'Instruktor',
-    credentials: 'Współautorka książki „Dostępy naczyniowe w praktyce klinicznej” (PZWL 2022)',
+    credentials: 'Współautorka książki „Dostępy naczyniowe w praktyce klinicznej” (PZWL\u00a02022)',
     bio: null,
     photo: null,
   },

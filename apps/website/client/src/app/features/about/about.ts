@@ -4,12 +4,14 @@ import { RouterLink } from '@angular/router';
 import { PageMetaService } from '../../core/services/page-meta.service';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
 
-/** A block of the company story, with an optional photo beside it. */
+/** A block of the company story with a photo beside it. */
 interface Story {
   readonly title: string;
   readonly paragraphs: readonly string[];
-  readonly image: string | null;
+  readonly image: string;
   readonly imageAlt: string;
+  /** Part of the photo kept in view when it is cropped (CSS object-position). */
+  readonly imageFocus: string;
 }
 
 /** An organisation the team works with. */
@@ -32,8 +34,9 @@ export class About {
         'Jesteśmy zespołem instruktorów z wieloletnim doświadczeniem klinicznym i dydaktycznym. Przez lata szkoliliśmy w obszarach ratownictwa medycznego, pierwszej pomocy oraz medycyny taktycznej, budując fundamenty nowoczesnego podejścia do edukacji medycznej, opartej na praktyce, odpowiedzialności i bezpieczeństwie pacjenta.',
         'W 2020 roku byliśmy częścią procesu tworzenia pierwszego zespołu dostępów naczyniowych w Polsce. Od tego momentu konsekwentnie rozwijamy szkolenia z zakresu dostępów naczyniowych, prowadząc kursy w Polsce i za granicą oraz wspierając wdrażanie rozwiązań systemowych w codziennej praktyce klinicznej.',
       ],
-      image: 'images/format-stationary.webp',
-      imageAlt: 'Uczestnicy warsztatów stacjonarnych przy stanowiskach ćwiczeniowych',
+      image: 'images/hero/workshop-instructor.webp',
+      imageAlt: 'Instruktor Maciej Latos podczas warsztatów',
+      imageFocus: 'center 24%',
     },
     {
       title: 'Globalne standardy i lokalna wiedza',
@@ -42,7 +45,8 @@ export class About {
         'Nasze doświadczenia kliniczne konfrontujemy z aktualnymi standardami bezpiecznej kaniulacji i prowadzenia linii naczyniowej, opracowywanymi przez wiodące organizacje międzynarodowe. Debatę na temat poprawy jakości w obszarze doboru odpowiedniego dostępu naczyniowego dla właściwego pacjenta, we właściwym czasie, rozpoczęliśmy w 2020 roku. Od tego czasu realizujemy liczne inicjatywy lokalne i ogólnopolskie, których celem jest zwiększanie świadomości potrzeby standaryzacji w dziedzinie, z której elementów personel medyczny korzysta każdego dnia.',
       ],
       image: 'images/courses/workshop-vr.webp',
-      imageAlt: 'Ćwiczenia z symulatorem kaniulacji',
+      imageAlt: 'Kaniulacja na fantomie pod kontrolą USG',
+      imageFocus: 'center',
     },
     {
       title: 'Dostęp naczyniowy oparty na nauce',
@@ -52,6 +56,7 @@ export class About {
       ],
       image: 'images/courses/workshop-kits.webp',
       imageAlt: 'Zestawy do kaniulacji przygotowane na stanowisku warsztatowym',
+      imageFocus: 'center',
     },
     {
       title: 'Wspieramy rozwój',
@@ -59,8 +64,9 @@ export class About {
         'Globalne zmiany zaczynają się lokalnie. Dzięki doświadczeniu zdobytemu podczas budowania pierwszych zespołów dostępów naczyniowych w Polsce chętnie dzielimy się wiedzą i praktycznymi rozwiązaniami ze wszystkimi, którzy chcą rozwijać i zmieniać swoją praktykę kliniczną. Aktywnie angażujemy się w działalność środowiskową i naukową, współpracując m.in. z Polskim Towarzystwem Pielęgniarstwa Infuzyjnego oraz partnerami eksperckimi z całego świata.',
         'Misją UltraVein jest dostarczanie usług najwyższej jakości, łączących światowe standardy z lokalną wiedzą i potrzebami praktyków.',
       ],
-      image: null,
-      imageAlt: '',
+      image: 'images/hero/workshop-room.webp',
+      imageAlt: 'Uczestnicy warsztatów ćwiczą przy stole pod okiem instruktora',
+      imageFocus: '30% center',
     },
   ];
 
