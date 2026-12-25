@@ -31,8 +31,9 @@ export type IconName =
     >
       @switch (name()) {
         @case ('arrow-right') {
-          <svg:path d="M5 12h14" />
-          <svg:path d="m13 6 6 6-6 6" />
+          <!-- Slightly below the middle, so the line falls on whole pixels at 18, 20 and 22 px. -->
+          <svg:path d="M5 12.6h14" />
+          <svg:path d="m13 6.6 6 6-6 6" />
         }
         @case ('arrow-up-right') {
           <svg:path d="M5 19 19 5M6 5h13v13" />

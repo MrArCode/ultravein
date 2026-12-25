@@ -60,7 +60,7 @@
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 439px), (min-width: 761px) and (max-width: 799px) {
   .header__logo img {
     width: 9rem;
   }

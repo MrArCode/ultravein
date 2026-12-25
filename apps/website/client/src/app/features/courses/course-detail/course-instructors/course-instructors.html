@@ -3,7 +3,12 @@
     <li class="instructor">
       <span class="instructor__portrait">
         @if (instructor.photo) {
-          <img [ngSrc]="instructor.photo" fill disableOptimizedSrcset alt="" />
+          <img
+            [src]="instructor.photo.src"
+            [srcset]="instructor.photo.srcset"
+            loading="lazy"
+            alt=""
+          />
         } @else {
           <uv-icon name="users" />
         }
