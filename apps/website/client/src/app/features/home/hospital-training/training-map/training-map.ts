@@ -1,16 +1,16 @@
 import { Component } from '@angular/core';
 import {
-  WORKSHOP_LOCATIONS,
-  WorkshopLocation,
+  TRAINING_PLACES,
+  TrainingPlace,
 } from '../../../institutions/training-places/training-places-data';
 
-interface MapPoint extends WorkshopLocation {
+interface MapPoint extends TrainingPlace {
   readonly x: number;
   readonly y: number;
 }
 
 /** Project geographic coordinates onto the bounds of poland-dots.svg. */
-function toMapPoint(place: WorkshopLocation): MapPoint {
+function toMapPoint(place: TrainingPlace): MapPoint {
   const west: number = 13.6;
   const east: number = 24.6;
   const north: number = 55.2;
@@ -27,10 +27,10 @@ function toMapPoint(place: WorkshopLocation): MapPoint {
  * show it together with uv-training-places, which lists the same cities.
  */
 @Component({
-  selector: 'uv-workshop-map',
+  selector: 'uv-training-map',
   templateUrl: './training-map.html',
   styleUrl: './training-map.scss',
 })
-export class WorkshopMap {
-  protected readonly points: readonly MapPoint[] = WORKSHOP_LOCATIONS.map(toMapPoint);
+export class TrainingMap {
+  protected readonly points: readonly MapPoint[] = TRAINING_PLACES.map(toMapPoint);
 }

@@ -9,12 +9,12 @@ interface Highlight {
 }
 
 @Component({
-  selector: 'uv-about',
+  selector: 'uv-teaching-approach',
   imports: [NgOptimizedImage, RouterLink],
   templateUrl: './teaching-approach.html',
   styleUrl: './teaching-approach.scss',
 })
-export class About {
+export class TeachingApproach {
   protected readonly highlights: readonly Highlight[] = [
     {
       title: 'Symulacja medyczna',

@@ -16,7 +16,7 @@ interface MemberProfile {
 }
 
 @Component({
-  selector: 'uv-team-page',
+  selector: 'uv-team',
   imports: [NewTabLink, NgOptimizedImage, PageHeader, RouterLink],
   templateUrl: './team.html',
   styleUrl: './team.scss',

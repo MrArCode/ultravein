@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { WORKSHOP_LOCATIONS, WorkshopLocation } from './training-places-data';
+import { TRAINING_PLACES, TrainingPlace } from './training-places-data';
 import { NewTabLink } from '../../../shared/new-tab-link';
 
 /** Cities and institutions where UltraVein has held trainings, with links to public reports. */
@@ -10,5 +10,5 @@ import { NewTabLink } from '../../../shared/new-tab-link';
   styleUrl: './training-places.scss',
 })
 export class TrainingPlaces {
-  protected readonly places: readonly WorkshopLocation[] = WORKSHOP_LOCATIONS;
+  protected readonly places: readonly TrainingPlace[] = TRAINING_PLACES;
 }

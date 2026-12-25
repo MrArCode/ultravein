@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
-  WORKSHOP_LOCATIONS,
-  WorkshopLocation,
+  TRAINING_PLACES,
+  TrainingPlace,
 } from '../../../institutions/training-places/training-places-data';
-import { WorkshopMap } from './training-map';
+import { TrainingMap } from './training-map';
 
-describe('WorkshopMap', () => {
+describe('TrainingMap', () => {
   async function render(): Promise<HTMLElement> {
-    const fixture: ComponentFixture<WorkshopMap> = TestBed.createComponent(WorkshopMap);
+    const fixture: ComponentFixture<TrainingMap> = TestBed.createComponent(TrainingMap);
     await fixture.whenStable();
     return fixture.nativeElement as HTMLElement;
   }
 
   it('render_WhenLocationsAreKnown_ShowsEachOnTheMap', async () => {
     // arrange
-    const cities: string[] = WORKSHOP_LOCATIONS.map((place: WorkshopLocation) => place.city);
+    const cities: string[] = TRAINING_PLACES.map((place: TrainingPlace) => place.city);
 
     // act
     const element: HTMLElement = await render();

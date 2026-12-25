@@ -25,7 +25,7 @@ function toCitationView(publication: Publication): CitationView {
 }
 
 @Component({
-  selector: 'uv-publications-page',
+  selector: 'uv-publications',
   imports: [NewTabLink, PageHeader],
   templateUrl: './publications.html',
   styleUrl: './publications.scss',

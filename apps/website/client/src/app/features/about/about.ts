@@ -21,7 +21,7 @@ interface Partner {
 }
 
 @Component({
-  selector: 'uv-about-page',
+  selector: 'uv-about',
   imports: [NgOptimizedImage, PageHeader, RouterLink],
   templateUrl: './about.html',
   styleUrl: './about.scss',

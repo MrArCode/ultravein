@@ -1,5 +1,5 @@
 /** A city where UltraVein has trained medical staff, shown on the map and in the list of places. */
-export interface WorkshopLocation {
+export interface TrainingPlace {
   readonly city: string;
   readonly latitude: number;
   readonly longitude: number;
@@ -10,7 +10,7 @@ export interface WorkshopLocation {
 }
 
 /** Only trainings confirmed by a public source or the course calendar; newest first. */
-export const WORKSHOP_LOCATIONS: readonly WorkshopLocation[] = [
+export const TRAINING_PLACES: readonly TrainingPlace[] = [
   {
     city: 'Jelenia Góra',
     latitude: 50.9,
