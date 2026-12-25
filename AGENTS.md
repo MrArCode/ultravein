@@ -10,35 +10,42 @@ This document outlines the mandatory engineering standards, workflow rules, and 
 - **Explicit Commits Only**: Never create git commits automatically. Create commits only when the user explicitly instructs to do so.
 - **Never Push**: Never run `git push` or publish commits to a remote repository under any circumstances unless explicitly directed by the user.
 - **Language Policy**:
-  - All source code, identifiers, comments, documentation, XML doc comments, and commit messages **must be in English**.
+  - All source code, identifiers, comments, documentation, and commit messages **must be in English**.
   - Direct communication with the user is conducted in **Polish** (unless the user initiates another language).
 
 ---
 
 ## 2. General Coding Standards
 
-- **Strict Ban on `var`**:
-  - The `var` keyword is **strictly forbidden everywhere** across the entire codebase (production code, test projects, helper scripts, etc.).
-  - Always use explicit types for all variable declarations and loop variables (e.g., `string`, `int`, `StringBuilder`, `OutputFileNameAllocator`).
-- **Code Style**: Follow modern C# idioms while prioritizing readability and explicit type clarity.
-- **Architecture & Structure**: For the monorepo layout, refer to [README.md](README.md). Each product under `apps/` has its own README describing its architecture, solution layout, and projects.
+- **Strict Ban on `var`**: The `var` keyword is **strictly forbidden everywhere** (production code, tests, helper scripts), in TypeScript and in C#.
+- **Explicit Types**: Always declare the type of variables, fields, parameters, and return values (e.g., `const slug: string = 'iv-steps';`).
+- **Code Style**: Follow modern Angular and TypeScript idioms while prioritizing readability. Formatting is defined by Prettier (`apps/website/client/.prettierrc`).
+- **Architecture & Structure**: Refer to [README.md](README.md) for the repository layout and to [apps/website/client/README.md](apps/website/client/README.md) for the pages and folders of the website.
 
 ---
 
 ## 3. Testing Standards
 
-Tests reside in each product's `tests/` directory (e.g., `apps/certificate-generator/tests/Ultravein.Core.Tests`).
+Website tests live next to the code they cover (`*.spec.ts`) and run with `npm test` in `apps/website/client`.
 
-- **Framework**: Use **NUnit** (4.x) with **FluentAssertions** (e.g., `.Should().Be(...)`). Never use legacy NUnit `Assert` methods.
-- **Test Structure (AAA)**: Every test method must follow the Arrange-Act-Assert pattern with explicit lowercase block comments:
-  ```csharp
+- **Framework**: Use **Vitest** with Angular `TestBed`. Tests of the planned ASP.NET Core server use **NUnit** (4.x) with **FluentAssertions**, never legacy NUnit `Assert` methods.
+- **Test Structure (AAA)**: Every test must follow the Arrange-Act-Assert pattern with explicit lowercase comments:
+  ```ts
   // arrange
 
   // act
 
   // assert
   ```
-- **No `var` in Tests**: Reinforcing the general rule — never use `var` in test classes, variables, or test fixtures.
-- **3-Part Naming Convention**: Test method names must strictly follow the three-part convention:
+- **3-Part Naming Convention**: Test names must strictly follow the three-part convention:
   `UnitOfWork_StateUnderTest_ExpectedBehavior`
-  *(e.g., `Sanitize_WhenNameExceedsMaximumAllowedLength_TruncatesToMaxLength`)*.
+  *(e.g., `getProgram_WhenSlugIsUnknown_ReturnsUndefined`)*.
+
+---
+
+## Gates
+
+Run in `apps/website/client`; both must pass before a change is reported as done:
+
+- `npm test -- --watch=false`
+- `npm run build`

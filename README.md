@@ -1,15 +1,14 @@
-# Ultravein
+# UltraVein
 
-Monorepo for Ultravein products. Each product lives in its own directory under `apps/` and is built, tested, and released independently.
+Company website of UltraVein and the future training platform: course catalog, registration, online payments, and e-learning.
 
-## Products
+## Structure
 
 | Directory | Description | Stack |
 | --- | --- | --- |
-| [`apps/certificate-generator`](apps/certificate-generator/README.md) | Desktop app that generates personalized PDF certificates in batches from a template and a spreadsheet. | .NET 10, Avalonia 12 |
-| [`apps/website`](apps/website/README.md) | Company website and future training platform (course catalog, registration, payments, e-learning). | Angular 22 (client), ASP.NET Core (server, planned) |
+| [`apps/website/client`](apps/website/client/README.md) | Public website, prerendered to static HTML. | Angular 22 |
+| `apps/website/server` | API for courses and registrations (planned, not in the repository yet). | ASP.NET Core |
 
-## Conventions
+The workflow [`website-pages.yml`](.github/workflows/website-pages.yml) publishes the website to GitHub Pages from `main`.
 
-- Product-specific documentation, build scripts, and tests stay inside the product directory.
-- Repository-wide rules for contributors and AI agents are defined in [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md).
+Rules for contributors and AI agents are defined in [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md).

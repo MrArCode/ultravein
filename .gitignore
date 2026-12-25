@@ -36,3 +36,6 @@ desktop.ini
 
 # Screenshots generated during automated UI runs
 *.screenshot.png
+
+# Local Claude Code files: preview config, before/after screenshots, copies of client pages
+.claude/
