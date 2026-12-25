@@ -1,13 +1,4 @@
-@use '../../../styles/workshop';
-
-.team,
-.member__profiles,
-.member__courses,
-.collab {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+@use 'workshop';
 
 .member {
   display: grid;
@@ -20,18 +11,6 @@
   padding-top: clamp(2rem, 4vw, 3.75rem);
   margin-top: clamp(2rem, 4vw, 3.75rem);
   border-top: 1px solid var(--uv-color-line);
-}
-
-.member__photo {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--uv-radius-md);
-
-  img {
-    object-fit: cover;
-    object-position: center 12%;
-  }
 }
 
 .member__body {

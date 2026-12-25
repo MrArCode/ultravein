@@ -1,4 +1,4 @@
-@use '../../../../styles/workshop';
+@use 'workshop';
 
 // Photo with the title, summary and footer take the three rows given by .uv-cards.
 :host,
@@ -36,7 +36,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(#07173155, #07173130 18%, #071731db 74%, #071731);
+    background: linear-gradient(#07173155, #07173130 18%, #071731db 74%, var(--uv-color-navy));
   }
 }
 
@@ -78,7 +78,6 @@
 
 .card__summary {
   padding: 1.25rem var(--card-padding) 1.125rem;
-  font-size: var(--uv-text-md);
   line-height: 1.55;
 }
 

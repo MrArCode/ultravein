@@ -1,6 +1,7 @@
-@use '../../workshop';
+@use 'workshop';
 
 .hero {
+  --uv-focus-color: var(--uv-color-sky);
   position: relative;
   isolation: isolate;
   background: var(--uv-color-navy);
@@ -20,10 +21,6 @@
       #030f2566 82%,
       #030f25a6
     );
-  }
-
-  :focus-visible {
-    outline-color: var(--uv-color-sky);
   }
 }
 

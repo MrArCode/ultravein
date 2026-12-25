@@ -1,7 +1,7 @@
 .contact {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: var(--uv-columns-gap);
   align-items: start;
 }
 
@@ -16,9 +16,6 @@
 
 .contact__list {
   display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 
   li {
     display: flex;
@@ -60,8 +57,6 @@
   display: flex;
   gap: 1.25rem;
   margin: -0.5rem 0;
-  padding: 0;
-  list-style: none;
 
   a {
     display: inline-flex;

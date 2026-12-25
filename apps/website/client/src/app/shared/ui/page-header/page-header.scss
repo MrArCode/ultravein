@@ -1,6 +1,7 @@
-@use '../../../../styles/workshop';
+@use 'workshop';
 
 .band {
+  --uv-focus-color: var(--uv-color-sky);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -40,7 +41,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(#071731, #07173122 34%, #0717311a 55%, #04142b88);
+    background: linear-gradient(var(--uv-color-navy), #07173122 34%, #0717311a 55%, #04142b88);
   }
 }
 
@@ -108,7 +109,7 @@ h1 {
     mask-image: linear-gradient(black 15%, #0007 55%, transparent);
 
     &::after {
-      background: linear-gradient(#071731, #07173122 37%, #07173188);
+      background: linear-gradient(var(--uv-color-navy), #07173122 37%, #07173188);
     }
   }
 }

@@ -11,7 +11,7 @@
     <ul class="instructors__list">
       @for (member of members; track member.name) {
         <li>
-          <div class="instructors__photo">
+          <div class="uv-photo uv-photo--portrait">
             <img
               [ngSrc]="member.photo ?? ''"
               fill

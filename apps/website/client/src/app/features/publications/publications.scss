@@ -65,7 +65,6 @@
   overflow-wrap: anywhere;
   // Citations keep their page ranges whole more often with the ordinary wrapping.
   text-wrap: wrap;
-  color: var(--uv-color-text);
 
   &::marker {
     color: var(--uv-color-blue);

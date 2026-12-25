@@ -3,16 +3,13 @@
 }
 
 .header {
+  --uv-focus-color: var(--uv-color-sky);
   position: sticky;
   top: 0;
   z-index: 50;
   background: var(--uv-color-navy);
   color: #fff;
   font-size: clamp(0.875rem, 1.27vw, 1rem);
-
-  :focus-visible {
-    outline-color: var(--uv-color-sky);
-  }
 }
 
 // On the home page the header lies on the hero photo and turns navy once the page is scrolled.
@@ -128,9 +125,6 @@
 .header__links {
   display: flex;
   gap: clamp(1rem, 2.2vw, 2.25rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
 
   a {
     color: #fff;

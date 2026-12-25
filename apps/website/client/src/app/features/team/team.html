@@ -13,7 +13,7 @@
     <ul class="team">
       @for (profile of withPhoto; track profile.member.name) {
         <li class="member">
-          <div class="member__photo">
+          <div class="uv-photo uv-photo--portrait member__photo">
             <img
               [ngSrc]="profile.member.photo ?? ''"
               fill

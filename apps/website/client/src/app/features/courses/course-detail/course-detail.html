@@ -21,12 +21,8 @@
   <div class="uv-container detail">
     <aside class="detail__aside" id="zapisy" tabindex="-1" aria-label="Informacje organizacyjne">
       <div class="facts">
-        <p class="facts__status">
-          <span
-            class="uv-pill"
-            [class.uv-pill--info]="availability() === 'open'"
-            [class.uv-pill--muted]="availability() !== 'open'"
-          >
+        <p>
+          <span class="facts__status" [class.facts__status--open]="availability() === 'open'">
             {{ availabilityLabels[availability()] }}
           </span>
         </p>
@@ -93,7 +89,7 @@
         <uv-course-action [program]="course" [availability]="availability()" [showHint]="true" />
 
         @if (course.included.length) {
-          <ul class="facts__included">
+          <ul class="uv-checks facts__included">
             @for (item of course.included; track item) {
               <li><uv-icon name="check" />{{ item }}</li>
             }
@@ -119,7 +115,7 @@
       @if (course.audience.length) {
         <section class="detail__block" aria-labelledby="audience">
           <h2 id="audience">Dla kogo</h2>
-          <ul class="detail__checks">
+          <ul class="uv-checks">
             @for (item of course.audience; track item) {
               <li><uv-icon name="check" />{{ item }}</li>
             }

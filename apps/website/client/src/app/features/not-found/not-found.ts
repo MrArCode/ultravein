@@ -34,10 +34,6 @@ const DESCRIPTION: string = 'Strona o tym adresie nie istnieje albo została prz
       padding-block: 0.625rem;
       font-weight: 550;
     }
-
-    :focus-visible {
-      outline-color: var(--uv-color-sky);
-    }
   `,
 })
 export class NotFound {

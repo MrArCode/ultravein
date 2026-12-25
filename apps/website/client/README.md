@@ -38,8 +38,9 @@ The prerendered static site is written to `dist/ultravein-website/browser/` and 
 ## Structure
 
 - `src/styles/_tokens.scss` – design tokens (colors, fonts, radii, spacing). Change the look of the whole site here.
-- `src/styles/_base.scss` – element defaults and shared utility classes (`uv-container`, `uv-button`, `uv-chip`, `uv-field`).
-- `src/styles/_workshop.scss` – shared title and eyebrow mixins.
+- `src/styles/_base.scss` – element defaults and shared utility classes (`uv-container`, `uv-button`, `uv-chip`, `uv-cards`, `uv-photo`).
+- `src/styles/_forms.scss` – form fields (`uv-field`) and the form panel (`uv-form`).
+- `src/styles/_workshop.scss` – shared title and eyebrow mixins; components load them with `@use 'workshop'`.
 - `src/app/layout/` – site header, footer, and navigation.
 - `src/app/features/` – one folder per page.
 - `src/app/shared/ui/` – reusable UI components: page header, course agenda, course card, course format filter, form field and form actions, link to a new tab, list of training places, icons.

@@ -1,4 +1,4 @@
-@use '../../../../styles/workshop';
+@use 'workshop';
 
 :host {
   display: block;
@@ -13,9 +13,7 @@
 .places {
   display: grid;
   grid-template-columns: fit-content(10rem) minmax(0, 1fr) auto;
-  margin: 0.75rem 0 0;
-  padding: 0;
-  list-style: none;
+  margin-top: 0.75rem;
   font-size: var(--uv-text-sm);
   line-height: 1.45;
 

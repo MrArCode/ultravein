@@ -1,4 +1,4 @@
-@use '../../workshop';
+@use 'workshop';
 
 :host {
   display: block;
@@ -15,7 +15,6 @@ h2 {
 }
 
 .cta__lead {
-  color: var(--uv-color-text);
   max-width: 32rem;
   line-height: 1.55;
 }

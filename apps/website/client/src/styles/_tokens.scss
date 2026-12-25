@@ -25,6 +25,9 @@
   --uv-color-surface: #ffffff;
   --uv-color-surface-alt: #f3f6fb;
 
+  // Frame of the focused element; navy surfaces set it to sky for everything inside.
+  --uv-focus-color: var(--uv-color-blue);
+
   // Typography: text is set in Inter, titles and numbers in Outfit.
   --uv-font-heading: 'Outfit Variable', 'Segoe UI', system-ui, sans-serif;
   --uv-font-body: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
@@ -62,8 +65,15 @@
   --uv-gutter: max(1.25rem, 5.25vw);
   --uv-section-space: clamp(3rem, 5.5vw, 5rem);
   --uv-header-height: 76px;
+  // Between the header of a section and its content.
+  --uv-header-space: clamp(1.5rem, 3vw, 2.5rem);
+  // Between two main columns of a page.
+  --uv-columns-gap: clamp(2rem, 5vw, 4rem);
 }
 
+// Widths at which the layout changes, for new styles: 760px phone layout and folded menu (also in
+// site-header.ts), 860px two columns become one, 960px side panel, 680px cards and forms in one
+// column, 640px smaller titles. The sizes attributes of the images repeat them.
 @media (max-width: 760px) {
   :root {
     --uv-header-height: 66px;
