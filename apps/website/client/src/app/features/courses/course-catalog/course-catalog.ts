@@ -9,6 +9,7 @@ import {
   parseCourseFormatParam,
 } from '../../../core/utils/course-format-param';
 import { CourseCard } from '../../../shared/ui/course-card/course-card';
+import { Icon } from '../../../shared/ui/icon/icon';
 import { PageHeader } from '../../../shared/ui/page-header/page-header';
 
 /** A filter chip above the catalog; the param is the value of the "forma" query parameter. */
@@ -19,7 +20,7 @@ interface FormatFilter {
 
 @Component({
   selector: 'uv-course-catalog',
-  imports: [CourseCard, PageHeader, RouterLink],
+  imports: [CourseCard, Icon, PageHeader, RouterLink],
   templateUrl: './course-catalog.html',
   styleUrl: './course-catalog.scss',
 })

@@ -1,54 +1,57 @@
 @use '../../../../styles/workshop';
 
-:host {
-  display: block;
-  height: 100%;
+// Photo with the title, summary and footer take the three rows given by .uv-cards.
+:host,
+.card {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
 }
 
 .card {
-  display: grid;
-  text-decoration: none;
-  grid-template-rows: auto 1fr;
-  height: 100%;
+  isolation: isolate;
+  --card-padding: clamp(1.125rem, 1.8vw, 1.5rem);
   border-radius: var(--uv-radius-md);
   background: var(--uv-color-surface-alt);
+  color: var(--uv-color-muted);
 }
 
-.card__visual {
+// The photo lies under the heading in the same cell; the link of the title covers the whole card.
+.card__photo,
+.card__heading {
+  grid-area: 1 / 1;
+}
+
+.card__photo {
   position: relative;
-  isolation: isolate;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: var(--uv-radius-md) var(--uv-radius-md) 0 0;
+  background: var(--uv-color-navy);
+
+  img {
+    object-fit: cover;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#07173155, #07173130 18%, #071731db 74%, #071731);
+  }
+}
+
+.card__heading {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
   min-height: clamp(14.5rem, 19vw, 17rem);
   gap: 2.5rem;
-  border-radius: var(--uv-radius-md) var(--uv-radius-md) 0 0;
-  background: var(--uv-color-navy);
-  padding: clamp(1.125rem, 1.8vw, 1.5rem);
-
-  img,
-  &::before {
-    border-radius: inherit;
-    z-index: -1;
-  }
-
-  img {
-    object-fit: cover;
-  }
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(#07173155, #07173130 18%, #071731db 74%, #071731);
-    z-index: 0;
-    pointer-events: none;
-  }
+  padding: var(--card-padding);
 }
 
 .card__format {
-  z-index: 1;
   display: inline-flex;
   gap: 0.5rem;
   align-items: center;
@@ -58,7 +61,6 @@
   background: #071731db;
   color: white;
   border-radius: var(--uv-radius-pill);
-  pointer-events: none;
 
   uv-icon {
     font-size: 1.1rem;
@@ -68,20 +70,15 @@
 .card__title {
   @include workshop.title(var(--uv-title-md));
   color: white;
-  z-index: 1;
   text-wrap: pretty;
-}
 
-.card__body {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.125rem;
-  padding: 1.25rem clamp(1.125rem, 1.8vw, 1.5rem);
-  color: var(--uv-color-muted);
+  a:hover {
+    color: white;
+  }
 }
 
 .card__summary {
+  padding: 1.25rem var(--card-padding) 1.125rem;
   font-size: var(--uv-text-md);
   line-height: 1.55;
 }
@@ -91,7 +88,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-top: 1rem;
+  margin-inline: var(--card-padding);
+  padding-block: 1rem 1.25rem;
   border-top: 1px solid var(--uv-color-line);
 }
 

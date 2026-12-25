@@ -1,35 +1,35 @@
 @let item = program();
-<a class="card uv-clickable" [routerLink]="['/kursy', item.slug]" [attr.aria-label]="item.title">
-  <div class="card__visual">
+<article class="card uv-clickable">
+  <div class="card__photo">
     <img
       [ngSrc]="item.image"
       fill
       sizes="(max-width: 680px) 100vw, (max-width: 1080px) 50vw, 33vw"
       alt=""
     />
+  </div>
+  <div class="card__heading">
     <p class="card__format">
       <uv-icon [name]="formatIcons[item.format]" />
       {{ formatLabels[item.format] }}
     </p>
     <h3 class="card__title">
-      {{ item.title }}
+      <a class="uv-cover-link" [routerLink]="['/kursy', item.slug]">{{ item.title }}</a>
     </h3>
   </div>
-  <div class="card__body">
-    <p class="card__summary">{{ item.summary }}</p>
-    <div class="card__footer">
-      <div>
-        <p class="card__status" [class.card__status--open]="availability() === 'open'">
-          @if (edition(); as date) {
-            <time [attr.datetime]="date.date">{{ date | editionDate }}</time> ·
-          }
-          {{ availabilityLabels[availability()] }}
-        </p>
-        <p class="card__price">
-          {{ item | coursePrice }}
-        </p>
-      </div>
-      <span class="uv-go" aria-hidden="true"><uv-icon name="arrow-right" /></span>
+  <p class="card__summary">{{ item.summary }}</p>
+  <div class="card__footer">
+    <div>
+      <p class="card__status" [class.card__status--open]="availability() === 'open'">
+        @if (edition(); as date) {
+          <time [attr.datetime]="date.date">{{ date | editionDate }}</time> ·
+        }
+        {{ availabilityLabels[availability()] }}
+      </p>
+      <p class="card__price">
+        {{ item | coursePrice }}
+      </p>
     </div>
+    <span class="uv-go" aria-hidden="true"><uv-icon name="arrow-right" /></span>
   </div>
-</a>
+</article>

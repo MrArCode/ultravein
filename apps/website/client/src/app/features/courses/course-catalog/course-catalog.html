@@ -1,7 +1,7 @@
 <uv-page-header
   eyebrow="Oferta szkoleniowa"
   title="Kursy dla medyków"
-  image="images/format-stationary.webp"
+  image="images/hero/workshop-room.webp"
   lead="Ćwicz z nami w Warszawie, dołącz do zajęć online albo zaproś instruktorów do swojej placówki."
 />
 
@@ -18,6 +18,7 @@
               [class.uv-chip--active]="activeParam() === filter.param"
               routerLink="/kursy"
               [queryParams]="filter.param ? { forma: filter.param } : {}"
+              scroll="manual"
               [attr.aria-current]="activeParam() === filter.param ? 'true' : null"
               >{{ filter.label }}</a
             >
@@ -27,17 +28,30 @@
       <a class="uv-link-arrow" routerLink="/terminarz">Terminarz kursów</a>
     </div>
 
-    <ul class="catalog__grid">
+    <p class="uv-visually-hidden" role="status">Liczba kursów: {{ programs().length }}</p>
+
+    <ul class="uv-cards">
       @for (program of programs(); track program.slug) {
         <li><uv-course-card [program]="program" /></li>
-      } @empty {
-        <li class="catalog__empty">Brak kursów w tej kategorii.</li>
       }
+      <li>
+        <div class="offer uv-clickable">
+          <uv-icon class="offer__icon" name="building" />
+          <h3 class="offer__title">
+            <a class="uv-cover-link" routerLink="/dla-placowek">Szkolenie dla całego zespołu</a>
+          </h3>
+          <p>Przyjedziemy do Twojej placówki i dopasujemy zajęcia do potrzeb oddziału.</p>
+          <ul class="offer__facts">
+            <li><uv-icon name="check" />Grupa 6–18 osób</li>
+            <li><uv-icon name="check" />Nasze aparaty USG, fantomy i zestawy</li>
+            <li><uv-icon name="check" />Termin ustalony wspólnie</li>
+          </ul>
+          <p class="offer__footer">
+            Zobacz ofertę
+            <span class="uv-go" aria-hidden="true"><uv-icon name="arrow-right" /></span>
+          </p>
+        </div>
+      </li>
     </ul>
-
-    <p class="catalog__note">
-      Potrzebujesz szkolenia dla całego zespołu w swojej placówce?
-      <a class="uv-link-arrow" routerLink="/dla-placowek">Zobacz ofertę dla placówek</a>
-    </p>
   </div>
 </section>

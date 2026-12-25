@@ -219,6 +219,32 @@ main > * > uv-page-header:last-child {
   }
 }
 
+// Grid of course cards. Cards of one row share the lines of their photos, texts and prices.
+.uv-cards {
+  --columns: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: 1.5rem;
+  margin: 0 0 -1.5rem;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 1080px) {
+    --columns: 2;
+  }
+
+  @media (max-width: 680px) {
+    --columns: 1;
+  }
+}
+
 // A row or card that is clickable as a whole: the cover link stretches over it
 // and the round arrow marker reacts to hovering anywhere on the element.
 .uv-clickable {

@@ -1,3 +1,5 @@
+@use '../../../../styles/workshop';
+
 .catalog__filters {
   @media (max-width: 520px) {
     display: grid;
@@ -11,45 +13,59 @@
   }
 }
 
-.catalog__grid {
+// The last card leads to the trainings for hospitals and closes the row after the courses.
+.offer {
+  display: flex;
+  grid-row: 1 / -1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: clamp(1.125rem, 1.8vw, 1.5rem);
+  border-radius: var(--uv-radius-md);
+  background: var(--uv-color-blue-soft);
+}
+
+.offer__icon {
+  margin-bottom: 1.25rem;
+  color: var(--uv-color-blue);
+  font-size: 2.5rem;
+}
+
+.offer__title {
+  @include workshop.title(var(--uv-title-lg));
+}
+
+.offer__facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin: 0;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1rem;
   padding: 0;
   list-style: none;
-}
 
-.catalog__empty {
-  grid-column: 1 / -1;
-  padding: 2rem;
-  border: 1px dashed var(--uv-color-line);
-  border-radius: var(--uv-radius-lg);
-  color: var(--uv-color-muted);
-  text-align: center;
-}
+  li {
+    display: flex;
+    gap: 0.6rem;
+    line-height: 1.5;
+  }
 
-.catalog__note {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 3rem;
-  border-top: 1px solid var(--uv-color-line);
-  padding-top: 2rem;
-  color: var(--uv-color-ink);
-  font-weight: 550;
-}
-
-@media (max-width: 1080px) {
-  .catalog__grid {
-    grid-template-columns: repeat(2, 1fr);
+  uv-icon {
+    margin-top: 0.2em;
+    color: var(--uv-color-blue);
   }
 }
 
-@media (max-width: 680px) {
-  .catalog__grid {
-    grid-template-columns: 1fr;
+.offer__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(7 23 49 / 16%);
+  color: var(--uv-color-ink);
+  font-weight: 600;
+
+  .uv-go {
+    border-color: rgb(7 23 49 / 25%);
   }
 }
