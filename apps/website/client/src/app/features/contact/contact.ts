@@ -2,6 +2,7 @@ import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { COMPANY, CompanyInfo } from '../../core/company';
 import { PageMetaService } from '../../core/page-meta-service';
+import { MailClient } from '../../core/mail-client';
 import { buildMailto, formatFormLines } from '../../core/mailto';
 import { FormValues, readSubmittedForm } from '../../shared/forms/submitted-form';
 import { FormActions } from '../../shared/forms/form-actions';
@@ -17,6 +18,8 @@ import { PageHeader } from '../../shared/page-header/page-header';
   styleUrl: './contact.scss',
 })
 export class Contact {
+  private readonly mailClient: MailClient = inject(MailClient);
+
   protected readonly company: CompanyInfo = COMPANY;
 
   /** True after the form handed the message over to the e-mail client. */
@@ -40,11 +43,7 @@ export class Contact {
       ['Wiadomość', value('message')],
     ]);
 
-    window.location.href = buildMailto(
-      this.company.email,
-      value('subject') || 'Wiadomość ze strony',
-      body,
-    );
+    this.mailClient.open(buildMailto(this.company.email, value('subject'), body));
     this.handedOver.set(true);
   }
 }

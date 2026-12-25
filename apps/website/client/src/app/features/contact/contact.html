@@ -65,6 +65,7 @@
       novalidate
       method="dialog"
       (submit)="submitMessage($event)"
+      (input)="handedOver.set(false)"
     >
       <div>
         <h2 id="message-title">Napisz do nas</h2>

@@ -83,6 +83,12 @@
     background: var(--uv-color-surface)
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23071731' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
       right 1rem center / 1.125rem no-repeat;
+
+    // The navy arrow would be invisible on the dark colors of the high contrast mode.
+    @media (forced-colors: active) {
+      appearance: auto;
+      background-image: none;
+    }
   }
 
   textarea {

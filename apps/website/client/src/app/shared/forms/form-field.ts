@@ -6,7 +6,7 @@ import { Component, input, InputSignal } from '@angular/core';
  */
 @Component({
   selector: 'uv-form-field',
-  host: { class: 'uv-field' },
+  host: { class: 'uv-field', '(input)': 'updateValidity($event)' },
   template: `
     <label [attr.for]="controlId()">{{ label() }}</label>
     <ng-content />
@@ -22,4 +22,12 @@ export class FormField {
   readonly label: InputSignal<string> = input.required<string>();
   /** Shown when the visitor leaves the field empty or fills it in wrong. */
   readonly error: InputSignal<string | null> = input<string | null>(null);
+
+  /** A field marked as wrong when the form was sent loses the mark as soon as it is corrected. */
+  protected updateValidity(event: Event): void {
+    const control: HTMLInputElement = event.target as HTMLInputElement;
+    if (control.hasAttribute('aria-invalid')) {
+      control.setAttribute('aria-invalid', String(!control.validity.valid));
+    }
+  }
 }

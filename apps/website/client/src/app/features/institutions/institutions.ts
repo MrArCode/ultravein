@@ -4,6 +4,7 @@ import { COMPANY, CompanyInfo } from '../../core/company';
 import { CourseProgram } from '../courses/course';
 import { CoursesService } from '../courses/courses-service';
 import { PageMetaService } from '../../core/page-meta-service';
+import { MailClient } from '../../core/mail-client';
 import { buildMailto, formatFormLines } from '../../core/mailto';
 import { FormValues, readSubmittedForm } from '../../shared/forms/submitted-form';
 import { CourseCard } from '../courses/course-card/course-card';
@@ -27,6 +28,7 @@ interface Step {
 })
 export class Institutions {
   private readonly courses: CoursesService = inject(CoursesService);
+  private readonly mailClient: MailClient = inject(MailClient);
 
   protected readonly company: CompanyInfo = COMPANY;
   protected readonly programs: readonly CourseProgram[] =
@@ -79,10 +81,12 @@ export class Institutions {
       ['Wiadomość', value('message')],
     ]);
 
-    window.location.href = buildMailto(
-      this.company.email,
-      `Zapytanie o szkolenie w placówce: ${value('institution')}`,
-      body,
+    this.mailClient.open(
+      buildMailto(
+        this.company.email,
+        `Zapytanie o szkolenie w placówce: ${value('institution')}`,
+        body,
+      ),
     );
     this.handedOver.set(true);
   }

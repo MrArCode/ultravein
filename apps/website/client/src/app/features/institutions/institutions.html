@@ -72,7 +72,13 @@
     </div>
 
     <!-- Without scripts the dialog method does nothing, so typed data never lands in the address. -->
-    <form class="inquiry__form uv-form" novalidate method="dialog" (submit)="submitInquiry($event)">
+    <form
+      class="inquiry__form uv-form"
+      novalidate
+      method="dialog"
+      (submit)="submitInquiry($event)"
+      (input)="handedOver.set(false)"
+    >
       <uv-form-field
         controlId="institution"
         label="Nazwa placówki"
