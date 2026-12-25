@@ -1,6 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { afterNextRender, Component, signal, WritableSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BANNER_PHOTO_LOADER, bannerPhotoUrl } from '../../../shared/banner-photo';
 import { Icon } from '../../../shared/icon';
 
 interface WorkshopPhoto {
@@ -13,6 +14,7 @@ interface WorkshopPhoto {
 @Component({
   selector: 'uv-hero',
   imports: [Icon, NgOptimizedImage, RouterLink],
+  providers: [BANNER_PHOTO_LOADER],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })
@@ -54,7 +56,9 @@ export class Hero {
 
   private preloadPhotos(): void {
     for (const photo of this.photos.slice(1)) {
-      new Image().src = photo.src;
+      const image: HTMLImageElement = new Image();
+      image.sizes = '(max-width: 620px) 100vw, 65vw';
+      image.srcset = `${bannerPhotoUrl({ src: photo.src, width: 1200 })} 1200w, ${photo.src} 1600w`;
     }
   }
 }

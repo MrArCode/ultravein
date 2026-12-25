@@ -19,6 +19,9 @@ describe('images', () => {
 
   it('images_WhenUsedInTheCode_ExistInThePublicFolder', () => {
     // arrange
+    const phoneBanners: string[] = [...used]
+      .filter((path: string) => path.startsWith('images/hero/'))
+      .map((path: string) => path.replace('.webp', '-1200.webp'));
     const portraits: string[] = [...used]
       .filter((path: string) => path.startsWith('images/team/'))
       .flatMap((path: string) => {
@@ -27,7 +30,7 @@ describe('images', () => {
       });
 
     // act
-    const missing: string[] = [...used, ...portraits].filter(
+    const missing: string[] = [...used, ...phoneBanners, ...portraits].filter(
       (path: string) => !existsSync(join('public', path)),
     );
 
@@ -39,7 +42,7 @@ describe('images', () => {
   it('images_WhenPublished_AreUsedSomewhere', () => {
     // arrange
     const published: string[] = listFiles('public/images')
-      .filter((file: string) => /\.\w+$/.test(file) && !file.includes('/team/small/'))
+      .filter((file: string) => /\.\w+$/.test(file) && !/\/team\/small\/|-1200\.webp$/.test(file))
       .map((file: string) => file.replace('public/', ''));
 
     // act
