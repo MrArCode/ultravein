@@ -105,3 +105,10 @@
     margin-top: 2rem;
   }
 }
+
+// On paper the links are useless and the footer takes a sheet of its own.
+@media print {
+  :host {
+    display: none;
+  }
+}

@@ -7,6 +7,8 @@ import { Component, input, InputSignal } from '@angular/core';
   imports: [NgOptimizedImage],
   templateUrl: './page-header.html',
   styleUrl: './page-header.scss',
+  // Without this the browser would show the title as a tooltip over the whole banner.
+  host: { '[attr.title]': 'null' },
 })
 export class PageHeader {
   readonly title: InputSignal<string> = input.required<string>();

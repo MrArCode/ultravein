@@ -65,3 +65,9 @@
     width: 100%;
   }
 }
+
+@media print {
+  .awaiting__row {
+    break-inside: avoid;
+  }
+}

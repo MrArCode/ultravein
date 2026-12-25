@@ -390,6 +390,19 @@ main > * > uv-page-header:last-child {
     border-color: var(--uv-color-navy);
     color: #fff;
   }
+
+  // The high contrast mode would give every chip the same colors.
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    outline-color: Highlight;
+
+    &,
+    &:hover {
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
 }
 
 .uv-prose {

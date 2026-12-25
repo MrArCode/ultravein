@@ -89,6 +89,11 @@
   transition:
     transform 0.2s ease,
     background-color 0.2s ease;
+
+  // The high contrast mode replaces other background colors with the color of the page.
+  @media (forced-colors: active) {
+    background: ButtonText;
+  }
 }
 
 .header__toggle-icon {
