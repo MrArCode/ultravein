@@ -15,7 +15,7 @@ All paths and commands below are relative to this directory (`apps/website/clien
 npm install      # install dependencies
 npm start        # development server at http://localhost:4200
 npm run build    # production build with prerendering -> dist/ultravein-website
-npm test         # unit tests (Vitest)
+npm test         # unit tests, links between pages and content checks (Vitest)
 ```
 
 The prerendered static site is written to `dist/ultravein-website/browser/` and can be served by any static file server.
@@ -48,7 +48,7 @@ The prerendered static site is written to `dist/ultravein-website/browser/` and 
 - `src/app/shared/` – UI pieces that know no subject: page header, icon, link to a new tab, form pieces.
 - `src/app/core/` – code without templates used across the site: company details, today's date, page description, e-mail links, `team/` with `TeamService`, and `typography/`, which binds one-letter words and units to their neighbors, so write ordinary spaces in templates and data.
 - `*-data.ts` – temporary static content copied from the current website, to be replaced by the backend API.
-- `src/testing/` – `render()`, which renders a component in tests with a router, Polish dates and a fixed day.
+- `src/testing/` – `render()`, which renders a component in tests with a router, Polish dates and a fixed day, and a check that every picture used in the code exists.
 - `public/images/` – optimized WebP photos and logos.
 
 A part used by one component lives in the folder of that component. Imports go one way: `core` imports nothing from the other folders, `shared` imports only `core`, and `features/courses` imports no other feature, while other features may use it.
