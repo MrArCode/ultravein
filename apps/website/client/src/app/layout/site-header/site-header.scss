@@ -57,8 +57,15 @@
   align-items: center;
   min-height: 44px;
 
+  // The size the logo is drawn for; smaller only where it does not fit.
   img {
-    width: clamp(7rem, 16.3vw, 12rem);
+    width: 12rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .header__logo img {
+    width: 9rem;
   }
 }
 
@@ -173,10 +180,6 @@
 }
 
 @media (max-width: 760px) {
-  .header__logo img {
-    width: 9rem;
-  }
-
   .header__schedule {
     margin-left: auto;
     font-size: var(--uv-text-xs);
