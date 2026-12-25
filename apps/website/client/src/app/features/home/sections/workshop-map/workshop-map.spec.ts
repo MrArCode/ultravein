@@ -9,7 +9,7 @@ describe('WorkshopMap', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('render_WhenLocationsAreKnown_ShowsEachOnTheMapAndInTheList', async () => {
+  it('render_WhenLocationsAreKnown_ShowsEachOnTheMap', async () => {
     // arrange
     const cities: string[] = WORKSHOP_LOCATIONS.map((place: WorkshopLocation) => place.city);
 
@@ -19,14 +19,9 @@ describe('WorkshopMap', () => {
       element.querySelectorAll('.map__name'),
       (name: Element) => name.textContent,
     );
-    const rows: string[] = Array.from(
-      element.querySelectorAll('.places strong'),
-      (name: Element) => name.textContent,
-    );
 
     // assert
     expect(pins).toEqual(cities);
-    expect(rows).toEqual(cities);
   });
 
   it('render_WhenLocationsAreProjected_PlacesPinsByGeography', async () => {
@@ -45,18 +40,5 @@ describe('WorkshopMap', () => {
     expect(parseFloat(warszawa.left)).toBeLessThan(parseFloat(krosno.left));
     expect(parseFloat(warszawa.top)).toBeLessThan(parseFloat(jeleniaGora.top));
     expect(parseFloat(jeleniaGora.top)).toBeLessThan(parseFloat(krosno.top));
-  });
-
-  it('render_WhenLocationHasNoReport_OmitsTheLink', async () => {
-    // arrange
-    const reported: number = WORKSHOP_LOCATIONS.filter(
-      (place: WorkshopLocation) => place.reportUrl !== null,
-    ).length;
-
-    // act
-    const element: HTMLElement = await render();
-
-    // assert
-    expect(element.querySelectorAll('.places a')).toHaveLength(reported);
   });
 });

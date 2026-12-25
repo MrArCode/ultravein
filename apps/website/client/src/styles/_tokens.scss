@@ -20,6 +20,7 @@
   --uv-color-text: #2b3850;
   --uv-color-muted: #4a5c75;
   --uv-color-line: #dbe3ef;
+  --uv-color-line-strong: rgb(7 23 49 / 16%);
   --uv-color-field-line: #7488a6;
   --uv-color-surface: #ffffff;
   --uv-color-surface-alt: #f3f6fb;
@@ -54,7 +55,6 @@
   // Shapes. Surfaces are flat with a hairline border, without shadows.
   --uv-radius-sm: 6px;
   --uv-radius-md: 12px;
-  --uv-radius-lg: 20px;
   --uv-radius-pill: 999px;
 
   // Layout.

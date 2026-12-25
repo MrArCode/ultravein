@@ -6,22 +6,3 @@
     </span>
   }
 </div>
-
-<div class="visited">
-  <h3 class="places__title">Gdzie szkoliliśmy</h3>
-  <ul class="places">
-    @for (point of points; track point.city) {
-      <li>
-        <strong>{{ point.city }}</strong>
-        <span>{{ point.description }}</span>
-        @if (point.reportUrl) {
-          <a [href]="point.reportUrl" target="_blank" rel="noopener"
-            >Zobacz relację<span class="uv-visually-hidden">
-              z miasta {{ point.city }} (otwiera się w nowej karcie)</span
-            ></a
-          >
-        }
-      </li>
-    }
-  </ul>
-</div>

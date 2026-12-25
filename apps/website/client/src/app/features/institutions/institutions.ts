@@ -4,10 +4,12 @@ import { COMPANY, CompanyInfo } from '../../core/data/company.data';
 import { CourseProgram } from '../../core/models/course';
 import { CoursesService } from '../../core/services/courses.service';
 import { PageMetaService } from '../../core/services/page-meta.service';
+import { focusFirstInvalid } from '../../core/utils/form-validity';
 import { buildMailto, formatFormLines } from '../../core/utils/mailto';
 import { CourseCard } from '../../shared/ui/course-card/course-card';
 import { Icon } from '../../shared/ui/icon/icon';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
+import { TrainingPlaces } from '../../shared/ui/training-places/training-places';
 
 /** One step of ordering an in-house training. */
 interface Step {
@@ -17,7 +19,7 @@ interface Step {
 
 @Component({
   selector: 'uv-institutions',
-  imports: [CourseCard, Icon, PageHeader, RouterLink],
+  imports: [CourseCard, Icon, PageHeader, RouterLink, TrainingPlaces],
   templateUrl: './institutions.html',
   styleUrl: './institutions.scss',
 })
@@ -34,7 +36,7 @@ export class Institutions {
     {
       title: 'Napisz, czego potrzebuje zespół',
       description:
-        'Liczba osób, tematy, które są dla Was najważniejsze, i orientacyjny termin. Wystarczy krótka wiadomość.',
+        'Podaj liczbę osób, najważniejsze tematy i orientacyjny termin. Wystarczy krótka wiadomość.',
     },
     {
       title: 'Przygotujemy program i wycenę',
@@ -44,7 +46,7 @@ export class Institutions {
     {
       title: 'Przyjedziemy ze sprzętem',
       description:
-        'Zapewniamy fantomy naczyniowe, aparaty USG i sprzęt jednorazowy. W projekcie IV Steps aparaty USG zapewnia placówka. Uczestnicy otrzymują certyfikat udziału.',
+        'Zapewniamy fantomy naczyniowe, aparaty USG i sprzęt jednorazowy. Uczestnicy otrzymują certyfikat uczestnictwa.',
     },
   ];
 
@@ -60,6 +62,10 @@ export class Institutions {
   protected submitInquiry(event: SubmitEvent): void {
     event.preventDefault();
     const form: HTMLFormElement = event.target as HTMLFormElement;
+    if (focusFirstInvalid(form)) {
+      return;
+    }
+
     const data: FormData = new FormData(form);
     const value: (name: string) => string = (name: string): string => String(data.get(name) ?? '');
 

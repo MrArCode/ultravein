@@ -14,5 +14,7 @@ export class PageHeader {
   readonly eyebrow: InputSignal<string | null> = input<string | null>(null);
   readonly lead: InputSignal<string | null> = input<string | null>(null);
   readonly image: InputSignal<string | null> = input<string | null>(null);
+  /** Part of the photo kept in view when it is cropped (CSS object-position). */
+  readonly imageFocus: InputSignal<string> = input('center');
   readonly compactTitle: InputSignal<boolean> = input(false);
 }

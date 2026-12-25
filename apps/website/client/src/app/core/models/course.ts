@@ -91,7 +91,7 @@ export const COURSE_PLACE_LABELS: Readonly<Record<CourseFormat, string>> = {
 /** Human-readable labels for course availability. */
 export const COURSE_AVAILABILITY_LABELS: Readonly<Record<CourseAvailability, string>> = {
   open: 'Zapisy otwarte',
-  planned: 'Termin wkrótce',
+  planned: 'Termin do ustalenia',
   'sold-out': 'Brak miejsc',
   'on-request': 'Na zamówienie',
   closed: 'Nabór zakończony',

@@ -31,7 +31,29 @@ describe('bindShortWords', () => {
     const bound: string = bindShortWords(text);
 
     // assert
-    expect(bound).toBe('warsztaty dla 6–18\u00a0osób za 1500\u00a0zł');
+    expect(bound).toBe('warsztaty dla 6\u2060–\u206018\u00a0osób za 1500\u00a0zł');
+  });
+
+  it('bindShortWords_WhenHoursFormRange_KeepsThemTogether', () => {
+    // arrange
+    const text: string = 'piątek, 9:00–14:00';
+
+    // act
+    const bound: string = bindShortWords(text);
+
+    // assert
+    expect(bound).toBe('piątek, 9:00\u2060–\u206014:00');
+  });
+
+  it('bindShortWords_WhenRangeBelongsToCitation_LeavesItForCopying', () => {
+    // arrange
+    const text: string = 'Pielęgniarstwo 2023;17(4):159–165.';
+
+    // act
+    const bound: string = bindShortWords(text);
+
+    // assert
+    expect(bound).toBe(text);
   });
 
   it('bindShortWords_WhenDayPrecedesMonth_KeepsThemTogether', () => {

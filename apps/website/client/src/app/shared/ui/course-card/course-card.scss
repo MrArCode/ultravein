@@ -10,7 +10,6 @@
 
 .card {
   isolation: isolate;
-  --card-padding: clamp(1.125rem, 1.8vw, 1.5rem);
   border-radius: var(--uv-radius-md);
   background: var(--uv-color-surface-alt);
   color: var(--uv-color-muted);
@@ -91,6 +90,10 @@
   margin-inline: var(--card-padding);
   padding-block: 1rem 1.25rem;
   border-top: 1px solid var(--uv-color-line);
+
+  > div {
+    align-self: start;
+  }
 }
 
 .card__status {

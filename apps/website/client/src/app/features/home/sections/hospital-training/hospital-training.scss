@@ -19,6 +19,15 @@ uv-hospital-cta {
   grid-area: cta;
 }
 
+uv-workshop-map {
+  grid-area: map;
+  align-self: center;
+}
+
+uv-training-places {
+  grid-area: cities;
+}
+
 @media (max-width: 760px) {
   .training {
     grid-template-areas: 'cta' 'map' 'cities';

@@ -2,6 +2,7 @@ import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { COMPANY, CompanyInfo } from '../../core/data/company.data';
 import { PageMetaService } from '../../core/services/page-meta.service';
+import { focusFirstInvalid } from '../../core/utils/form-validity';
 import { buildMailto, formatFormLines } from '../../core/utils/mailto';
 import { Icon } from '../../shared/ui/icon/icon';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
@@ -27,6 +28,10 @@ export class Contact {
   protected submitMessage(event: SubmitEvent): void {
     event.preventDefault();
     const form: HTMLFormElement = event.target as HTMLFormElement;
+    if (focusFirstInvalid(form)) {
+      return;
+    }
+
     const data: FormData = new FormData(form);
     const value: (name: string) => string = (name: string): string => String(data.get(name) ?? '');
 

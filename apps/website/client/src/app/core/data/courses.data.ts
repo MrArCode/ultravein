@@ -579,7 +579,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
     programPdfUrl: null,
     included: [
       'Kompletne wyposażenie szkoleniowe: sprzęt jednorazowy, fantomy naczyniowe i aparaty USG',
-      'Certyfikat potwierdzający udział w szkoleniu',
+      'Certyfikat uczestnictwa',
     ],
     durationNote: '1 dzień szkoleniowy',
     pricePln: null,

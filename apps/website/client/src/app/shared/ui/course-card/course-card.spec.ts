@@ -50,7 +50,7 @@ describe('CourseCard', () => {
 
     // assert
     expect(card.querySelector('time')).toBeNull();
-    expect(card.querySelector('.card__status')?.textContent).toContain('Termin wkrótce');
+    expect(card.querySelector('.card__status')?.textContent).toContain('Termin do ustalenia');
   });
 
   it('render_WhenCourseIsOnRequest_DisplaysIndividualPricing', async () => {

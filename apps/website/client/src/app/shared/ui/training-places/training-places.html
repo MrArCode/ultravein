@@ -1,0 +1,16 @@
+<h3 class="places__title">Gdzie szkoliliśmy</h3>
+<ul class="places">
+  @for (place of places; track place.city) {
+    <li>
+      <strong>{{ place.city }}</strong>
+      <span>{{ place.description }}</span>
+      @if (place.reportUrl) {
+        <a [href]="place.reportUrl" target="_blank" rel="noopener"
+          >Zobacz relację<span class="uv-visually-hidden">
+            z miasta {{ place.city }} (otwiera się w nowej karcie)</span
+          ></a
+        >
+      }
+    </li>
+  }
+</ul>

@@ -2,7 +2,8 @@
   eyebrow="Dla szpitali i placówek"
   title="Przeszkolimy zespół"
   accent="na miejscu."
-  image="images/format-hospital.webp"
+  image="images/hero/workshop-vr-goggles.webp"
+  imageFocus="center 21%"
   lead="Jednodniowe warsztaty dla 6–18 osób. Przywieziemy aparaty USG, fantomy i zestawy do ćwiczeń. Program i termin uzgodnimy z Twoim zespołem."
 >
   <a
@@ -20,8 +21,8 @@
       <p class="uv-eyebrow">Oferta</p>
       <h2 id="programs-title">Warsztaty w Twojej placówce</h2>
       <p>
-        Wybierz jeden z programów lub napisz, co chcecie przećwiczyć. Dopasujemy zajęcia do potrzeb
-        oddziału.
+        Wybierz gotowy program albo napisz, co chce przećwiczyć Twój zespół. Dopasujemy zajęcia do
+        potrzeb oddziału.
       </p>
     </div>
 
@@ -52,13 +53,13 @@
   </div>
 </section>
 
-<section id="zapytanie" class="uv-section" aria-labelledby="inquiry-title">
+<section id="zapytanie" tabindex="-1" class="uv-section" aria-labelledby="inquiry-title">
   <div class="uv-container inquiry">
     <div class="inquiry__intro">
       <div class="uv-section-header">
-        <p class="uv-eyebrow">Kontakt z zespołem</p>
+        <p class="uv-eyebrow">Kontakt</p>
         <h2 id="inquiry-title">Zapytaj o szkolenie</h2>
-        <p>Opisz, czego potrzebuje Wasz zespół. Możesz też po prostu zadzwonić.</p>
+        <p>Opisz, czego potrzebuje Twój zespół. Możesz też po prostu zadzwonić.</p>
       </div>
       <ul class="inquiry__contact">
         <li>
@@ -70,7 +71,7 @@
       </ul>
     </div>
 
-    <form class="inquiry__form uv-form" (submit)="submitInquiry($event)">
+    <form class="inquiry__form uv-form" novalidate (submit)="submitInquiry($event)">
       <div class="uv-field">
         <label for="institution">Nazwa placówki</label>
         <input
@@ -79,26 +80,56 @@
           type="text"
           required
           autocomplete="organization"
+          aria-describedby="institution-error"
         />
+        <p class="uv-field__error" id="institution-error">
+          <span>Podaj nazwę szpitala lub placówki.</span>
+        </p>
       </div>
       <div class="uv-field">
         <label for="city">Miasto</label>
-        <input id="city" name="city" type="text" required autocomplete="address-level2" />
+        <input
+          id="city"
+          name="city"
+          type="text"
+          required
+          autocomplete="address-level2"
+          aria-describedby="city-error"
+        />
+        <p class="uv-field__error" id="city-error"><span>Podaj miasto.</span></p>
       </div>
       <div class="uv-field">
         <label for="contact">Osoba kontaktowa</label>
-        <input id="contact" name="contact" type="text" required autocomplete="name" />
+        <input
+          id="contact"
+          name="contact"
+          type="text"
+          required
+          autocomplete="name"
+          aria-describedby="contact-error"
+        />
+        <p class="uv-field__error" id="contact-error"><span>Podaj imię i nazwisko.</span></p>
       </div>
       <div class="uv-field">
         <label for="email">E-mail</label>
-        <input id="email" name="email" type="email" required autocomplete="email" />
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          aria-describedby="email-error"
+        />
+        <p class="uv-field__error" id="email-error">
+          <span>Podaj adres e-mail, na przykład anna@szpital.pl.</span>
+        </p>
       </div>
       <div class="uv-field">
         <label for="phone">Telefon (opcjonalnie)</label>
         <input id="phone" name="phone" type="tel" autocomplete="tel" />
       </div>
       <div class="uv-field">
-        <label for="participants">Liczba uczestników</label>
+        <label for="participants">Liczba osób (opcjonalnie)</label>
         <input
           id="participants"
           name="participants"
@@ -106,23 +137,26 @@
           min="1"
           max="60"
           inputmode="numeric"
+          aria-describedby="participants-error"
         />
+        <p class="uv-field__error" id="participants-error"><span>Wpisz liczbę od 1 do 60.</span></p>
       </div>
       <div class="uv-field inquiry__wide">
-        <label for="topic">Temat szkolenia</label>
+        <label for="topic">Temat szkolenia (opcjonalnie)</label>
         <select id="topic" name="topic">
+          <option value="">Wybierz temat</option>
           @for (program of openPrograms; track program.slug) {
             <option [value]="program.title">{{ program.title }}</option>
           }
-          <option value="Inny temat">Inny temat</option>
+          <option value="Inny temat">Inny temat (opiszę w wiadomości)</option>
         </select>
       </div>
       <div class="uv-field inquiry__wide">
-        <label for="message">Wiadomość</label>
+        <label for="message">Wiadomość (opcjonalnie)</label>
         <textarea
           id="message"
           name="message"
-          placeholder="Czego potrzebuje Wasz zespół? Orientacyjny termin?"
+          placeholder="Czego potrzebuje Twój zespół? Jaki termin bierzesz pod uwagę?"
         ></textarea>
       </div>
       <div class="uv-form__actions inquiry__wide">
@@ -140,5 +174,7 @@
         </p>
       </div>
     </form>
+
+    <uv-training-places />
   </div>
 </section>

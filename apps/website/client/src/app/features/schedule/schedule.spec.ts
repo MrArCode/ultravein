@@ -11,13 +11,16 @@ describe('Schedule', () => {
     registerLocaleData(localePl);
   });
 
-  async function render(format: string | undefined): Promise<HTMLElement> {
+  async function render(
+    format: string | undefined,
+    today: string = '2026-12-25',
+  ): Promise<HTMLElement> {
     await TestBed.configureTestingModule({
       imports: [Schedule],
       providers: [
         provideRouter([]),
         { provide: LOCALE_ID, useValue: 'pl' },
-        { provide: Clock, useValue: { today: () => '2026-12-25' } },
+        { provide: Clock, useValue: { today: () => today } },
       ],
     }).compileComponents();
     const fixture: ComponentFixture<Schedule> = TestBed.createComponent(Schedule);
@@ -37,6 +40,19 @@ describe('Schedule', () => {
     expect(element.querySelectorAll('.row')).toHaveLength(4);
     expect(element.querySelectorAll('.awaiting__row')).toHaveLength(6);
     expect(element.querySelector('.schedule__empty')).toBeNull();
+  });
+
+  it('render_WhenAllDatesHavePassed_OmitsTheLinkToAllDates', async () => {
+    // arrange
+    const today: string = '2027-07-01';
+
+    // act
+    const element: HTMLElement = await render(undefined, today);
+    const empty: Element | null = element.querySelector('.schedule__empty');
+
+    // assert
+    expect(empty?.textContent).toContain('Nie ma teraz zaplanowanych terminów.');
+    expect(empty?.querySelector('a')).toBeNull();
   });
 
   it('render_WhenFormatHasNoDates_PointsToItsCoursesAwaitingDate', async () => {

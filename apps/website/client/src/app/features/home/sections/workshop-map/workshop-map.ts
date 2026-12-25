@@ -19,7 +19,10 @@ function toMapPoint(place: WorkshopLocation): MapPoint {
   };
 }
 
-/** Map of Poland with the cities where UltraVein has held trainings, and the list of them. */
+/**
+ * Map of Poland with the cities where UltraVein has held trainings. Hidden from screen readers:
+ * show it together with uv-training-places, which lists the same cities.
+ */
 @Component({
   selector: 'uv-workshop-map',
   templateUrl: './workshop-map.html',

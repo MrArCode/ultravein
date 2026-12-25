@@ -35,12 +35,16 @@
     } @else {
       <div class="schedule__empty">
         <p>
-          Nie ma teraz zaplanowanych terminów w tej formie.
+          Nie ma teraz zaplanowanych terminów{{ activeFilter().format ? ' w tej formie' : '' }}.
           @if (awaiting().length) {
             Niżej są kursy, które czekają na termin.
           }
         </p>
-        <a class="uv-link-arrow" routerLink="/terminarz" scroll="manual">Pokaż wszystkie terminy</a>
+        @if (activeFilter().format) {
+          <a class="uv-link-arrow" routerLink="/terminarz" scroll="manual"
+            >Pokaż wszystkie terminy</a
+          >
+        }
       </div>
     }
   </div>
@@ -50,7 +54,7 @@
   <section class="uv-section uv-section--alt" aria-labelledby="awaiting-title">
     <div class="uv-container">
       <div class="uv-section-header">
-        <p class="uv-eyebrow">Wkrótce</p>
+        <p class="uv-eyebrow">Powiadomienia</p>
         <h2 id="awaiting-title">Kursy bez ustalonego terminu</h2>
         <p>Napisz do nas, a damy Ci znać, gdy ustalimy termin.</p>
       </div>

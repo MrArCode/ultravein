@@ -1,4 +1,4 @@
-/** A city where UltraVein has trained medical staff, shown on the home page map. */
+/** A city where UltraVein has trained medical staff, shown on the map and in the list of places. */
 export interface WorkshopLocation {
   readonly city: string;
   readonly latitude: number;

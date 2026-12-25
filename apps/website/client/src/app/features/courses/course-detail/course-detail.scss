@@ -113,6 +113,11 @@
   margin: 0;
   padding-left: 1.4rem;
 
+  // Room for two digits.
+  &:has(li:nth-child(10)) {
+    padding-left: 1.9rem;
+  }
+
   li::marker {
     color: var(--uv-color-blue);
     font-weight: 600;
@@ -120,10 +125,6 @@
 }
 
 .detail__aside {
-  &:focus {
-    outline: none;
-  }
-
   // The price and the button stay in sight next to a long program. On low screens the end of the
   // panel stops at the bottom edge, on high ones the panel stops below the header.
   @media (min-width: 961px) {
@@ -273,8 +274,26 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
     column-gap: 1.25rem;
   }
+}
 
-  .facts__row dt {
-    align-items: start;
+// Browsers break grids badly between printed pages, so the page is printed as plain blocks.
+@media print {
+  .detail,
+  .detail__main,
+  .detail__block {
+    display: block;
+  }
+
+  .detail__block {
+    margin-top: 2.25rem;
+
+    > * + * {
+      margin-top: 0.9rem;
+    }
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
   }
 }

@@ -18,7 +18,7 @@
     </div>
   </uv-page-header>
 
-  <!-- The main action: in the panel with the facts and, on phones, once more at the end of the page. -->
+  <!-- The main action: in the panel with the facts and, on phones and tablets, once more at the end. -->
   <ng-template #action>
     @if (callToAction(); as cta) {
       @if (cta.href) {
@@ -151,7 +151,7 @@
 
       @if (course.program.length || course.programPdfUrl) {
         <section class="detail__block" aria-labelledby="program">
-          <h2 id="program">Program</h2>
+          <h2 id="program" tabindex="-1">Program</h2>
           @for (section of course.program; track $index) {
             @if (section.title) {
               <h3 class="detail__subheading">{{ section.title }}</h3>

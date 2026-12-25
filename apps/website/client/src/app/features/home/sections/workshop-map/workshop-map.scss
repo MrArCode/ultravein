@@ -1,14 +1,9 @@
-@use '../../workshop';
-
-// The map and the list are placed separately in the grid of the hospital section.
 :host {
-  display: contents;
+  display: block;
 }
 
 .map {
   position: relative;
-  grid-area: map;
-  align-self: center;
   width: min(100%, 36rem);
   margin-inline: auto 0;
 
@@ -44,57 +39,6 @@
   font-weight: 600;
   line-height: 1.35;
   white-space: nowrap;
-}
-
-.visited {
-  grid-area: cities;
-  container-type: inline-size;
-}
-
-.places__title {
-  @include workshop.small-title;
-}
-
-// Rows, not columns: three narrow columns of links looked like a second footer.
-.places {
-  display: grid;
-  grid-template-columns: fit-content(10rem) minmax(0, 1fr) auto;
-  margin: 0.75rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--uv-text-sm);
-  line-height: 1.45;
-
-  li {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    align-items: baseline;
-    gap: 0.15rem 1.25rem;
-    padding-block: 0.7rem;
-    border-top: 1px solid rgb(7 23 49 / 16%);
-  }
-
-  strong {
-    color: var(--uv-color-ink);
-    font-size: var(--uv-text-md);
-    font-weight: 600;
-  }
-
-  // A larger area to tap without making the rows higher.
-  a {
-    margin-block: -0.75rem;
-    padding-block: 0.75rem;
-    font-weight: 600;
-  }
-}
-
-// The map shares its row with the text on tablets, so its own width decides, not the screen.
-@container (max-width: 26rem) {
-  .places li {
-    grid-template-columns: 1fr;
-    justify-items: start;
-  }
 }
 
 @media (max-width: 760px) {
