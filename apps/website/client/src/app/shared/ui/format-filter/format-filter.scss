@@ -1,0 +1,18 @@
+// The list itself takes part in the layout of the page.
+:host {
+  display: contents;
+}
+
+// Four chips do not fit in one row on phones and stand in two even columns.
+@media (max-width: 520px) {
+  ul:has(> li:nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+
+    a {
+      justify-content: center;
+      width: 100%;
+    }
+  }
+}

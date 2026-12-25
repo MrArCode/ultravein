@@ -2,6 +2,7 @@ import { Component, computed, inject, signal, Signal, WritableSignal } from '@an
 import { PUBLICATIONS } from '../../core/data/publications.data';
 import { Publication } from '../../core/models/publication';
 import { PageMetaService } from '../../core/services/page-meta.service';
+import { NewTabLink } from '../../shared/ui/new-tab-link/new-tab-link';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
 
 /** A citation split for display; the DOI is null when the citation does not end with one. */
@@ -25,7 +26,7 @@ function toCitationView(publication: Publication): CitationView {
 
 @Component({
   selector: 'uv-publications-page',
-  imports: [PageHeader],
+  imports: [NewTabLink, PageHeader],
   templateUrl: './publications.html',
   styleUrl: './publications.scss',
 })

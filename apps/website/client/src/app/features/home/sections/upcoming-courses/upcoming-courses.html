@@ -22,7 +22,7 @@
             }
             <span class="event__facts">
               <span class="event__location">
-                <uv-icon [name]="item.program.format === 'online' ? 'monitor' : 'map-pin'" />
+                <uv-icon [name]="formatIcons[item.program.format]" />
                 {{ item.edition.location }}
               </span>
               <span class="event__price">{{ item.program | coursePrice }}</span>

@@ -87,7 +87,7 @@ describe('CourseDetail', () => {
 
     // assert
     expect(facts.textContent).toContain('Nabór zakończony');
-    expect(facts.querySelector('.facts__cta')?.getAttribute('href')).toBe(
+    expect(facts.querySelector('.action__button')?.getAttribute('href')).toBe(
       '/dla-placowek#zapytanie',
     );
   });

@@ -1,0 +1,12 @@
+<button type="submit" class="uv-button uv-button--primary">
+  Przygotuj {{ message() }} <uv-icon name="arrow-right" />
+</button>
+<p role="status">
+  @if (handedOver()) {
+    Wyślij {{ message() }} w programie pocztowym. Jeśli się nie otworzył, napisz na
+    <a href="mailto:{{ company.email }}">{{ company.email }}</a
+    >.
+  } @else {
+    Formularz przygotuje wiadomość w Twoim programie pocztowym.
+  }
+</p>

@@ -1,0 +1,17 @@
+@let cta = callToAction();
+@if (cta.href) {
+  <a class="uv-button uv-button--primary action__button" [href]="cta.href" rel="noopener">
+    {{ cta.label }} <uv-icon name="arrow-up-right" />
+  </a>
+} @else {
+  <a
+    class="uv-button uv-button--primary action__button"
+    [routerLink]="cta.route"
+    [fragment]="cta.fragment ?? undefined"
+  >
+    {{ cta.label }} <uv-icon name="arrow-right" />
+  </a>
+}
+@if (showHint()) {
+  <p class="action__hint">{{ cta.hint }}</p>
+}

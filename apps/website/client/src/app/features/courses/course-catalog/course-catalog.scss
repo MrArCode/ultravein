@@ -1,18 +1,5 @@
 @use '../../../../styles/workshop';
 
-.catalog__filters {
-  @media (max-width: 520px) {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    width: 100%;
-
-    a {
-      justify-content: center;
-      width: 100%;
-    }
-  }
-}
-
 // The last card leads to the trainings for hospitals and closes the row after the courses.
 .offer {
   display: flex;

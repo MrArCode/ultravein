@@ -10,21 +10,7 @@
     <h2 id="schedule-title" class="uv-visually-hidden">Zaplanowane terminy</h2>
 
     <div class="uv-filter-bar">
-      <ul class="uv-chips schedule__filters" aria-label="Filtruj według formy">
-        @for (filter of filters; track filter.label) {
-          <li>
-            <a
-              class="uv-chip"
-              [class.uv-chip--active]="activeFilter() === filter"
-              routerLink="/terminarz"
-              [queryParams]="filter.param ? { forma: filter.param } : {}"
-              scroll="manual"
-              [attr.aria-current]="activeFilter() === filter ? 'true' : null"
-              >{{ filter.label }}</a
-            >
-          </li>
-        }
-      </ul>
+      <uv-format-filter path="/terminarz" [formats]="formats" [active]="activeFormat()" />
       <a routerLink="/kursy" class="uv-link-arrow">Wszystkie kursy</a>
     </div>
 
@@ -35,12 +21,12 @@
     } @else {
       <div class="schedule__empty">
         <p>
-          Nie ma teraz zaplanowanych terminów{{ activeFilter().format ? ' w tej formie' : '' }}.
+          Nie ma teraz zaplanowanych terminów{{ activeFormat() ? ' w tej formie' : '' }}.
           @if (awaiting().length) {
             Niżej są kursy, które czekają na termin.
           }
         </p>
-        @if (activeFilter().format) {
+        @if (activeFormat()) {
           <a class="uv-link-arrow" routerLink="/terminarz" scroll="manual"
             >Pokaż wszystkie terminy</a
           >

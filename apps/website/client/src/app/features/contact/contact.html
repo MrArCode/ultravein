@@ -43,14 +43,10 @@
 
       <ul class="contact__social">
         <li>
-          <a [href]="company.facebookUrl" target="_blank" rel="noopener"
-            >Facebook<span class="uv-visually-hidden"> (otwiera się w nowej karcie)</span></a
-          >
+          <a uvNewTab [href]="company.facebookUrl">Facebook</a>
         </li>
         <li>
-          <a [href]="company.instagramUrl" target="_blank" rel="noopener"
-            >Instagram<span class="uv-visually-hidden"> (otwiera się w nowej karcie)</span></a
-          >
+          <a uvNewTab [href]="company.instagramUrl">Instagram</a>
         </li>
       </ul>
 
@@ -72,8 +68,7 @@
         <h2 id="message-title">Napisz do nas</h2>
         <p class="contact__required">Wszystkie pola są wymagane.</p>
       </div>
-      <div class="uv-field">
-        <label for="name">Imię i nazwisko</label>
+      <uv-form-field controlId="name" label="Imię i nazwisko" error="Podaj imię i nazwisko.">
         <input
           id="name"
           name="name"
@@ -82,10 +77,12 @@
           autocomplete="name"
           aria-describedby="name-error"
         />
-        <p class="uv-field__error" id="name-error"><span>Podaj imię i nazwisko.</span></p>
-      </div>
-      <div class="uv-field">
-        <label for="email">E-mail</label>
+      </uv-form-field>
+      <uv-form-field
+        controlId="email"
+        label="E-mail"
+        error="Podaj adres e-mail, na przykład anna@szpital.pl."
+      >
         <input
           id="email"
           name="email"
@@ -94,34 +91,14 @@
           autocomplete="email"
           aria-describedby="email-error"
         />
-        <p class="uv-field__error" id="email-error">
-          <span>Podaj adres e-mail, na przykład anna@szpital.pl.</span>
-        </p>
-      </div>
-      <div class="uv-field">
-        <label for="subject">Temat</label>
+      </uv-form-field>
+      <uv-form-field controlId="subject" label="Temat" error="Wpisz temat wiadomości.">
         <input id="subject" name="subject" type="text" required aria-describedby="subject-error" />
-        <p class="uv-field__error" id="subject-error"><span>Wpisz temat wiadomości.</span></p>
-      </div>
-      <div class="uv-field">
-        <label for="message">Wiadomość</label>
+      </uv-form-field>
+      <uv-form-field controlId="message" label="Wiadomość" error="Napisz, w czym możemy pomóc.">
         <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
-        <p class="uv-field__error" id="message-error"><span>Napisz, w czym możemy pomóc.</span></p>
-      </div>
-      <div class="uv-form__actions">
-        <button type="submit" class="uv-button uv-button--primary">
-          Przygotuj wiadomość <uv-icon name="arrow-right" />
-        </button>
-        <p role="status">
-          @if (handedOver()) {
-            Wyślij wiadomość w programie pocztowym. Jeśli się nie otworzył, napisz na
-            <a href="mailto:{{ company.email }}">{{ company.email }}</a
-            >.
-          } @else {
-            Formularz przygotuje wiadomość w Twoim programie pocztowym.
-          }
-        </p>
-      </div>
+      </uv-form-field>
+      <uv-form-actions message="wiadomość" [handedOver]="handedOver()" />
     </form>
   </div>
 </section>

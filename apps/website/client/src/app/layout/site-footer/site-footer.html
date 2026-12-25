@@ -38,14 +38,10 @@
           </li>
         }
         <li>
-          <a [href]="company.facebookUrl" target="_blank" rel="noopener"
-            >Facebook<span class="uv-visually-hidden"> (otwiera się w nowej karcie)</span></a
-          >
+          <a uvNewTab [href]="company.facebookUrl">Facebook</a>
         </li>
         <li>
-          <a [href]="company.instagramUrl" target="_blank" rel="noopener"
-            >Instagram<span class="uv-visually-hidden"> (otwiera się w nowej karcie)</span></a
-          >
+          <a uvNewTab [href]="company.instagramUrl">Instagram</a>
         </li>
       </ul>
     </nav>

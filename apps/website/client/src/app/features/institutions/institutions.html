@@ -72,8 +72,11 @@
     </div>
 
     <form class="inquiry__form uv-form" novalidate (submit)="submitInquiry($event)">
-      <div class="uv-field">
-        <label for="institution">Nazwa placówki</label>
+      <uv-form-field
+        controlId="institution"
+        label="Nazwa placówki"
+        error="Podaj nazwę szpitala lub placówki."
+      >
         <input
           id="institution"
           name="institution"
@@ -82,12 +85,8 @@
           autocomplete="organization"
           aria-describedby="institution-error"
         />
-        <p class="uv-field__error" id="institution-error">
-          <span>Podaj nazwę szpitala lub placówki.</span>
-        </p>
-      </div>
-      <div class="uv-field">
-        <label for="city">Miasto</label>
+      </uv-form-field>
+      <uv-form-field controlId="city" label="Miasto" error="Podaj miasto.">
         <input
           id="city"
           name="city"
@@ -96,10 +95,8 @@
           autocomplete="address-level2"
           aria-describedby="city-error"
         />
-        <p class="uv-field__error" id="city-error"><span>Podaj miasto.</span></p>
-      </div>
-      <div class="uv-field">
-        <label for="contact">Osoba kontaktowa</label>
+      </uv-form-field>
+      <uv-form-field controlId="contact" label="Osoba kontaktowa" error="Podaj imię i nazwisko.">
         <input
           id="contact"
           name="contact"
@@ -108,10 +105,12 @@
           autocomplete="name"
           aria-describedby="contact-error"
         />
-        <p class="uv-field__error" id="contact-error"><span>Podaj imię i nazwisko.</span></p>
-      </div>
-      <div class="uv-field">
-        <label for="email">E-mail</label>
+      </uv-form-field>
+      <uv-form-field
+        controlId="email"
+        label="E-mail"
+        error="Podaj adres e-mail, na przykład anna@szpital.pl."
+      >
         <input
           id="email"
           name="email"
@@ -120,16 +119,15 @@
           autocomplete="email"
           aria-describedby="email-error"
         />
-        <p class="uv-field__error" id="email-error">
-          <span>Podaj adres e-mail, na przykład anna@szpital.pl.</span>
-        </p>
-      </div>
-      <div class="uv-field">
-        <label for="phone">Telefon (opcjonalnie)</label>
+      </uv-form-field>
+      <uv-form-field controlId="phone" label="Telefon (opcjonalnie)">
         <input id="phone" name="phone" type="tel" autocomplete="tel" />
-      </div>
-      <div class="uv-field">
-        <label for="participants">Liczba osób (opcjonalnie)</label>
+      </uv-form-field>
+      <uv-form-field
+        controlId="participants"
+        label="Liczba osób (opcjonalnie)"
+        error="Wpisz liczbę od 1 do 60."
+      >
         <input
           id="participants"
           name="participants"
@@ -139,10 +137,8 @@
           inputmode="numeric"
           aria-describedby="participants-error"
         />
-        <p class="uv-field__error" id="participants-error"><span>Wpisz liczbę od 1 do 60.</span></p>
-      </div>
-      <div class="uv-field inquiry__wide">
-        <label for="topic">Temat szkolenia (opcjonalnie)</label>
+      </uv-form-field>
+      <uv-form-field class="inquiry__wide" controlId="topic" label="Temat szkolenia (opcjonalnie)">
         <select id="topic" name="topic">
           <option value="">Wybierz temat</option>
           @for (program of openPrograms; track program.slug) {
@@ -150,29 +146,15 @@
           }
           <option value="Inny temat">Inny temat (opiszę w wiadomości)</option>
         </select>
-      </div>
-      <div class="uv-field inquiry__wide">
-        <label for="message">Wiadomość (opcjonalnie)</label>
+      </uv-form-field>
+      <uv-form-field class="inquiry__wide" controlId="message" label="Wiadomość (opcjonalnie)">
         <textarea
           id="message"
           name="message"
           placeholder="Czego potrzebuje Twój zespół? Jaki termin bierzesz pod uwagę?"
         ></textarea>
-      </div>
-      <div class="uv-form__actions inquiry__wide">
-        <button type="submit" class="uv-button uv-button--primary">
-          Przygotuj zapytanie <uv-icon name="arrow-right" />
-        </button>
-        <p role="status">
-          @if (handedOver()) {
-            Wyślij zapytanie w programie pocztowym. Jeśli się nie otworzył, napisz na
-            <a href="mailto:{{ company.email }}">{{ company.email }}</a
-            >.
-          } @else {
-            Formularz przygotuje wiadomość w Twoim programie pocztowym.
-          }
-        </p>
-      </div>
+      </uv-form-field>
+      <uv-form-actions class="inquiry__wide" message="zapytanie" [handedOver]="handedOver()" />
     </form>
 
     <uv-training-places />

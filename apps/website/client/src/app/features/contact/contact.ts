@@ -2,14 +2,17 @@ import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { COMPANY, CompanyInfo } from '../../core/data/company.data';
 import { PageMetaService } from '../../core/services/page-meta.service';
-import { focusFirstInvalid } from '../../core/utils/form-validity';
 import { buildMailto, formatFormLines } from '../../core/utils/mailto';
+import { FormValues, readSubmittedForm } from '../../core/utils/submitted-form';
+import { FormActions } from '../../shared/ui/form-actions/form-actions';
+import { FormField } from '../../shared/ui/form-field/form-field';
 import { Icon } from '../../shared/ui/icon/icon';
+import { NewTabLink } from '../../shared/ui/new-tab-link/new-tab-link';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
 
 @Component({
   selector: 'uv-contact',
-  imports: [Icon, PageHeader, RouterLink],
+  imports: [FormActions, FormField, Icon, NewTabLink, PageHeader, RouterLink],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
@@ -26,14 +29,10 @@ export class Contact {
   }
 
   protected submitMessage(event: SubmitEvent): void {
-    event.preventDefault();
-    const form: HTMLFormElement = event.target as HTMLFormElement;
-    if (focusFirstInvalid(form)) {
+    const value: FormValues | null = readSubmittedForm(event);
+    if (value === null) {
       return;
     }
-
-    const data: FormData = new FormData(form);
-    const value: (name: string) => string = (name: string): string => String(data.get(name) ?? '');
 
     const body: string = formatFormLines([
       ['Imię i nazwisko', value('name')],

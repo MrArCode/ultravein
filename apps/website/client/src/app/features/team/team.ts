@@ -6,6 +6,7 @@ import { CourseProgram } from '../../core/models/course';
 import { TeamMember } from '../../core/models/team-member';
 import { CoursesService } from '../../core/services/courses.service';
 import { PageMetaService } from '../../core/services/page-meta.service';
+import { NewTabLink } from '../../shared/ui/new-tab-link/new-tab-link';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
 
 /** A team member together with the courses they teach. */
@@ -16,7 +17,7 @@ interface MemberProfile {
 
 @Component({
   selector: 'uv-team-page',
-  imports: [NgOptimizedImage, PageHeader, RouterLink],
+  imports: [NewTabLink, NgOptimizedImage, PageHeader, RouterLink],
   templateUrl: './team.html',
   styleUrl: './team.scss',
 })

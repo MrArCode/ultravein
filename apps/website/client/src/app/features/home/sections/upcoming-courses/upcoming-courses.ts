@@ -1,11 +1,12 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AgendaItem } from '../../../../core/models/course';
+import { AgendaItem, CourseFormat } from '../../../../core/models/course';
 import { CoursesService } from '../../../../core/services/courses.service';
 import { CoursePricePipe } from '../../../../core/utils/course-price';
 import { EditionDaysPipe } from '../../../../core/utils/edition-date';
-import { Icon } from '../../../../shared/ui/icon/icon';
+import { COURSE_FORMAT_ICONS } from '../../../../shared/ui/icon/course-format-icons';
+import { Icon, IconName } from '../../../../shared/ui/icon/icon';
 
 const UPCOMING_LIMIT: number = 3;
 
@@ -19,4 +20,5 @@ const UPCOMING_LIMIT: number = 3;
 export class UpcomingCourses {
   protected readonly items: readonly AgendaItem[] =
     inject(CoursesService).getUpcoming(UPCOMING_LIMIT);
+  protected readonly formatIcons: Readonly<Record<CourseFormat, IconName>> = COURSE_FORMAT_ICONS;
 }

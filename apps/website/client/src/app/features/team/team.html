@@ -33,11 +33,9 @@
               <ul class="member__profiles">
                 @for (link of links; track link.network) {
                   <li>
-                    <a [href]="link.url" target="_blank" rel="noopener"
+                    <a uvNewTab [href]="link.url"
                       >{{ link.network
-                      }}<span class="uv-visually-hidden">
-                        – {{ profile.member.name }} (otwiera się w nowej karcie)</span
-                      ></a
+                      }}<span class="uv-visually-hidden"> – {{ profile.member.name }}</span></a
                     >
                   </li>
                 }

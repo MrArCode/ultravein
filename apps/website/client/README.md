@@ -42,7 +42,7 @@ The prerendered static site is written to `dist/ultravein-website/browser/` and 
 - `src/styles/_workshop.scss` – shared title and eyebrow mixins.
 - `src/app/layout/` – site header, footer, and navigation.
 - `src/app/features/` – one folder per page.
-- `src/app/shared/ui/` – reusable UI components: page header, course agenda, course card, list of training places, icons.
+- `src/app/shared/ui/` – reusable UI components: page header, course agenda, course card, course format filter, form field and form actions, link to a new tab, list of training places, icons.
 - `src/app/core/models/` – data models (course programs and editions, team members, publications).
 - `src/app/core/data/` – temporary static content copied from the current website, to be replaced by the backend API.
 - `src/app/core/utils/` – pipes and helpers for prices, dates, filters and e-mail links.

@@ -42,6 +42,18 @@ describe('Schedule', () => {
     expect(element.querySelector('.schedule__empty')).toBeNull();
   });
 
+  it('render_WhenFormatHasNoChipInTheSchedule_ShowsAllDates', async () => {
+    // arrange
+    const format: string = 'w-placowce';
+
+    // act
+    const element: HTMLElement = await render(format);
+
+    // assert
+    expect(element.querySelector('.uv-chip--active')?.textContent).toBe('Wszystkie');
+    expect(element.querySelectorAll('.row')).toHaveLength(4);
+  });
+
   it('render_WhenAllDatesHavePassed_OmitsTheLinkToAllDates', async () => {
     // arrange
     const today: string = '2027-07-01';

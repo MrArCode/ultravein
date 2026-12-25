@@ -52,10 +52,7 @@
             <li class="year__item">
               {{ citation.text }}
               @if (citation.doi) {
-                <a [href]="'https://doi.org/' + citation.doi" target="_blank" rel="noopener"
-                  >doi:{{ citation.doi
-                  }}<span class="uv-visually-hidden"> (otwiera się w nowej karcie)</span></a
-                >
+                <a uvNewTab [href]="'https://doi.org/' + citation.doi">doi:{{ citation.doi }}</a>
               }
             </li>
           }

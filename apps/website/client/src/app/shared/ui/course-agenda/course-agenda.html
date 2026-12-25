@@ -31,7 +31,7 @@
                 class="row__format"
                 [class.row__format--online]="item.program.format === 'online'"
               >
-                <uv-icon [name]="item.program.format === 'online' ? 'monitor' : 'map-pin'" />
+                <uv-icon [name]="formatIcons[item.program.format]" />
                 {{ item.program.format === 'online' ? formatLabels.online : item.edition.location }}
               </span>
               <span>{{ item.edition.timeRange }}</span>

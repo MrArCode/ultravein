@@ -18,25 +18,6 @@
     </div>
   </uv-page-header>
 
-  <!-- The main action: in the panel with the facts and, on phones and tablets, once more at the end. -->
-  <ng-template #action>
-    @if (callToAction(); as cta) {
-      @if (cta.href) {
-        <a class="uv-button uv-button--primary facts__cta" [href]="cta.href" rel="noopener">
-          {{ cta.label }} <uv-icon name="arrow-up-right" />
-        </a>
-      } @else {
-        <a
-          class="uv-button uv-button--primary facts__cta"
-          [routerLink]="cta.route"
-          [fragment]="cta.fragment ?? undefined"
-        >
-          {{ cta.label }} <uv-icon name="arrow-right" />
-        </a>
-      }
-    }
-  </ng-template>
-
   <div class="uv-container detail">
     <aside class="detail__aside" id="zapisy" tabindex="-1" aria-label="Informacje organizacyjne">
       <div class="facts">
@@ -109,10 +90,7 @@
           }
         </p>
 
-        <ng-container [ngTemplateOutlet]="action" />
-        @if (callToAction(); as cta) {
-          <p class="facts__hint">{{ cta.hint }}</p>
-        }
+        <uv-course-action [program]="course" [availability]="availability()" [showHint]="true" />
 
         @if (course.included.length) {
           <ul class="facts__included">
@@ -163,12 +141,10 @@
             </ol>
           }
           @if (course.programPdfUrl) {
-            <a class="uv-link-arrow" [href]="course.programPdfUrl" target="_blank" rel="noopener">
-              {{
-                course.pdfLabel ??
-                  (course.program.length ? 'Program kursu (PDF)' : 'Pobierz program kursu (PDF)')
-              }}<span class="uv-visually-hidden"> (otwiera się w nowej karcie)</span>
-            </a>
+            <a uvNewTab class="uv-link-arrow" [href]="course.programPdfUrl">{{
+              course.pdfLabel ??
+                (course.program.length ? 'Program kursu (PDF)' : 'Pobierz program kursu (PDF)')
+            }}</a>
           }
         </section>
       }
@@ -188,7 +164,7 @@
           }
           {{ course | coursePrice }}
         </p>
-        <ng-container [ngTemplateOutlet]="action" />
+        <uv-course-action [program]="course" [availability]="availability()" />
       </div>
     </div>
   </div>

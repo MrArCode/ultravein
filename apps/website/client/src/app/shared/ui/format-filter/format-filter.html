@@ -1,0 +1,15 @@
+<ul class="uv-chips" aria-label="Filtruj według formy">
+  @for (chip of chips(); track chip.label) {
+    <li>
+      <a
+        class="uv-chip"
+        [class.uv-chip--active]="active() === chip.format"
+        [routerLink]="path()"
+        [queryParams]="chip.param ? { forma: chip.param } : {}"
+        scroll="manual"
+        [attr.aria-current]="active() === chip.format ? 'true' : null"
+        >{{ chip.label }}</a
+      >
+    </li>
+  }
+</ul>

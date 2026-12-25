@@ -9,21 +9,14 @@ import {
 import { CoursesService } from '../../core/services/courses.service';
 import { PageMetaService } from '../../core/services/page-meta.service';
 import {
-  COURSE_FORMAT_PARAMS,
   CourseFormatFilter,
   matchesCourseFormat,
   parseCourseFormatParam,
 } from '../../core/utils/course-format-param';
 import { buildNotifyMailto } from '../../core/utils/course-mailto';
 import { CourseAgenda } from '../../shared/ui/course-agenda/course-agenda';
+import { FormatFilter } from '../../shared/ui/format-filter/format-filter';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
-
-/** A filter chip above the calendar; the param is the value of the "forma" query parameter. */
-interface FormatFilter {
-  readonly label: string;
-  readonly param: string | null;
-  readonly format: CourseFormatFilter | null;
-}
 
 /** A course without a scheduled date, with a link to ask about the next edition. */
 interface AwaitingCourse {
@@ -34,7 +27,7 @@ interface AwaitingCourse {
 
 @Component({
   selector: 'uv-schedule',
-  imports: [CourseAgenda, PageHeader, RouterLink],
+  imports: [CourseAgenda, FormatFilter, PageHeader, RouterLink],
   templateUrl: './schedule.html',
   styleUrl: './schedule.scss',
 })
@@ -44,19 +37,16 @@ export class Schedule {
 
   private readonly courses: CoursesService = inject(CoursesService);
 
-  protected readonly filters: readonly FormatFilter[] = [
-    { label: 'Wszystkie', param: null, format: null },
-    { label: 'Stacjonarne', param: COURSE_FORMAT_PARAMS.stationary, format: 'stationary' },
-    { label: 'Online', param: COURSE_FORMAT_PARAMS.online, format: 'online' },
-  ];
+  protected readonly formats: readonly CourseFormatFilter[] = ['stationary', 'online'];
 
-  protected readonly activeFilter: Signal<FormatFilter> = computed(() => {
+  /** The chosen format; null also for a format that has no chip here. */
+  protected readonly activeFormat: Signal<CourseFormatFilter | null> = computed(() => {
     const format: CourseFormatFilter | null = parseCourseFormatParam(this.forma());
-    return this.filters.find((filter: FormatFilter) => filter.format === format) ?? this.filters[0];
+    return format !== null && this.formats.includes(format) ? format : null;
   });
 
   protected readonly items: Signal<readonly AgendaItem[]> = computed(() => {
-    const format: CourseFormatFilter | null = this.activeFilter().format;
+    const format: CourseFormatFilter | null = this.activeFormat();
     return this.courses
       .getAgenda()
       .filter((item: AgendaItem) => matchesCourseFormat(item.program.format, format));
@@ -65,9 +55,7 @@ export class Schedule {
   protected readonly awaiting: Signal<readonly AwaitingCourse[]> = computed(() =>
     this.courses
       .getProgramsAwaitingDate()
-      .filter((program: CourseProgram) =>
-        matchesCourseFormat(program.format, this.activeFilter().format),
-      )
+      .filter((program: CourseProgram) => matchesCourseFormat(program.format, this.activeFormat()))
       .map((program: CourseProgram): AwaitingCourse => ({
         program,
         place:

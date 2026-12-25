@@ -10,21 +10,7 @@
     <h2 id="catalog-title" class="uv-visually-hidden">Lista kursów</h2>
 
     <div class="uv-filter-bar">
-      <ul class="uv-chips catalog__filters" aria-label="Filtruj według formy">
-        @for (filter of filters; track filter.label) {
-          <li>
-            <a
-              class="uv-chip"
-              [class.uv-chip--active]="activeParam() === filter.param"
-              routerLink="/kursy"
-              [queryParams]="filter.param ? { forma: filter.param } : {}"
-              scroll="manual"
-              [attr.aria-current]="activeParam() === filter.param ? 'true' : null"
-              >{{ filter.label }}</a
-            >
-          </li>
-        }
-      </ul>
+      <uv-format-filter path="/kursy" [formats]="formats" [active]="activeFormat()" />
       <a class="uv-link-arrow" routerLink="/terminarz">Terminarz kursów</a>
     </div>
 
