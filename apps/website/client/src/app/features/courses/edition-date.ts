@@ -3,7 +3,7 @@ import { inject, LOCALE_ID, Pipe, PipeTransform } from '@angular/core';
 import { CourseDay, CourseEdition } from './course';
 
 /** Last day of an edition; the same as its date when the course takes one day. */
-export function getLastDate(edition: CourseEdition): string {
+function getLastDate(edition: CourseEdition): string {
   const days: readonly CourseDay[] = edition.days ?? [];
   return days.length === 0 ? edition.date : days[days.length - 1].date;
 }
