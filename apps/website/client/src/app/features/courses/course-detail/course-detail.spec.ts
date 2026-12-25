@@ -51,6 +51,33 @@ describe('CourseDetail', () => {
     expect(facts.textContent).toContain('sobota, 9:00–15:40, Warszawa');
   });
 
+  it('render_WhenDateIsNotKnown_OffersNotificationWithoutAcceptingTerms', async () => {
+    // arrange
+    const slug: string = 'porty-naczyniowe-w-praktyce';
+
+    // act
+    const facts: HTMLElement = await renderFacts(slug);
+    const page: Element = facts.closest('.detail')!.parentElement!;
+
+    // assert
+    expect(page.querySelector('.detail__actions a')?.textContent).toContain('Termin i cena');
+    expect(facts.textContent).toContain('Jeszcze nieustalony');
+    expect(facts.textContent).toContain('Powiadom mnie o terminie');
+    expect(facts.querySelector('a[href="/regulamin"]')).toBeNull();
+  });
+
+  it('render_WhenSignUpIsOpen_LinksTheTermsOfParticipation', async () => {
+    // arrange
+    const slug: string = 'iv-pro-kaniulacja-naczyn-obwodowych';
+
+    // act
+    const facts: HTMLElement = await renderFacts(slug);
+
+    // assert
+    expect(facts.textContent).toContain('Zapisz się na kurs');
+    expect(facts.querySelector('a[href="/regulamin"]')).not.toBeNull();
+  });
+
   it('render_WhenRecruitmentIsClosed_OffersInquiryInsteadOfRegistration', async () => {
     // arrange
     const slug: string = 'iv-steps';

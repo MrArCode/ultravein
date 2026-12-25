@@ -1,4 +1,4 @@
-import { DatePipe, NgOptimizedImage } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   computed,
@@ -10,7 +10,6 @@ import {
   Signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TEAM_MEMBERS } from '../../../core/data/team.data';
 import {
   COURSE_AVAILABILITY_LABELS,
   COURSE_FORMAT_LABELS,
@@ -20,7 +19,6 @@ import {
   CourseFormat,
   CourseProgram,
 } from '../../../core/models/course';
-import { TeamMember } from '../../../core/models/team-member';
 import { CoursesService } from '../../../core/services/courses.service';
 import { PageMetaService } from '../../../core/services/page-meta.service';
 import { buildNotifyMailto, buildWaitlistMailto } from '../../../core/utils/course-mailto';
@@ -29,6 +27,7 @@ import { EditionDatePipe } from '../../../core/utils/edition-date';
 import { COURSE_FORMAT_ICONS } from '../../../shared/ui/icon/course-format-icons';
 import { Icon, IconName } from '../../../shared/ui/icon/icon';
 import { PageHeader } from '../../../shared/ui/page-header/page-header';
+import { CourseInstructors } from './course-instructors/course-instructors';
 
 /** The main action offered on a course page, depending on its availability. */
 interface CallToAction {
@@ -40,24 +39,18 @@ interface CallToAction {
   readonly fragment: string | null;
 }
 
-/** An instructor as shown on the course page: a team member when known, otherwise just a name. */
-interface Instructor {
-  readonly name: string;
-  readonly role: string | null;
-  readonly photo: string | null;
-}
-
 const NOT_FOUND_DESCRIPTION: string =
   'Kurs o tym adresie nie istnieje albo został usunięty z oferty.';
 
 @Component({
   selector: 'uv-course-detail',
   imports: [
+    CourseInstructors,
     CoursePricePipe,
     DatePipe,
     EditionDatePipe,
     Icon,
-    NgOptimizedImage,
+    NgTemplateOutlet,
     PageHeader,
     RouterLink,
   ],
@@ -86,22 +79,17 @@ export class CourseDetail {
     return program === undefined ? 'planned' : this.courses.getAvailability(program);
   });
 
-  protected readonly instructors: Signal<readonly Instructor[]> = computed(() => {
-    const program: CourseProgram | undefined = this.program();
-    if (program === undefined) {
-      return [];
-    }
-    return program.instructors.map((name: string): Instructor => {
-      const member: TeamMember | undefined = TEAM_MEMBERS.find(
-        (candidate: TeamMember) => candidate.name === name,
-      );
-      return { name, role: member?.role ?? null, photo: member?.photo ?? null };
-    });
-  });
-
   protected readonly callToAction: Signal<CallToAction | null> = computed(() => {
     const program: CourseProgram | undefined = this.program();
     return program === undefined ? null : buildCallToAction(program, this.availability());
+  });
+
+  /** Label of the link that leads from the banner to the panel with the facts. */
+  protected readonly detailsLabel: Signal<string> = computed(() => {
+    if (this.program()?.format === 'in-house') {
+      return 'Warunki szkolenia';
+    }
+    return this.availability() === 'open' ? 'Szczegóły i zapisy' : 'Termin i cena';
   });
 
   protected readonly notFoundDescription: string = NOT_FOUND_DESCRIPTION;
@@ -139,7 +127,7 @@ function buildCallToAction(program: CourseProgram, availability: CourseAvailabil
     case 'planned':
       return {
         label: 'Powiadom mnie o terminie',
-        hint: 'Termin kolejnej edycji ogłosimy wkrótce. Napisz do nas, a powiadomimy Cię o nowym terminie.',
+        hint: 'Napisz do nas, a damy Ci znać, gdy ustalimy termin.',
         href: buildNotifyMailto(program),
         route: null,
         fragment: null,

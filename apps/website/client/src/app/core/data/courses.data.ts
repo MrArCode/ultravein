@@ -132,7 +132,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
       'Maciej Latos',
       'Gabriela Świętochowska-Tauz',
     ],
-    image: 'images/courses/iv-pro.webp',
+    image: 'images/courses/workshop-vr.webp',
     availability: 'open',
     registrationUrl:
       'https://docs.google.com/forms/d/e/1FAIpQLSfr1sl31KDGFIy3170NuaFdTW9U3x51bZrRqQ6LCN-29p1Qmw/viewform',
@@ -392,7 +392,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
     priceNote: null,
     educationalPoints: null,
     instructors: ['Maciej Latos', 'Artur Szymczak'],
-    image: 'images/courses/cewnik-centralny.webp',
+    image: 'images/courses/workshop-kits.webp',
     availability: 'open',
     registrationUrl:
       'https://docs.google.com/forms/d/e/1FAIpQLScS1Rv8cJTvAgNnH-SmbCr_C-fSLPI2T4OuGxn7cJxP-9pQVg/viewform',

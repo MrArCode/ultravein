@@ -1,0 +1,19 @@
+<ul class="instructors">
+  @for (instructor of instructors(); track instructor.name) {
+    <li class="instructor">
+      <span class="instructor__portrait">
+        @if (instructor.photo) {
+          <img [ngSrc]="instructor.photo" fill disableOptimizedSrcset alt="" />
+        } @else {
+          <uv-icon name="users" />
+        }
+      </span>
+      <span class="instructor__text">
+        <span class="instructor__name">{{ instructor.name }}</span>
+        @if (instructor.headline) {
+          <span class="instructor__headline">{{ instructor.headline }}</span>
+        }
+      </span>
+    </li>
+  }
+</ul>

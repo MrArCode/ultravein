@@ -27,7 +27,8 @@
 .band__photo {
   position: absolute;
   inset: 0 0 0 auto;
-  width: 60%;
+  // The limit keeps smaller photos sharp on very wide screens.
+  width: min(60%, 56rem);
   z-index: -1;
   mask-image: linear-gradient(90deg, transparent, #0002 21%, black 70%);
 

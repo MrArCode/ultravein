@@ -9,7 +9,7 @@
   >
     <div class="detail__actions">
       <a class="uv-button uv-button--primary uv-button--lg" routerLink="." fragment="zapisy">
-        {{ course.format === 'in-house' ? 'Warunki szkolenia' : 'Szczegóły i zapisy' }}
+        {{ detailsLabel() }}
         <uv-icon name="arrow-right" />
       </a>
       @if (course.program.length || course.programPdfUrl) {
@@ -18,7 +18,118 @@
     </div>
   </uv-page-header>
 
+  <!-- The main action: in the panel with the facts and, on phones, once more at the end of the page. -->
+  <ng-template #action>
+    @if (callToAction(); as cta) {
+      @if (cta.href) {
+        <a class="uv-button uv-button--primary facts__cta" [href]="cta.href" rel="noopener">
+          {{ cta.label }} <uv-icon name="arrow-up-right" />
+        </a>
+      } @else {
+        <a
+          class="uv-button uv-button--primary facts__cta"
+          [routerLink]="cta.route"
+          [fragment]="cta.fragment ?? undefined"
+        >
+          {{ cta.label }} <uv-icon name="arrow-right" />
+        </a>
+      }
+    }
+  </ng-template>
+
   <div class="uv-container detail">
+    <aside class="detail__aside" id="zapisy" tabindex="-1" aria-label="Informacje organizacyjne">
+      <div class="facts">
+        <p class="facts__status">
+          <span
+            class="uv-pill"
+            [class.uv-pill--info]="availability() === 'open'"
+            [class.uv-pill--muted]="availability() !== 'open'"
+          >
+            {{ availabilityLabels[availability()] }}
+          </span>
+        </p>
+
+        <dl class="facts__list">
+          <div class="facts__row">
+            <dt><uv-icon name="calendar" />Termin</dt>
+            <dd>
+              @for (edition of editions(); track edition.id) {
+                <div class="facts__edition">
+                  <span class="facts__date">{{ edition | editionDate }}</span>
+                  @for (day of edition.days; track day.date) {
+                    <span class="facts__sub"
+                      >{{ day.date | date: 'EEEE' }}, {{ day.timeRange }}, {{ day.location }}</span
+                    >
+                  } @empty {
+                    <span class="facts__sub"
+                      >{{ edition.date | date: 'EEEE' }}, {{ edition.timeRange }}</span
+                    >
+                  }
+                </div>
+              } @empty {
+                {{
+                  course.nextDateNote ??
+                    (course.format === 'in-house'
+                      ? 'Ustalany indywidualnie'
+                      : 'Jeszcze nieustalony')
+                }}
+              }
+            </dd>
+          </div>
+          <div class="facts__row">
+            <dt><uv-icon name="clock" />Czas trwania</dt>
+            <dd>{{ course.durationNote }}</dd>
+          </div>
+          <div class="facts__row">
+            <dt><uv-icon [name]="formatIcons[course.format]" />Miejsce</dt>
+            <dd>
+              {{ editions()[0]?.location ?? placeLabels[course.format] }}
+            </dd>
+          </div>
+          @if (course.educationalPoints || course.educationalPointsNote) {
+            <div class="facts__row">
+              <dt><uv-icon name="check" />Punkty</dt>
+              <dd>
+                @if (course.educationalPoints) {
+                  {{ course.educationalPoints }} pkt edukacyjnych
+                } @else {
+                  {{ course.educationalPointsNote }}
+                }
+                <span class="facts__sub">NRPiP, uchwała nr 166/VIII/2025</span>
+              </dd>
+            </div>
+          }
+        </dl>
+
+        <p class="facts__price">
+          {{ course | coursePrice }}
+          @if (course.pricePln !== null) {
+            <span class="facts__sub">za osobę</span>
+          }
+        </p>
+
+        <ng-container [ngTemplateOutlet]="action" />
+        @if (callToAction(); as cta) {
+          <p class="facts__hint">{{ cta.hint }}</p>
+        }
+
+        @if (course.included.length) {
+          <ul class="facts__included">
+            @for (item of course.included; track item) {
+              <li><uv-icon name="check" />{{ item }}</li>
+            }
+          </ul>
+        }
+
+        @if (availability() === 'open') {
+          <p class="facts__terms">
+            Zapisując się, akceptujesz <a routerLink="/regulamin">warunki uczestnictwa</a>.
+          </p>
+        }
+      </div>
+    </aside>
+
     <div class="detail__main">
       <section class="detail__block" aria-labelledby="about-course">
         <h2 id="about-course">O kursie</h2>
@@ -55,143 +166,31 @@
             <a class="uv-link-arrow" [href]="course.programPdfUrl" target="_blank" rel="noopener">
               {{
                 course.pdfLabel ??
-                  (course.program.length ? 'Program kursu w PDF' : 'Pobierz program kursu (PDF)')
-              }}
+                  (course.program.length ? 'Program kursu (PDF)' : 'Pobierz program kursu (PDF)')
+              }}<span class="uv-visually-hidden"> (otwiera się w nowej karcie)</span>
             </a>
           }
         </section>
       }
 
-      @if (instructors().length) {
+      @if (course.instructors.length) {
         <section class="detail__block" aria-labelledby="instructors">
           <h2 id="instructors">Prowadzący</h2>
-          <ul class="detail__instructors">
-            @for (instructor of instructors(); track instructor.name) {
-              <li class="instructor">
-                @if (instructor.photo) {
-                  <span class="instructor__portrait">
-                    <img [ngSrc]="instructor.photo" fill disableOptimizedSrcset alt="" />
-                  </span>
-                } @else {
-                  <span class="instructor__placeholder" aria-hidden="true"
-                    ><uv-icon name="users"
-                  /></span>
-                }
-                <span class="instructor__text">
-                  <span class="instructor__name">{{ instructor.name }}</span>
-                  @if (instructor.role) {
-                    <span class="instructor__role">{{ instructor.role }}</span>
-                  }
-                </span>
-              </li>
-            }
-          </ul>
+          <uv-course-instructors [names]="course.instructors" />
           <a class="uv-link-arrow" routerLink="/zespol">Poznaj cały zespół</a>
         </section>
       }
-    </div>
 
-    <aside class="detail__aside" id="zapisy" aria-label="Informacje organizacyjne">
-      <div class="facts">
-        <p class="facts__status">
-          <span
-            class="uv-pill"
-            [class.uv-pill--info]="availability() === 'open'"
-            [class.uv-pill--muted]="availability() !== 'open'"
-          >
-            {{ availabilityLabels[availability()] }}
-          </span>
-        </p>
-
-        <dl class="facts__list">
-          <div class="facts__row">
-            <dt><uv-icon name="calendar" />Termin</dt>
-            <dd>
-              @for (edition of editions(); track edition.id) {
-                <div class="facts__edition">
-                  <span class="facts__date">{{ edition | editionDate }}</span>
-                  @for (day of edition.days; track day.date) {
-                    <span class="facts__sub"
-                      >{{ day.date | date: 'EEEE' }}, {{ day.timeRange }}, {{ day.location }}</span
-                    >
-                  } @empty {
-                    <span class="facts__sub"
-                      >{{ edition.date | date: 'EEEE' }}, {{ edition.timeRange }}</span
-                    >
-                  }
-                </div>
-              } @empty {
-                {{
-                  course.nextDateNote ??
-                    (course.format === 'in-house' ? 'Ustalany indywidualnie' : 'Wkrótce')
-                }}
-              }
-            </dd>
-          </div>
-          <div class="facts__row">
-            <dt><uv-icon name="clock" />Czas trwania</dt>
-            <dd>{{ course.durationNote }}</dd>
-          </div>
-          <div class="facts__row">
-            <dt><uv-icon [name]="formatIcons[course.format]" />Miejsce</dt>
-            <dd>
-              {{ editions()[0]?.location ?? placeLabels[course.format] }}
-            </dd>
-          </div>
-          @if (course.educationalPoints || course.educationalPointsNote) {
-            <div class="facts__row">
-              <dt><uv-icon name="check" />Punkty edukacyjne</dt>
-              <dd>
-                @if (course.educationalPoints) {
-                  {{ course.educationalPoints }} pkt NRPiP
-                } @else {
-                  {{ course.educationalPointsNote }}
-                }
-                <span class="facts__sub">Uchwała nr 166/VIII/2025 NRPiP</span>
-              </dd>
-            </div>
+      <div class="detail__end">
+        <p class="detail__end-facts">
+          @if (editions()[0]; as edition) {
+            {{ edition | editionDate }} ·
           }
-        </dl>
-
-        <p class="facts__price">
           {{ course | coursePrice }}
-          @if (course.pricePln !== null) {
-            <span class="facts__sub">za osobę</span>
-          }
         </p>
-
-        @if (course.included.length) {
-          <ul class="facts__included">
-            @for (item of course.included; track item) {
-              <li><uv-icon name="check" />{{ item }}</li>
-            }
-          </ul>
-        }
-
-        @if (callToAction(); as cta) {
-          @if (cta.href) {
-            <a class="uv-button uv-button--primary facts__cta" [href]="cta.href" rel="noopener">
-              {{ cta.label }} <uv-icon name="arrow-up-right" />
-            </a>
-          } @else {
-            <a
-              class="uv-button uv-button--primary facts__cta"
-              [routerLink]="cta.route"
-              [fragment]="cta.fragment ?? undefined"
-            >
-              {{ cta.label }} <uv-icon name="arrow-right" />
-            </a>
-          }
-          <p class="facts__hint">{{ cta.hint }}</p>
-        }
-
-        @if (course.format !== 'in-house') {
-          <p class="facts__terms">
-            Zapisując się, akceptujesz <a routerLink="/regulamin">warunki uczestnictwa</a>.
-          </p>
-        }
+        <ng-container [ngTemplateOutlet]="action" />
       </div>
-    </aside>
+    </div>
   </div>
 } @else {
   <uv-page-header eyebrow="Błąd 404" title="Nie znaleziono kursu" [lead]="notFoundDescription">
