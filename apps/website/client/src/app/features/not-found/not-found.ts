@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PageMetaService } from '../../core/services/page-meta.service';
-import { PageHeader } from '../../shared/ui/page-header/page-header';
+import { PageMetaService } from '../../core/page-meta-service';
+import { PageHeader } from '../../shared/page-header/page-header';
 
 const DESCRIPTION: string = 'Strona o tym adresie nie istnieje albo została przeniesiona.';
 

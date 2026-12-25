@@ -1,9 +1,9 @@
 import { Component, computed, inject, signal, Signal, WritableSignal } from '@angular/core';
-import { PUBLICATIONS } from '../../core/data/publications.data';
-import { Publication } from '../../core/models/publication';
-import { PageMetaService } from '../../core/services/page-meta.service';
-import { NewTabLink } from '../../shared/ui/new-tab-link/new-tab-link';
-import { PageHeader } from '../../shared/ui/page-header/page-header';
+import { PUBLICATIONS } from './publications-data';
+import { Publication } from './publication';
+import { PageMetaService } from '../../core/page-meta-service';
+import { NewTabLink } from '../../shared/new-tab-link';
+import { PageHeader } from '../../shared/page-header/page-header';
 
 /** A citation split for display; the DOI is null when the citation does not end with one. */
 interface CitationView {

@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, ResolveFn, Routes } from '@angular/router';
-import { CourseProgram } from './core/models/course';
-import { CoursesService } from './core/services/courses.service';
+import { CourseProgram } from './features/courses/course';
+import { CoursesService } from './features/courses/courses-service';
 
 const SITE_NAME: string = 'UltraVein';
 

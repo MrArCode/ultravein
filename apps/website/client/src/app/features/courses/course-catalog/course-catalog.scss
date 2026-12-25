@@ -1,4 +1,4 @@
-@use 'workshop';
+@use 'text';
 
 // The last card leads to the trainings for hospitals and closes the row after the courses.
 .offer {
@@ -19,7 +19,7 @@
 }
 
 .offer__title {
-  @include workshop.title(var(--uv-title-lg));
+  @include text.title(var(--uv-title-lg));
 }
 
 .offer__facts {

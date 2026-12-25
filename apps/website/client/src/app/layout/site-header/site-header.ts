@@ -17,7 +17,7 @@ import {
   RouterLink,
   RouterLinkActive,
 } from '@angular/router';
-import { Icon } from '../../shared/ui/icon/icon';
+import { Icon } from '../../shared/icon';
 import { NAV_ITEMS, NavItem } from '../navigation';
 
 /** Distance after which the header of the home page stops being transparent. */

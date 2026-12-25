@@ -1,8 +1,8 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PageMetaService } from '../../core/services/page-meta.service';
-import { PageHeader } from '../../shared/ui/page-header/page-header';
+import { PageMetaService } from '../../core/page-meta-service';
+import { PageHeader } from '../../shared/page-header/page-header';
 
 /** A block of the company story with a photo beside it. */
 interface Story {

@@ -1,17 +1,17 @@
 import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { COMPANY, CompanyInfo } from '../../core/data/company.data';
-import { CourseProgram } from '../../core/models/course';
-import { CoursesService } from '../../core/services/courses.service';
-import { PageMetaService } from '../../core/services/page-meta.service';
-import { buildMailto, formatFormLines } from '../../core/utils/mailto';
-import { FormValues, readSubmittedForm } from '../../core/utils/submitted-form';
-import { CourseCard } from '../../shared/ui/course-card/course-card';
-import { FormActions } from '../../shared/ui/form-actions/form-actions';
-import { FormField } from '../../shared/ui/form-field/form-field';
-import { Icon } from '../../shared/ui/icon/icon';
-import { PageHeader } from '../../shared/ui/page-header/page-header';
-import { TrainingPlaces } from '../../shared/ui/training-places/training-places';
+import { COMPANY, CompanyInfo } from '../../core/company';
+import { CourseProgram } from '../courses/course';
+import { CoursesService } from '../courses/courses-service';
+import { PageMetaService } from '../../core/page-meta-service';
+import { buildMailto, formatFormLines } from '../../core/mailto';
+import { FormValues, readSubmittedForm } from '../../shared/forms/submitted-form';
+import { CourseCard } from '../courses/course-card/course-card';
+import { FormActions } from '../../shared/forms/form-actions';
+import { FormField } from '../../shared/forms/form-field';
+import { Icon } from '../../shared/icon';
+import { PageHeader } from '../../shared/page-header/page-header';
+import { TrainingPlaces } from './training-places/training-places';
 
 /** One step of ordering an in-house training. */
 interface Step {

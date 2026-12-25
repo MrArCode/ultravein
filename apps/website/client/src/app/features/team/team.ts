@@ -1,13 +1,13 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CourseProgram } from '../../core/models/course';
-import { TeamMember } from '../../core/models/team-member';
-import { CoursesService } from '../../core/services/courses.service';
-import { PageMetaService } from '../../core/services/page-meta.service';
-import { TeamService } from '../../core/services/team.service';
-import { NewTabLink } from '../../shared/ui/new-tab-link/new-tab-link';
-import { PageHeader } from '../../shared/ui/page-header/page-header';
+import { CourseProgram } from '../courses/course';
+import { TeamMember } from '../../core/team/team-member';
+import { CoursesService } from '../courses/courses-service';
+import { PageMetaService } from '../../core/page-meta-service';
+import { TeamService } from '../../core/team/team-service';
+import { NewTabLink } from '../../shared/new-tab-link';
+import { PageHeader } from '../../shared/page-header/page-header';
 
 /** A team member together with the courses they teach. */
 interface MemberProfile {

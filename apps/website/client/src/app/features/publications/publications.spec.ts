@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { PUBLICATIONS } from '../../core/data/publications.data';
-import { Publication } from '../../core/models/publication';
+import { PUBLICATIONS } from './publications-data';
+import { Publication } from './publication';
 import { Publications } from './publications';
 
 describe('Publications', () => {

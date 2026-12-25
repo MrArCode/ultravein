@@ -1,16 +1,13 @@
 import { Component, computed, inject, input, InputSignal, Signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CourseProgram } from '../../../core/models/course';
-import { CoursesService } from '../../../core/services/courses.service';
-import { PageMetaService } from '../../../core/services/page-meta.service';
-import {
-  CourseFormatFilter,
-  parseCourseFormatParam,
-} from '../../../core/utils/course-format-param';
-import { CourseCard } from '../../../shared/ui/course-card/course-card';
-import { FormatFilter } from '../../../shared/ui/format-filter/format-filter';
-import { Icon } from '../../../shared/ui/icon/icon';
-import { PageHeader } from '../../../shared/ui/page-header/page-header';
+import { CourseProgram } from '../course';
+import { CoursesService } from '../courses-service';
+import { PageMetaService } from '../../../core/page-meta-service';
+import { CourseFormatFilter, parseCourseFormatParam } from '../course-format-param';
+import { CourseCard } from '../course-card/course-card';
+import { FormatFilter } from '../format-filter/format-filter';
+import { Icon } from '../../../shared/icon';
+import { PageHeader } from '../../../shared/page-header/page-header';
 
 @Component({
   selector: 'uv-course-catalog',

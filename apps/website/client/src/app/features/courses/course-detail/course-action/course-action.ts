@@ -1,8 +1,8 @@
 import { Component, computed, input, InputSignal, Signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CourseAvailability, CourseProgram } from '../../../../core/models/course';
-import { buildNotifyMailto, buildWaitlistMailto } from '../../../../core/utils/course-mailto';
-import { Icon } from '../../../../shared/ui/icon/icon';
+import { CourseAvailability, CourseProgram } from '../../course';
+import { buildNotifyMailto, buildWaitlistMailto } from '../../course-mailto';
+import { Icon } from '../../../../shared/icon';
 
 /** The main action offered on a course page, depending on its availability. */
 interface CallToAction {

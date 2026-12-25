@@ -1,4 +1,4 @@
-@use 'workshop';
+@use 'text';
 
 .stories {
   display: grid;
@@ -34,7 +34,7 @@
   color: var(--uv-color-muted);
 
   h2 {
-    @include workshop.section-title;
+    @include text.section-title;
   }
 }
 

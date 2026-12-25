@@ -1,0 +1,115 @@
+@use 'text';
+
+.band {
+  --uv-focus-color: var(--uv-color-sky);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: var(--uv-color-navy);
+  padding-block: clamp(2.5rem, 4.5vw, 4rem);
+
+  &:not(.band--photo)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: clamp(16rem, 42vw, 44rem);
+    aspect-ratio: 1;
+    right: -10%;
+    bottom: -55%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #183d70, transparent 70%);
+    box-shadow:
+      0 0 0 3rem #21457321,
+      0 0 0 6rem #21457317;
+  }
+}
+
+.band__photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  // The limit keeps smaller photos sharp on very wide screens.
+  width: min(60%, 56rem);
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #0002 21%, black 70%);
+
+  img {
+    object-fit: cover;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(var(--uv-color-navy), #07173122 34%, #0717311a 55%, #04142b88);
+  }
+}
+
+.band__text {
+  max-width: 47rem;
+}
+
+.band--photo .band__text {
+  width: 56%;
+}
+
+.band__eyebrow {
+  @include text.eyebrow;
+  margin-bottom: clamp(0.85rem, 1.4vw, 1.25rem);
+}
+
+h1 {
+  @include text.display-title(var(--uv-title-3xl));
+  color: #fff;
+
+  span {
+    display: block;
+    color: var(--uv-color-sky);
+  }
+}
+
+.band--compact h1 {
+  font-size: var(--uv-title-2xl);
+  line-height: 1.1;
+}
+
+.band__lead {
+  max-width: 36rem;
+  margin-top: clamp(1rem, 1.6vw, 1.375rem);
+  color: var(--uv-color-on-dark);
+  font-size: var(--uv-text-lead);
+  line-height: 1.55;
+}
+
+@media (max-width: 940px) {
+  .band--photo .band__text {
+    width: 66%;
+  }
+  .band__photo {
+    mask-image: linear-gradient(90deg, transparent, #0004 46%, black 85%);
+  }
+}
+
+@media (max-width: 640px) {
+  .band {
+    padding-block: 2rem;
+  }
+
+  .band--photo {
+    padding-top: clamp(6.75rem, 30vw, 9.5rem);
+
+    .band__text {
+      width: 100%;
+    }
+  }
+
+  .band__photo {
+    width: 100%;
+    height: clamp(11rem, 54vw, 16rem);
+    mask-image: linear-gradient(black 15%, #0007 55%, transparent);
+
+    &::after {
+      background: linear-gradient(var(--uv-color-navy), #07173122 37%, #07173188);
+    }
+  }
+}

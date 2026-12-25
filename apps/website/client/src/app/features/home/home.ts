@@ -1,12 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { PageMetaService } from '../../core/services/page-meta.service';
-import { About } from './sections/about/about';
-import { CourseFormats } from './sections/course-formats/course-formats';
-import { Hero } from './sections/hero/hero';
-import { HospitalTraining } from './sections/hospital-training/hospital-training';
-import { Instructors } from './sections/instructors/instructors';
-import { TrustBar } from './sections/trust-bar/trust-bar';
-import { UpcomingCourses } from './sections/upcoming-courses/upcoming-courses';
+import { PageMetaService } from '../../core/page-meta-service';
+import { About } from './teaching-approach/teaching-approach';
+import { CourseFormats } from './course-formats/course-formats';
+import { Hero } from './hero/hero';
+import { HospitalTraining } from './hospital-training/hospital-training';
+import { Instructors } from './instructors/instructors';
+import { TrustBar } from './trust-bar/trust-bar';
+import { UpcomingCourses } from './upcoming-courses/upcoming-courses';
 
 @Component({
   selector: 'uv-home',

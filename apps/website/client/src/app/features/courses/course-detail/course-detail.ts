@@ -18,15 +18,15 @@ import {
   CourseEdition,
   CourseFormat,
   CourseProgram,
-} from '../../../core/models/course';
-import { CoursesService } from '../../../core/services/courses.service';
-import { PageMetaService } from '../../../core/services/page-meta.service';
-import { CoursePricePipe } from '../../../core/utils/course-price';
-import { EditionDatePipe } from '../../../core/utils/edition-date';
-import { COURSE_FORMAT_ICONS } from '../../../shared/ui/icon/course-format-icons';
-import { Icon, IconName } from '../../../shared/ui/icon/icon';
-import { NewTabLink } from '../../../shared/ui/new-tab-link/new-tab-link';
-import { PageHeader } from '../../../shared/ui/page-header/page-header';
+} from '../course';
+import { CoursesService } from '../courses-service';
+import { PageMetaService } from '../../../core/page-meta-service';
+import { CoursePricePipe } from '../course-price-pipe';
+import { EditionDatePipe } from '../edition-date';
+import { COURSE_FORMAT_ICONS } from '../course-format-icons';
+import { Icon, IconName } from '../../../shared/icon';
+import { NewTabLink } from '../../../shared/new-tab-link';
+import { PageHeader } from '../../../shared/page-header/page-header';
 import { CourseAction } from './course-action/course-action';
 import { CourseInstructors } from './course-instructors/course-instructors';
 

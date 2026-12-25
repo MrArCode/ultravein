@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { COMPANY, CompanyInfo } from '../../../core/data/company.data';
-import { PageMetaService } from '../../../core/services/page-meta.service';
-import { PageHeader } from '../../../shared/ui/page-header/page-header';
+import { COMPANY, CompanyInfo } from '../../../core/company';
+import { PageMetaService } from '../../../core/page-meta-service';
+import { PageHeader } from '../../../shared/page-header/page-header';
 
 @Component({
   selector: 'uv-terms',

@@ -1,0 +1,209 @@
+@use 'text';
+
+.agenda {
+  padding-block: clamp(1.75rem, 3vw, 2.75rem) clamp(2rem, 3.25vw, 3rem);
+}
+
+.agenda__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-bottom: clamp(0.75rem, 1.4vw, 1.375rem);
+
+  h2 {
+    @include text.section-title;
+  }
+
+  a {
+    min-height: 44px;
+  }
+}
+
+// One grid for all rows, so days, months and names line up whatever the dates are:
+// day | month and year | name | topic | place and price | arrow.
+.agenda__list {
+  display: grid;
+  grid-template-columns:
+    max-content max-content fit-content(34%) minmax(9rem, 1fr) fit-content(13rem)
+    max-content;
+  column-gap: clamp(1rem, 2.6vw, 2.5rem);
+
+  > li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+}
+
+.event {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  border-top: 1px solid var(--uv-color-line);
+  padding-block: 0.875rem;
+  min-height: clamp(4.5rem, 7.3vw, 5.5rem);
+  color: var(--uv-color-ink);
+  text-decoration: none;
+
+  strong {
+    @include text.title(var(--uv-title-md));
+    font-family: var(--uv-font-heading);
+    font-weight: var(--uv-title-weight);
+  }
+
+  &:hover strong {
+    color: var(--uv-color-blue);
+  }
+}
+
+.event__date {
+  display: grid;
+  grid-column: 1 / 3;
+  grid-template-columns: subgrid;
+  align-items: center;
+  gap: 0.125rem 0.75rem;
+  font-size: var(--uv-text-sm);
+  line-height: 1.15;
+}
+
+.event__day {
+  grid-row: span 2;
+  color: var(--uv-color-ink);
+  font: 500 var(--uv-title-xl) / 1 var(--uv-font-heading);
+  white-space: nowrap;
+}
+
+.event__month {
+  align-self: end;
+  color: var(--uv-color-blue);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.event__year {
+  align-self: start;
+  color: var(--uv-color-muted);
+}
+
+.event__topic {
+  color: var(--uv-color-muted);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.event__facts {
+  display: grid;
+  grid-column: 5;
+  gap: 0.125rem;
+  line-height: 1.4;
+}
+
+.event__location {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--uv-color-muted);
+  white-space: nowrap;
+
+  uv-icon {
+    color: var(--uv-color-blue);
+    font-size: 1.15em;
+  }
+}
+
+// Starts under the name of the place, not under its icon.
+.event__price {
+  padding-left: 1.6em;
+  color: var(--uv-color-ink);
+  font-weight: 600;
+}
+
+@media (min-width: 841px) {
+  .event strong:has(+ .event__facts) {
+    grid-column: 3 / 5;
+  }
+}
+
+@media (max-width: 840px) {
+  .agenda__list {
+    grid-template-columns: max-content max-content minmax(0, 1fr) max-content;
+    column-gap: 1rem;
+  }
+
+  .event {
+    row-gap: 0.125rem;
+
+    strong {
+      @include text.small-title;
+      grid-column: 3;
+      align-self: end;
+    }
+
+    .uv-go {
+      grid-column: 4;
+      grid-row: 1 / span 3;
+    }
+  }
+
+  .event__date {
+    grid-row: 1 / span 3;
+  }
+
+  .event__topic,
+  .event__facts {
+    grid-column: 3;
+    font-size: var(--uv-text-sm);
+  }
+
+  .event__facts {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+  }
+
+  .event__price {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .agenda__header a {
+    font-size: var(--uv-text-sm);
+  }
+
+  .agenda__list {
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    column-gap: 0.875rem;
+  }
+
+  .event {
+    strong {
+      grid-column: 2;
+    }
+
+    .uv-go {
+      grid-column: 3;
+    }
+  }
+
+  // The date is stacked: day, month, year.
+  .event__date {
+    grid-column: 1;
+    align-content: center;
+    font-size: var(--uv-text-xs);
+  }
+
+  .event__day {
+    grid-row: auto;
+    font-size: var(--uv-title-lg);
+  }
+
+  .event__topic,
+  .event__facts {
+    grid-column: 2;
+  }
+}

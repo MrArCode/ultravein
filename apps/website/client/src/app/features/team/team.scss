@@ -1,4 +1,4 @@
-@use 'workshop';
+@use 'text';
 
 .member {
   display: grid;
@@ -63,7 +63,7 @@
   text-decoration: none;
 
   &::after {
-    @include workshop.arrow;
+    @include text.arrow;
   }
 
   &:hover {

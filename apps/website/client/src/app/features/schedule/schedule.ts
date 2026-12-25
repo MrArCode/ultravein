@@ -5,14 +5,14 @@ import {
   COURSE_FORMAT_LABELS,
   COURSE_PLACE_LABELS,
   CourseProgram,
-} from '../../core/models/course';
-import { CoursesService } from '../../core/services/courses.service';
-import { PageMetaService } from '../../core/services/page-meta.service';
-import { CourseFormatFilter, parseCourseFormatParam } from '../../core/utils/course-format-param';
-import { buildNotifyMailto } from '../../core/utils/course-mailto';
-import { CourseAgenda } from '../../shared/ui/course-agenda/course-agenda';
-import { FormatFilter } from '../../shared/ui/format-filter/format-filter';
-import { PageHeader } from '../../shared/ui/page-header/page-header';
+} from '../courses/course';
+import { CoursesService } from '../courses/courses-service';
+import { PageMetaService } from '../../core/page-meta-service';
+import { CourseFormatFilter, parseCourseFormatParam } from '../courses/course-format-param';
+import { buildNotifyMailto } from '../courses/course-mailto';
+import { CourseAgenda } from './course-agenda/course-agenda';
+import { FormatFilter } from '../courses/format-filter/format-filter';
+import { PageHeader } from '../../shared/page-header/page-header';
 
 /** A course without a scheduled date, with a link to ask about the next edition. */
 interface AwaitingCourse {

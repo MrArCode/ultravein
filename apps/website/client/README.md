@@ -40,17 +40,18 @@ The prerendered static site is written to `dist/ultravein-website/browser/` and 
 - `src/styles/_tokens.scss` – design tokens (colors, fonts, radii, spacing). Change the look of the whole site here.
 - `src/styles/_base.scss` – element defaults and shared utility classes (`uv-container`, `uv-button`, `uv-chip`, `uv-cards`, `uv-photo`).
 - `src/styles/_forms.scss` – form fields (`uv-field`) and the form panel (`uv-form`).
-- `src/styles/_workshop.scss` – shared title and eyebrow mixins; components load them with `@use 'workshop'`.
+- `src/styles/_text.scss` – shared title, eyebrow and link arrow mixins; components load them with `@use 'text'`.
 - `src/app/layout/` – site header, footer, and navigation.
-- `src/app/features/` – one folder per page.
-- `src/app/shared/ui/` – reusable UI components: page header, course agenda, course card, course format filter, form field and form actions, link to a new tab, list of training places, icons.
+- `src/app/features/` – one folder per page, with everything only that page uses; `legal/` holds two pages.
+- `src/app/features/courses/` – everything about courses: types, `CoursesService`, price and date pipes, e-mail links, the card, the format filter, the catalog and the course page.
+- `src/app/features/institutions/training-places/` – cities of past trainings, also shown on the home page.
+- `src/app/shared/` – UI pieces that know no subject: page header, icon, link to a new tab, form pieces.
+- `src/app/core/` – code without templates used across the site: company details, today's date, page description, e-mail links, `team/` with `TeamService`, and `typography/`, which binds one-letter words and units to their neighbors, so write ordinary spaces in templates and data.
+- `*-data.ts` – temporary static content copied from the current website, to be replaced by the backend API.
 - `src/testing/` – `render()`, which renders a component in tests with a router, Polish dates and a fixed day.
-- `src/app/core/models/` – data models (course programs and editions, team members, publications).
-- `src/app/core/data/` – temporary static content copied from the current website, to be replaced by the backend API.
-- `src/app/core/utils/` – pipes and helpers for prices, dates, filters and e-mail links.
-- `src/app/core/typography/` – binds one-letter words and units to their neighbors in every rendered text, so write ordinary spaces in templates and data.
-- `src/app/core/services/` – `CoursesService` (catalog and calendar), `TeamService` and `PageMetaService`.
 - `public/images/` – optimized WebP photos and logos.
+
+A part used by one component lives in the folder of that component. Imports go one way: `core` imports nothing from the other folders, `shared` imports only `core`, and `features/courses` imports no other feature, while other features may use it.
 
 ## Deployment
 

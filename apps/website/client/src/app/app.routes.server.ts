@@ -2,8 +2,8 @@ import { inject } from '@angular/core';
 import { Route } from '@angular/router';
 import { PrerenderFallback, RenderMode, ServerRoute } from '@angular/ssr';
 import { routes } from './app.routes';
-import { CourseProgram } from './core/models/course';
-import { CoursesService } from './core/services/courses.service';
+import { CourseProgram } from './features/courses/course';
+import { CoursesService } from './features/courses/courses-service';
 
 /** Pages with a fixed address, rendered to static HTML at build time. */
 const STATIC_PATHS: readonly string[] = routes

@@ -1,4 +1,4 @@
-@use 'workshop';
+@use 'text';
 
 // Global element styles and shared utility classes used across components.
 
@@ -154,7 +154,7 @@ main > * > uv-page-header:last-child {
   margin-bottom: var(--uv-header-space);
 
   h2 {
-    @include workshop.section-title;
+    @include text.section-title;
   }
 
   p:not(.uv-eyebrow) {
@@ -164,7 +164,7 @@ main > * > uv-page-header:last-child {
 }
 
 .uv-eyebrow {
-  @include workshop.eyebrow(var(--uv-color-red));
+  @include text.eyebrow(var(--uv-color-red));
   color: var(--uv-color-ink);
 }
 
@@ -227,7 +227,7 @@ main > * > uv-page-header:last-child {
   text-decoration: none;
 
   &::after {
-    @include workshop.arrow;
+    @include text.arrow;
     transition: transform 0.15s ease;
   }
 
@@ -413,7 +413,7 @@ main > * > uv-page-header:last-child {
   overflow-wrap: anywhere;
 
   h2 {
-    @include workshop.title(var(--uv-title-lg));
+    @include text.title(var(--uv-title-lg));
 
     &:not(:first-child) {
       margin-top: 1.25rem;

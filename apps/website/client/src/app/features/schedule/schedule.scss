@@ -1,4 +1,4 @@
-@use 'workshop';
+@use 'text';
 
 .schedule__empty {
   display: flex;
@@ -36,7 +36,7 @@
 .awaiting__title {
   color: var(--uv-color-ink);
   font-family: var(--uv-font-heading);
-  @include workshop.title(var(--uv-title-md));
+  @include text.title(var(--uv-title-md));
   font-weight: var(--uv-title-weight);
   text-decoration: none;
 
@@ -56,7 +56,7 @@
 
 @media (max-width: 760px) {
   .awaiting__title {
-    @include workshop.small-title;
+    @include text.small-title;
   }
 }
 

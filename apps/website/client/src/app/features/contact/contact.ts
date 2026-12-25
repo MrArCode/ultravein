@@ -1,14 +1,14 @@
 import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { COMPANY, CompanyInfo } from '../../core/data/company.data';
-import { PageMetaService } from '../../core/services/page-meta.service';
-import { buildMailto, formatFormLines } from '../../core/utils/mailto';
-import { FormValues, readSubmittedForm } from '../../core/utils/submitted-form';
-import { FormActions } from '../../shared/ui/form-actions/form-actions';
-import { FormField } from '../../shared/ui/form-field/form-field';
-import { Icon } from '../../shared/ui/icon/icon';
-import { NewTabLink } from '../../shared/ui/new-tab-link/new-tab-link';
-import { PageHeader } from '../../shared/ui/page-header/page-header';
+import { COMPANY, CompanyInfo } from '../../core/company';
+import { PageMetaService } from '../../core/page-meta-service';
+import { buildMailto, formatFormLines } from '../../core/mailto';
+import { FormValues, readSubmittedForm } from '../../shared/forms/submitted-form';
+import { FormActions } from '../../shared/forms/form-actions';
+import { FormField } from '../../shared/forms/form-field';
+import { Icon } from '../../shared/icon';
+import { NewTabLink } from '../../shared/new-tab-link';
+import { PageHeader } from '../../shared/page-header/page-header';
 
 @Component({
   selector: 'uv-contact',

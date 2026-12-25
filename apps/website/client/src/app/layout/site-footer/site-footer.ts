@@ -1,8 +1,8 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { COMPANY, CompanyInfo } from '../../core/data/company.data';
-import { NewTabLink } from '../../shared/ui/new-tab-link/new-tab-link';
+import { COMPANY, CompanyInfo } from '../../core/company';
+import { NewTabLink } from '../../shared/new-tab-link';
 import { FOOTER_EXTRA_ITEMS, NAV_ITEMS, NavItem } from '../navigation';
 
 @Component({

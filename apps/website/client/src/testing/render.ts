@@ -3,7 +3,7 @@ import localePl from '@angular/common/locales/pl';
 import { LOCALE_ID, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { Clock } from '../app/core/services/clock';
+import { Clock } from '../app/core/clock';
 
 registerLocaleData(localePl);
 

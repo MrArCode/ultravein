@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, InputSignal, Signal } from '@angular/core';
-import { TeamMember } from '../../../../core/models/team-member';
-import { TeamService } from '../../../../core/services/team.service';
-import { Icon } from '../../../../shared/ui/icon/icon';
+import { TeamMember } from '../../../../core/team/team-member';
+import { TeamService } from '../../../../core/team/team-service';
+import { Icon } from '../../../../shared/icon';
 
 /** An instructor as shown on the course page: a team member when known, otherwise just a name. */
 interface Instructor {
