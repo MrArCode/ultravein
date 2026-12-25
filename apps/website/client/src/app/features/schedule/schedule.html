@@ -18,6 +18,7 @@
               [class.uv-chip--active]="activeFilter() === filter"
               routerLink="/terminarz"
               [queryParams]="filter.param ? { forma: filter.param } : {}"
+              scroll="manual"
               [attr.aria-current]="activeFilter() === filter ? 'true' : null"
               >{{ filter.label }}</a
             >
@@ -27,25 +28,35 @@
       <a routerLink="/kursy" class="uv-link-arrow">Wszystkie kursy</a>
     </div>
 
+    <p class="uv-visually-hidden" role="status">Liczba terminów: {{ items().length }}</p>
+
     @if (items().length) {
       <uv-course-agenda [items]="items()" />
     } @else {
-      <p class="schedule__empty">Brak zaplanowanych terminów w tej kategorii.</p>
+      <div class="schedule__empty">
+        <p>
+          Nie ma teraz zaplanowanych terminów w tej formie.
+          @if (awaiting().length) {
+            Niżej są kursy, które czekają na termin.
+          }
+        </p>
+        <a class="uv-link-arrow" routerLink="/terminarz" scroll="manual">Pokaż wszystkie terminy</a>
+      </div>
     }
   </div>
 </section>
 
-@if (awaiting.length) {
+@if (awaiting().length) {
   <section class="uv-section uv-section--alt" aria-labelledby="awaiting-title">
     <div class="uv-container">
       <div class="uv-section-header">
         <p class="uv-eyebrow">Wkrótce</p>
         <h2 id="awaiting-title">Kursy bez ustalonego terminu</h2>
-        <p>Napisz do nas, a damy znać, gdy ogłosimy kolejną edycję.</p>
+        <p>Napisz do nas, a damy Ci znać, gdy ustalimy termin.</p>
       </div>
 
       <ul class="awaiting">
-        @for (entry of awaiting; track entry.program.slug) {
+        @for (entry of awaiting(); track entry.program.slug) {
           <li class="awaiting__row">
             <div class="awaiting__text">
               <a class="awaiting__title" [routerLink]="['/kursy', entry.program.slug]">
@@ -59,7 +70,9 @@
               </p>
             </div>
             <a class="uv-button uv-button--secondary awaiting__cta" [href]="entry.notifyHref">
-              Powiadom mnie o terminie
+              Powiadom mnie o terminie<span class="uv-visually-hidden">
+                kursu {{ entry.program.title }}</span
+              >
             </a>
           </li>
         }

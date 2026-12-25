@@ -44,10 +44,9 @@
   gap: 1.5rem;
   padding: 1.5rem 0;
   border-bottom: 1px solid var(--uv-color-line);
-  transition: background-color 0.15s ease;
 
-  &:hover {
-    background: var(--uv-color-surface-alt);
+  &:hover .row__title {
+    color: var(--uv-color-blue);
   }
 }
 
@@ -59,15 +58,8 @@
 
 .row__day {
   color: var(--uv-color-ink);
-  font-family: var(--uv-font-heading);
-  font-size: 2.75rem;
-  font-weight: 500;
-  line-height: 0.9;
+  font: 500 var(--uv-title-xl) / 1 var(--uv-font-heading);
   white-space: nowrap;
-}
-
-.row__day--range {
-  font-size: 2.25rem;
 }
 
 .row__weekday {
@@ -141,9 +133,9 @@
     grid-template-areas:
       'date main main'
       'date price go';
-    grid-template-columns: clamp(2.5rem, 10vw, 4.25rem) 1fr auto;
-    gap: 0.75rem 1rem;
-    padding-inline: 0.25rem;
+    // Wide enough for "22–23" and "pt.–sob.".
+    grid-template-columns: 4.5rem 1fr auto;
+    gap: 0.75rem;
   }
 
   .row__title {
@@ -156,11 +148,7 @@
   }
 
   .row__day {
-    font-size: 2.25rem;
-  }
-
-  .row__day--range {
-    font-size: 1.5rem;
+    font-size: var(--uv-title-lg);
   }
 
   .row__price {

@@ -7,9 +7,7 @@
       @for (item of group.items; track item.edition.id) {
         <li class="row uv-clickable">
           <time class="row__date" [attr.datetime]="item.edition.date">
-            <span class="row__day" [class.row__day--range]="item.edition.days">{{
-              item.edition | editionDays
-            }}</span>
+            <span class="row__day">{{ item.edition | editionDays }}</span>
             @if (item.edition.days?.at(-1); as lastDay) {
               <span class="row__weekday row__weekday--range"
                 >{{ item.edition.date | date: 'EEE' }}–{{ lastDay.date | date: 'EEE' }}</span

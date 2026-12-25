@@ -62,16 +62,21 @@ export class Schedule {
       .filter((item: AgendaItem) => matchesCourseFormat(item.program.format, format));
   });
 
-  protected readonly awaiting: readonly AwaitingCourse[] = this.courses
-    .getProgramsAwaitingDate()
-    .map((program: CourseProgram): AwaitingCourse => ({
-      program,
-      place:
-        program.format === 'online'
-          ? COURSE_FORMAT_LABELS.online
-          : `${COURSE_FORMAT_LABELS[program.format]}, ${COURSE_PLACE_LABELS[program.format]}`,
-      notifyHref: buildNotifyMailto(program),
-    }));
+  protected readonly awaiting: Signal<readonly AwaitingCourse[]> = computed(() =>
+    this.courses
+      .getProgramsAwaitingDate()
+      .filter((program: CourseProgram) =>
+        matchesCourseFormat(program.format, this.activeFilter().format),
+      )
+      .map((program: CourseProgram): AwaitingCourse => ({
+        program,
+        place:
+          program.format === 'online'
+            ? COURSE_FORMAT_LABELS.online
+            : `${COURSE_FORMAT_LABELS[program.format]}, ${COURSE_PLACE_LABELS[program.format]}`,
+        notifyHref: buildNotifyMailto(program),
+      })),
+  );
 
   constructor() {
     inject(PageMetaService).setDescription(
