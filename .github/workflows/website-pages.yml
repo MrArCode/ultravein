@@ -52,8 +52,10 @@ jobs:
           cd dist/ultravein-website/browser
           # GitHub Pages serves 404.html for unknown addresses.
           cp nie-znaleziono/index.html 404.html
-          # The preview must not compete with the production site in search engines.
-          printf 'User-agent: *\nDisallow: /\n' > robots.txt
+          # The preview must not compete with the production site in search engines. Under a sub-path
+          # only this tag works, robots.txt is read from the root of the domain. Remove this line when
+          # the workflow publishes the site under its own domain.
+          find . -name '*.html' -exec sed -i 's|<head>|<head><meta name="robots" content="noindex">|' {} +
           touch .nojekyll
 
       - uses: actions/upload-pages-artifact@v3

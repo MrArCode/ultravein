@@ -54,9 +54,9 @@ The prerendered static site is written to `dist/ultravein-website/browser/` and 
 
 ## Deployment
 
-The workflow `.github/workflows/website-pages.yml` builds the site with `--base-href /<repository>/` and publishes `dist/ultravein-website/browser/` to GitHub Pages on every push to `main` that touches `apps/website/client/`. The prerendered `nie-znaleziono` page is copied to `404.html`, and a `robots.txt` blocks indexing of this preview.
+The workflow `.github/workflows/website-pages.yml` builds the site with `--base-href /<repository>/` and publishes `dist/ultravein-website/browser/` to GitHub Pages on every push to `main` that touches `apps/website/client/`. The prerendered `nie-znaleziono` page is copied to `404.html`, and a `noindex` tag added to every page keeps this preview out of search engines.
 
-GitHub Pages is available free of charge only for public repositories; a private repository needs a paid GitHub plan or another static host (for example Cloudflare Pages). For a custom domain, build with `--base-href /` and add a `CNAME` file to `public/`.
+GitHub Pages is available free of charge only for public repositories; a private repository needs a paid GitHub plan or another static host (for example Cloudflare Pages). For a custom domain, build with `--base-href /`, add a `CNAME` file to `public/` and remove the workflow line that adds `noindex`, which would hide the real site from search engines.
 
 ## Notes
 
