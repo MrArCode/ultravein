@@ -47,7 +47,7 @@ The prerendered static site is written to `dist/ultravein-website/browser/` and 
 - `src/app/core/data/` – temporary static content copied from the current website, to be replaced by the backend API.
 - `src/app/core/utils/` – pipes and helpers for prices, dates, filters and e-mail links.
 - `src/app/core/typography/` – binds one-letter words and units to their neighbors in every rendered text, so write ordinary spaces in templates and data.
-- `src/app/core/services/` – `CoursesService` (catalog and calendar) and `PageMetaService`.
+- `src/app/core/services/` – `CoursesService` (catalog and calendar), `TeamService` and `PageMetaService`.
 - `public/images/` – optimized WebP photos and logos.
 
 ## Deployment

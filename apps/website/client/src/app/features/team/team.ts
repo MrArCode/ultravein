@@ -1,11 +1,11 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TEAM_MEMBERS } from '../../core/data/team.data';
 import { CourseProgram } from '../../core/models/course';
 import { TeamMember } from '../../core/models/team-member';
 import { CoursesService } from '../../core/services/courses.service';
 import { PageMetaService } from '../../core/services/page-meta.service';
+import { TeamService } from '../../core/services/team.service';
 import { NewTabLink } from '../../shared/ui/new-tab-link/new-tab-link';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
 
@@ -24,12 +24,12 @@ interface MemberProfile {
 export class Team {
   private readonly courses: CoursesService = inject(CoursesService);
 
-  private readonly profiles: readonly MemberProfile[] = TEAM_MEMBERS.map(
-    (member: TeamMember): MemberProfile => ({
+  private readonly profiles: readonly MemberProfile[] = inject(TeamService)
+    .getMembers()
+    .map((member: TeamMember): MemberProfile => ({
       member,
       courses: this.courses.getProgramsTaughtBy(member.name),
-    }),
-  );
+    }));
 
   protected readonly withPhoto: readonly MemberProfile[] = this.profiles.filter(
     (profile: MemberProfile) => profile.member.photo !== null,

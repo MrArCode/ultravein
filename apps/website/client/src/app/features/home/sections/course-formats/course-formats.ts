@@ -3,10 +3,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CourseProgram } from '../../../../core/models/course';
 import { CoursesService } from '../../../../core/services/courses.service';
-import {
-  COURSE_FORMAT_PARAMS,
-  CourseFormatFilter,
-} from '../../../../core/utils/course-format-param';
+import { COURSE_FORMAT_PARAMS } from '../../../../core/utils/course-format-param';
 import { Icon } from '../../../../shared/ui/icon/icon';
 
 /** One of the ways a training can be delivered. */
@@ -39,7 +36,7 @@ export class CourseFormats {
       title: 'Kursy stacjonarne',
       description: 'W Warszawie przećwiczysz procedury na fantomach z użyciem aparatów USG.',
       priceNote: '1000–2100\u00a0zł',
-      courses: this.getOpenCourses('stationary'),
+      courses: this.service.getOfferedPrograms('stationary'),
       image: 'images/courses/workshop-vr.webp',
       imageAlt: 'Kaniulacja na fantomie pod kontrolą USG',
       imageFocus: '50% 30%',
@@ -50,7 +47,7 @@ export class CourseFormats {
       title: 'Kursy online',
       description: 'Na żywo omówisz przypadki kliniczne i zadasz instruktorom własne pytania.',
       priceNote: '200–400\u00a0zł',
-      courses: this.getOpenCourses('online'),
+      courses: this.service.getOfferedPrograms('online'),
       image: 'images/format-online.webp',
       imageAlt: 'Praca z materiałami szkoleniowymi na laptopie',
       imageFocus: '0% 85%',
@@ -61,7 +58,7 @@ export class CourseFormats {
       title: 'W Twojej placówce',
       description: 'Przyjedziemy ze sprzętem i poprowadzimy warsztaty dla całego zespołu.',
       priceNote: 'Wycena indywidualna',
-      courses: this.getOpenCourses('in-house'),
+      courses: this.service.getOfferedPrograms('in-house'),
       image: 'images/format-hospital.webp',
       imageAlt: 'Personel w strojach operacyjnych podczas procedury w szpitalu',
       imageFocus: '50% 0%',
@@ -69,10 +66,4 @@ export class CourseFormats {
       linkFormat: null,
     },
   ];
-
-  private getOpenCourses(format: CourseFormatFilter): readonly CourseProgram[] {
-    return this.service
-      .getProgramsByFormat(format)
-      .filter((course: CourseProgram) => course.availability !== 'closed');
-  }
 }

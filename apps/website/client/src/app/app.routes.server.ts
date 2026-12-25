@@ -1,21 +1,14 @@
+import { inject } from '@angular/core';
+import { Route } from '@angular/router';
 import { PrerenderFallback, RenderMode, ServerRoute } from '@angular/ssr';
-import { COURSE_PROGRAMS } from './core/data/courses.data';
+import { routes } from './app.routes';
 import { CourseProgram } from './core/models/course';
+import { CoursesService } from './core/services/courses.service';
 
-/** Public pages rendered to static HTML at build time. */
-const STATIC_PATHS: readonly string[] = [
-  '',
-  'kursy',
-  'terminarz',
-  'dla-placowek',
-  'o-nas',
-  'zespol',
-  'publikacje',
-  'kontakt',
-  'regulamin',
-  'polityka-prywatnosci',
-  'nie-znaleziono',
-];
+/** Pages with a fixed address, rendered to static HTML at build time. */
+const STATIC_PATHS: readonly string[] = routes
+  .map((route: Route) => route.path ?? '')
+  .filter((path: string) => path !== '**' && !path.includes(':'));
 
 export const serverRoutes: ServerRoute[] = [
   ...STATIC_PATHS.map((path: string): ServerRoute => ({ path, renderMode: RenderMode.Prerender })),
@@ -26,7 +19,9 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender,
     fallback: PrerenderFallback.Server,
     getPrerenderParams: async (): Promise<Record<string, string>[]> =>
-      COURSE_PROGRAMS.map((program: CourseProgram) => ({ slug: program.slug })),
+      inject(CoursesService)
+        .getPrograms()
+        .map((program: CourseProgram) => ({ slug: program.slug })),
   },
   // Unknown addresses are rendered on the server as the "not found" page with a 404 status.
   {

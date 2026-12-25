@@ -8,11 +8,7 @@ import {
 } from '../../core/models/course';
 import { CoursesService } from '../../core/services/courses.service';
 import { PageMetaService } from '../../core/services/page-meta.service';
-import {
-  CourseFormatFilter,
-  matchesCourseFormat,
-  parseCourseFormatParam,
-} from '../../core/utils/course-format-param';
+import { CourseFormatFilter, parseCourseFormatParam } from '../../core/utils/course-format-param';
 import { buildNotifyMailto } from '../../core/utils/course-mailto';
 import { CourseAgenda } from '../../shared/ui/course-agenda/course-agenda';
 import { FormatFilter } from '../../shared/ui/format-filter/format-filter';
@@ -45,17 +41,13 @@ export class Schedule {
     return format !== null && this.formats.includes(format) ? format : null;
   });
 
-  protected readonly items: Signal<readonly AgendaItem[]> = computed(() => {
-    const format: CourseFormatFilter | null = this.activeFormat();
-    return this.courses
-      .getAgenda()
-      .filter((item: AgendaItem) => matchesCourseFormat(item.program.format, format));
-  });
+  protected readonly items: Signal<readonly AgendaItem[]> = computed(() =>
+    this.courses.getAgenda(this.activeFormat()),
+  );
 
   protected readonly awaiting: Signal<readonly AwaitingCourse[]> = computed(() =>
     this.courses
-      .getProgramsAwaitingDate()
-      .filter((program: CourseProgram) => matchesCourseFormat(program.format, this.activeFormat()))
+      .getProgramsAwaitingDate(this.activeFormat())
       .map((program: CourseProgram): AwaitingCourse => ({
         program,
         place:

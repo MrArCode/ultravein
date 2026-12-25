@@ -102,6 +102,36 @@ describe('CoursesService', () => {
     ]);
   });
 
+  it('getAgenda_WhenFormatIsGiven_ReturnsOnlyItsEditions', () => {
+    // arrange
+    clock.date = '2026-12-25';
+
+    // act
+    const onSite: readonly AgendaItem[] = service.getAgenda('stationary');
+    const online: readonly AgendaItem[] = service.getAgenda('online');
+
+    // assert
+    expect(onSite).toHaveLength(4);
+    expect(online).toHaveLength(0);
+  });
+
+  it('getOfferedPrograms_WhenRecruitmentIsClosed_LeavesTheCourseOut', () => {
+    // arrange
+    const closed: string = 'iv-steps';
+
+    // act
+    const all: string[] = service
+      .getProgramsByFormat('in-house')
+      .map((program: CourseProgram) => program.slug);
+    const offered: string[] = service
+      .getOfferedPrograms('in-house')
+      .map((program: CourseProgram) => program.slug);
+
+    // assert
+    expect(all).toContain(closed);
+    expect(offered).toEqual(all.filter((slug: string) => slug !== closed));
+  });
+
   it('getAgenda_WhenEditionIsToday_StillIncludesIt', () => {
     // arrange
     clock.date = '2026-11-07';

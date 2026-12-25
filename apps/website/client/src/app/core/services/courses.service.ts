@@ -30,12 +30,19 @@ export class CoursesService {
     );
   }
 
+  /** Courses of a format without those whose recruitment has ended. */
+  getOfferedPrograms(format: CourseFormatFilter): readonly CourseProgram[] {
+    return this.getProgramsByFormat(format).filter(
+      (program: CourseProgram) => program.availability !== 'closed',
+    );
+  }
+
   /** Editions that are not over yet, joined with their courses, earliest first. */
-  getAgenda(): readonly AgendaItem[] {
+  getAgenda(format: CourseFormatFilter | null = null): readonly AgendaItem[] {
     const items: AgendaItem[] = [];
     for (const edition of this.getUpcomingEditions()) {
       const program: CourseProgram | undefined = this.getProgram(edition.courseSlug);
-      if (program !== undefined) {
+      if (program !== undefined && matchesCourseFormat(program.format, format)) {
         items.push({ edition, program });
       }
     }
@@ -54,12 +61,15 @@ export class CoursesService {
   }
 
   /** Public courses that have no upcoming edition. */
-  getProgramsAwaitingDate(): readonly CourseProgram[] {
+  getProgramsAwaitingDate(format: CourseFormatFilter | null = null): readonly CourseProgram[] {
     const scheduled: Set<string> = new Set(
       this.getUpcomingEditions().map((edition: CourseEdition) => edition.courseSlug),
     );
     return this.programs.filter(
-      (program: CourseProgram) => program.format !== 'in-house' && !scheduled.has(program.slug),
+      (program: CourseProgram) =>
+        program.format !== 'in-house' &&
+        matchesCourseFormat(program.format, format) &&
+        !scheduled.has(program.slug),
     );
   }
 

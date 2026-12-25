@@ -1,7 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, input, InputSignal, Signal } from '@angular/core';
-import { TEAM_MEMBERS } from '../../../../core/data/team.data';
+import { Component, computed, inject, input, InputSignal, Signal } from '@angular/core';
 import { TeamMember } from '../../../../core/models/team-member';
+import { TeamService } from '../../../../core/services/team.service';
 import { Icon } from '../../../../shared/ui/icon/icon';
 
 /** An instructor as shown on the course page: a team member when known, otherwise just a name. */
@@ -22,11 +22,11 @@ interface Instructor {
 export class CourseInstructors {
   readonly names: InputSignal<readonly string[]> = input.required<readonly string[]>();
 
+  private readonly team: TeamService = inject(TeamService);
+
   protected readonly instructors: Signal<readonly Instructor[]> = computed(() =>
     this.names().map((name: string): Instructor => {
-      const member: TeamMember | undefined = TEAM_MEMBERS.find(
-        (candidate: TeamMember) => candidate.name === name,
-      );
+      const member: TeamMember | undefined = this.team.getMember(name);
       return {
         name,
         headline: member?.headline ?? member?.role ?? null,

@@ -1,8 +1,8 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TEAM_MEMBERS } from '../../../../core/data/team.data';
 import { TeamMember } from '../../../../core/models/team-member';
+import { TeamService } from '../../../../core/services/team.service';
 
 /** Home page section with portraits of the board members and instructors. */
 @Component({
@@ -12,7 +12,7 @@ import { TeamMember } from '../../../../core/models/team-member';
   styleUrl: './instructors.scss',
 })
 export class Instructors {
-  protected readonly members: readonly TeamMember[] = TEAM_MEMBERS.filter(
-    (member: TeamMember) => member.photo !== null,
-  );
+  protected readonly members: readonly TeamMember[] = inject(TeamService)
+    .getMembers()
+    .filter((member: TeamMember) => member.photo !== null);
 }

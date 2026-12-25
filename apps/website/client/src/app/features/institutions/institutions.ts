@@ -26,13 +26,14 @@ interface Step {
   styleUrl: './institutions.scss',
 })
 export class Institutions {
+  private readonly courses: CoursesService = inject(CoursesService);
+
   protected readonly company: CompanyInfo = COMPANY;
   protected readonly programs: readonly CourseProgram[] =
-    inject(CoursesService).getProgramsByFormat('in-house');
+    this.courses.getProgramsByFormat('in-house');
   /** Programs that can be chosen in the inquiry form. */
-  protected readonly openPrograms: readonly CourseProgram[] = this.programs.filter(
-    (program: CourseProgram) => program.availability !== 'closed',
-  );
+  protected readonly openPrograms: readonly CourseProgram[] =
+    this.courses.getOfferedPrograms('in-house');
 
   protected readonly steps: readonly Step[] = [
     {
