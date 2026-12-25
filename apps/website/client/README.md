@@ -16,6 +16,7 @@ npm install      # install dependencies
 npm start        # development server at http://localhost:4200
 npm run build    # production build with prerendering -> dist/ultravein-website
 npm test         # unit tests, links between pages and content checks (Vitest)
+npm run format:check   # formatting (Prettier)
 ```
 
 The prerendered static site is written to `dist/ultravein-website/browser/` and can be served by any static file server.
