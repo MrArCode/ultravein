@@ -4,6 +4,7 @@ import { AgendaMonthGroup, groupAgendaByMonth } from './group-agenda-by-month';
 const PROGRAM: CourseProgram = {
   slug: 'test-course',
   title: 'Test course',
+  searchTitle: 'Kurs',
   shortTitle: 'Test',
   format: 'online',
   summary: '',

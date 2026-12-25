@@ -16,6 +16,8 @@ export interface CourseProgram {
   readonly title: string;
   /** Compact name for lists where the full title does not fit. */
   readonly shortTitle: string;
+  /** Browser title and the blue line in search results, with the words people type. */
+  readonly searchTitle: string;
   /** Explains the short title in the list of the nearest courses; without it the full title is shown. */
   readonly topic?: string;
   readonly format: CourseFormat;

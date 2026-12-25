@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { COMPANY_STRUCTURED_DATA } from '../../core/company-structured-data';
 import { PageMetaService } from '../../core/page-meta-service';
 import { CourseFormats } from './course-formats/course-formats';
 import { Hero } from './hero/hero';
@@ -25,7 +26,8 @@ import { UpcomingCourses } from './upcoming-courses/upcoming-courses';
 export class Home {
   constructor() {
     inject(PageMetaService).setDescription(
-      'Praktyczne szkolenia z dostępu naczyniowego i terapii infuzyjnej dla pielęgniarek, lekarzy i ratowników medycznych: kaniulacja pod kontrolą USG, cewniki pośrednie, dostępy centralne i porty naczyniowe.',
+      'Praktyczne kursy dla pielęgniarek, ratowników i lekarzy: kaniulacja pod kontrolą USG, cewniki pośrednie, dostępy centralne i porty naczyniowe.',
+      COMPANY_STRUCTURED_DATA,
     );
   }
 }

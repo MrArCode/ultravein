@@ -17,6 +17,7 @@ const PARTICIPATION_ONLINE: readonly string[] = [
 export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     slug: 'ratowac-czy-usuwac',
+    searchTitle: 'Ratować czy usuwać? Kurs: powikłania dostępu naczyniowego',
     shortTitle: 'Ratować czy usuwać?',
     topic: 'Powikłania dostępu naczyniowego',
     title: 'Ratować czy usuwać? Postępowanie w powikłaniach związanych z dostępem naczyniowym',
@@ -79,6 +80,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   },
   {
     slug: 'iv-pro-kaniulacja-naczyn-obwodowych',
+    searchTitle: 'IV PRO: kurs kaniulacji żył obwodowych z USG – UltraVein',
     title: 'IV PRO: kaniulacja naczyń obwodowych',
     shortTitle: 'IV PRO',
     topic: 'Kaniulacja naczyń obwodowych',
@@ -139,6 +141,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   },
   {
     slug: 'central-line-care',
+    searchTitle: 'Central Line Care: kurs opieki nad dostępem centralnym',
     title: 'Central Line Care. Opieka nad pacjentem z dostępem centralnym',
     shortTitle: 'Central Line Care',
     topic: 'Opieka nad pacjentem z dostępem centralnym',
@@ -223,6 +226,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   },
   {
     slug: 'kaniulacja-pod-kontrola-usg-cewniki-posrednie',
+    searchTitle: 'Kurs midline: cewniki pośrednie pod kontrolą USG – UltraVein',
     title: 'Kaniulacja pod kontrolą USG: cewniki pośrednie i długie kaniule obwodowe',
     shortTitle: 'Kaniulacja pod kontrolą USG',
     format: 'stationary',
@@ -284,6 +288,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   },
   {
     slug: 'obsluga-dostepow-srednio-i-dlugoterminowych',
+    searchTitle: 'Kurs obsługi PICC, midline i portów naczyniowych – UltraVein',
     title: 'Obsługa średnio- i długoterminowych dostępów naczyniowych',
     shortTitle: 'Obsługa dostępów naczyniowych',
     format: 'stationary',
@@ -322,6 +327,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   },
   {
     slug: 'krotkie-i-dlugie-kaniule-obwodowe',
+    searchTitle: 'Krótkie i długie kaniule obwodowe: kurs online – UltraVein',
     title: 'Krótkie kaniule i długie kaniule obwodowe',
     shortTitle: 'Krótkie i długie kaniule',
     format: 'online',
@@ -363,6 +369,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   },
   {
     slug: 'opieka-nad-pacjentem-z-cewnikiem-centralnym',
+    searchTitle: 'Pielęgnacja cewnika centralnego: kurs online – UltraVein',
     title: 'Opieka nad pacjentem z dożylnym cewnikiem centralnym',
     shortTitle: 'Opieka nad cewnikiem centralnym',
     format: 'online',
@@ -399,6 +406,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   },
   {
     slug: 'porty-naczyniowe-w-praktyce',
+    searchTitle: 'Port naczyniowy: kurs online dla personelu medycznego',
     title: 'Wykorzystanie portów naczyniowych w praktyce',
     shortTitle: 'Porty naczyniowe',
     format: 'online',
@@ -437,6 +445,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   },
   {
     slug: 'midline-pro',
+    searchTitle: 'Midline PRO: kurs online dla zaawansowanych – UltraVein',
     title: 'Midline PRO dla zaawansowanych',
     shortTitle: 'Midline PRO',
     format: 'online',
@@ -515,6 +524,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   },
   {
     slug: 'midline-basic-w-placowce',
+    searchTitle: 'Midline Basic: szkolenie z cewników pośrednich w szpitalu',
     title: 'Midline Basic: cewniki pośrednie w praktyce',
     shortTitle: 'Midline Basic',
     format: 'in-house',
@@ -592,6 +602,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
   },
   {
     slug: 'iv-steps',
+    searchTitle: 'IV Steps: szkolenie z kaniulacji dla szpitali – UltraVein',
     title: 'IV Steps: skuteczna kaniulacja i bezpieczna infuzja',
     shortTitle: 'IV Steps',
     format: 'in-house',

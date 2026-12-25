@@ -10,26 +10,29 @@ const courseTitle: ResolveFn<string> = (route: ActivatedRouteSnapshot): string =
   const program: CourseProgram | undefined = inject(CoursesService).getProgram(
     route.paramMap.get('slug') ?? '',
   );
-  return program === undefined
-    ? `Nie znaleziono kursu – ${SITE_NAME}`
-    : `${program.title} – ${SITE_NAME}`;
+  return program === undefined ? `Nie znaleziono kursu – ${SITE_NAME}` : program.searchTitle;
 };
+
+/** An unknown course is a missing page, so search engines should leave it out. */
+const courseMissing: ResolveFn<boolean> = (route: ActivatedRouteSnapshot): boolean =>
+  inject(CoursesService).getProgram(route.paramMap.get('slug') ?? '') === undefined;
 
 export const routes: Routes = [
   {
     path: '',
-    title: 'UltraVein – szkolenia z dostępu naczyniowego i terapii infuzyjnej',
+    title: `Kursy kaniulacji pod kontrolą USG dla medyków – ${SITE_NAME}`,
     loadComponent: () => import('./features/home/home').then((m) => m.Home),
   },
   {
     path: 'kursy',
-    title: `Kursy – ${SITE_NAME}`,
+    title: 'Kursy dla pielęgniarek i ratowników: dostęp naczyniowy, USG',
     loadComponent: () =>
       import('./features/courses/course-catalog/course-catalog').then((m) => m.CourseCatalog),
   },
   {
     path: 'kursy/:slug',
     title: courseTitle,
+    resolve: { missing: courseMissing },
     loadComponent: () =>
       import('./features/courses/course-detail/course-detail').then((m) => m.CourseDetail),
   },
@@ -40,7 +43,7 @@ export const routes: Routes = [
   },
   {
     path: 'dla-placowek',
-    title: `Szkolenia dla szpitali i placówek – ${SITE_NAME}`,
+    title: `Szkolenia z dostępu naczyniowego dla szpitali – ${SITE_NAME}`,
     loadComponent: () => import('./features/institutions/institutions').then((m) => m.Institutions),
   },
   {
@@ -76,11 +79,13 @@ export const routes: Routes = [
   // Prerendered copy of the "not found" page, published as 404.html on static hosting.
   {
     path: 'nie-znaleziono',
+    data: { missing: true },
     title: `Nie znaleziono strony – ${SITE_NAME}`,
     loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound),
   },
   {
     path: '**',
+    data: { missing: true },
     title: `Nie znaleziono strony – ${SITE_NAME}`,
     loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound),
   },

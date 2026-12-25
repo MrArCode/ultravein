@@ -50,15 +50,22 @@ The prerendered static site is written to `dist/ultravein-website/browser/` and 
 - `src/app/core/` – code without templates used across the site: company details, today's date, page description, e-mail links, `team/` with `TeamService`, and `typography/`, which binds one-letter words and units to their neighbors, so write ordinary spaces in templates and data.
 - `*-data.ts` – temporary static content copied from the current website, to be replaced by the backend API.
 - `src/testing/` – `render()`, which renders a component in tests with a router, Polish dates and a fixed day, and a check that every picture used in the code exists.
-- `public/images/` – optimized WebP photos and logos.
+- `public/images/` – optimized WebP photos and logos. Banner photos in `hero/` need a second file 1200px wide with `-1200` in the name.
 
 A part used by one component lives in the folder of that component. Imports go one way: `core` imports nothing from the other folders, `shared` imports only `core`, and `features/courses` imports no other feature, while other features may use it.
 
+## Search engines
+
+- `SITE_ORIGIN` in `angular.json` is the public address of the site. It turns on the canonical address, the sharing tags and the company data of a page; the preview is built without it and stays hidden.
+- `npm run build` ends with `tools/sitemap.mjs`, which writes `sitemap.xml` from the built pages and fails when a page has neither a canonical address nor `noindex`.
+- The title in search results comes from `app.routes.ts` and, for a course, from its `searchTitle`; the heading on the page is a separate text.
+- `public/.htaccess` holds the redirects from the addresses of the old website, used on Apache hosting only.
+
 ## Deployment
 
-The workflow `.github/workflows/website-pages.yml` builds the site with `--base-href /<repository>/` and publishes `dist/ultravein-website/browser/` to GitHub Pages on every push to `main` that touches `apps/website/client/`. The prerendered `nie-znaleziono` page is copied to `404.html`, and a `noindex` tag added to every page keeps this preview out of search engines.
+The workflow `.github/workflows/website-pages.yml` builds the site with `--base-href /<repository>/` and publishes `dist/ultravein-website/browser/` to GitHub Pages on every push to `main` that touches `apps/website/client/`. The prerendered `nie-znaleziono` page is copied to `404.html`, and the empty `SITE_ORIGIN` puts a `noindex` tag on every page, which keeps this preview out of search engines.
 
-GitHub Pages is available free of charge only for public repositories; a private repository needs a paid GitHub plan or another static host (for example Cloudflare Pages). For a custom domain, build with `--base-href /`, add a `CNAME` file to `public/` and remove the workflow line that adds `noindex`, which would hide the real site from search engines.
+GitHub Pages is available free of charge only for public repositories; a private repository needs a paid GitHub plan or another static host (for example Cloudflare Pages). For a custom domain, replace the build step of the workflow with `npm run build`, which uses the real address and writes `sitemap.xml`, and add a `CNAME` file to `public/`. The empty `SITE_ORIGIN` of the preview would hide the real site from search engines.
 
 ## Notes
 

@@ -2,10 +2,11 @@ import { registerLocaleData } from '@angular/common';
 import localePl from '@angular/common/locales/pl';
 import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Route, withComponentInputBinding } from '@angular/router';
+import { provideRouter, Route, TitleStrategy, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 import { Clock } from './core/clock';
+import { PageTitleStrategy } from './core/page-title-strategy';
 import { CourseProgram } from './features/courses/course';
 import { COURSE_PROGRAMS } from './features/courses/courses-data';
 import { FOOTER_EXTRA_ITEMS, NAV_ITEMS, NavItem } from './layout/navigation';
@@ -106,5 +107,25 @@ describe('routes', () => {
 
     // assert
     expect(missing).toEqual([]);
+  });
+});
+
+describe('course route', () => {
+  it('navigate_WhenCourseDoesNotExist_HidesThePageFromSearchEngines', async () => {
+    // arrange
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(routes, withComponentInputBinding()),
+        { provide: TitleStrategy, useExisting: PageTitleStrategy },
+      ],
+    });
+    const harness: RouterTestingHarness = await RouterTestingHarness.create();
+
+    // act
+    await harness.navigateByUrl('/kursy/nie-ma');
+
+    // assert
+    expect(document.querySelector<HTMLMetaElement>('meta[name="robots"]')?.content).toBe('noindex');
+    expect(document.querySelector('link[rel="canonical"]')).toBeNull();
   });
 });
