@@ -16,7 +16,7 @@ describe('Publications', () => {
     );
 
     // assert
-    expect(links).toContain('https://doi.org/10.15374/EJIN2026011');
+    expect(links).toContain('https://doi.org/10.1177/11297298251316956');
     expect(links).toContain('https://doi.org/10.5114/ppiel.2026.165809');
   });
 

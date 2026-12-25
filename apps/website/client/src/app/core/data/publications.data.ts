@@ -15,7 +15,7 @@ export const PUBLICATIONS: readonly Publication[] = [
   {
     year: 2026,
     citation:
-      'Zakrzewska B, Latos M. Wprowadzanie i utrzymanie obwodowych kaniul dotętniczych – aktualne protokoły postępowania. European Journal of Infusion Nursing. 2026;3(1):E59–E64. doi:10.15374/EJIN2026011',
+      'Zakrzewska B, Latos M. Wprowadzanie i utrzymanie obwodowych kaniul dotętniczych – aktualne protokoły postępowania. European Journal of Infusion Nursing. 2026;3(1):E59–E64.',
   },
   {
     year: 2026,
@@ -25,7 +25,7 @@ export const PUBLICATIONS: readonly Publication[] = [
   {
     year: 2026,
     citation:
-      'Zakrzewska B, Zieniewicz J, Latos M. Wprowadzenie cewnika pośredniego przez żyłę pachową z zastosowaniem pseudotunelingu w warunkach krytycznie ograniczonego dostępu naczyniowego – clinical vignette. European Journal of Infusion Nursing. 2026;3(1):E67–E69. doi:10.15374/EJIN2026012',
+      'Zakrzewska B, Zieniewicz J, Latos M. Wprowadzenie cewnika pośredniego przez żyłę pachową z zastosowaniem pseudotunelingu w warunkach krytycznie ograniczonego dostępu naczyniowego – clinical vignette. European Journal of Infusion Nursing. 2026;3(1):E67–E69.',
   },
   {
     year: 2026,
@@ -35,17 +35,17 @@ export const PUBLICATIONS: readonly Publication[] = [
   {
     year: 2026,
     citation:
-      'Latos M, Szot W. Organisation, clinical practice, and knowledge of physicians and nurses in anaesthesiology and intensive care regarding vascular access. Problemy Pielęgniarstwa / Nursing Problems. 2026. doi:10.5114/ppiel.2026.165809.',
+      'Latos M, Szot W. Organisation, clinical practice, and knowledge of physicians and nurses in anaesthesiology and intensive care regarding vascular access. Problemy Pielęgniarstwa / Nursing Problems. 2026;34(3):171–177. doi:10.5114/ppiel.2026.165809',
   },
   {
     year: 2026,
     citation:
-      'Sarek M, Latos M. Comparison of use and maintenance of two types of long peripheral intravenous catheters inserted using the direct Seldinger technique and the over-the-needle method: a retrospective study. Nursing Problems. 2026;34(2):1–8.',
+      'Sarek M, Latos M. Comparison of use and maintenance of two types of long peripheral intravenous catheters inserted using the direct Seldinger technique and the over-the-needle method: a retrospective study. Nursing Problems. 2026;34(2):77–84. doi:10.5114/ppiel.2026.162073',
   },
   {
     year: 2026,
     citation:
-      'Szymczak A, Wróblewski Ł, Latos M. Insertion of PICC Groshong™ with alternative tip position monitoring using the Vygocard™ – a case report. Pielęgniarstwo XXI wieku. 2026. doi:10.12923/pielxxiw-2026-0018',
+      'Szymczak A, Wróblewski Ł, Latos M. Insertion of PICC Groshong™ with alternative tip position monitoring using the Vygocard™ – a case report. Pielęgniarstwo XXI wieku. 2026;25(2). doi:10.12923/pielxxiw-2026-0018',
   },
   {
     year: 2026,
@@ -55,7 +55,7 @@ export const PUBLICATIONS: readonly Publication[] = [
   {
     year: 2026,
     citation:
-      'Zieniewicz J, Mastalerek J, Latos M, Lewandowska P, Andruszkiewicz P, Zawadka M. Randomized controlled trial comparing axillary vein cannulation with “hockey” probe versus linear probe for central venous access. Eur J Infus Nurs. 2026;3(1):E53–E59.',
+      'Zieniewicz J, Mastalerek J, Latos M, Lewandowska P, Andruszkiewicz P, Zawadka M. Randomized controlled trial comparing axillary vein cannulation with “hockey” probe versus linear probe for central venous access. Eur J Infus Nurs. 2026;3(1):E51–E57.',
   },
   {
     year: 2026,
@@ -80,7 +80,7 @@ export const PUBLICATIONS: readonly Publication[] = [
   {
     year: 2026,
     citation:
-      'Misterka K, Latos M. Totally implanted vascular access devices-related infections in oncology and hematology: A retrospective single-center study. The Journal of Vascular Access. 2026;0(0).',
+      'Misterka K, Latos M. Totally implanted vascular access devices-related infections in oncology and hematology: A retrospective single-center study. The Journal of Vascular Access. 2026;27(5):2109–2117. doi:10.1177/11297298261435727',
   },
   {
     year: 2026,
@@ -125,7 +125,7 @@ export const PUBLICATIONS: readonly Publication[] = [
   {
     year: 2025,
     citation:
-      'Cichowlas G, Fornal I, Latos M, Kosson D. Midline catheter insertion as a strategic component of intravenous infusion: a single-centre retrospective analysis. The Journal of Vascular Access 2025;0(0).',
+      'Cichowlas G, Fornal I, Latos M, Kosson D. Midline catheter insertion as a strategic component of intravenous infusion: a single-centre retrospective analysis. The Journal of Vascular Access 2025;26(6):2035–2042. doi:10.1177/11297298251316956',
   },
   {
     year: 2025,
@@ -170,12 +170,12 @@ export const PUBLICATIONS: readonly Publication[] = [
   {
     year: 2025,
     citation:
-      'Szymczak A, Sadownik B, Latos M. Wymiana długiej kaniuli dożylnej za pomocą prowadnicy… opis przypadku. Pielęgniarstwo Chirurgiczne i Angiologiczne 2025;19(3):128–133. doi:10.5114/pchia.2025.154458',
+      'Szymczak A, Sadownik B, Latos M. Wymiana długiej kaniuli dożylnej za pomocą prowadnicy u pacjenta z przetoką tętniczo-żylną i niezamierzone umieszczenie cewnika w perforatorze – opis przypadku. Pielęgniarstwo Chirurgiczne i Angiologiczne 2025;19(3):128–133. doi:10.5114/pchia.2025.154458',
   },
   {
-    year: 2024,
+    year: 2025,
     citation:
-      'Latos M, Kosson D, Zawadka M. Poland’s first vascular access team 3-year analysis: Insights and learnings. The Journal of Vascular Access 2024;0(0).',
+      'Latos M, Kosson D, Zawadka M. Poland’s first vascular access team 3-year analysis: Insights and learnings. The Journal of Vascular Access 2025;26(3):887–895. doi:10.1177/11297298241251502',
   },
   {
     year: 2024,
@@ -190,12 +190,12 @@ export const PUBLICATIONS: readonly Publication[] = [
   {
     year: 2024,
     citation:
-      'Jadczak M, Latos M. Stosowanie roztworu wypełniającego linię tętniczą… stanowisko PTPI. European Journal of Infusion Nursing 2024;1(2):E9–E11.',
+      'Jadczak M, Latos M. Stosowanie roztworu wypełniającego linię tętniczą podczas prowadzenia inwazyjnego pomiaru ciśnienia tętniczego – stanowisko Polskiego Towarzystwa Pielęgniarstwa Infuzyjnego. European Journal of Infusion Nursing 2024;1(2):E9–E11.',
   },
   {
     year: 2024,
     citation:
-      'Latos M, Sadownik B. Ocena skuteczności i bezpieczeństwa wprowadzania cewnika PICC… European Journal of Infusion Nursing 2024;1(2):E1–E3.',
+      'Latos M, Sadownik B. Ocena skuteczności i bezpieczeństwa wprowadzania cewnika PICC przez pielęgniarski zespół dostępów naczyniowych: rozpoczęcie pilotażowego, obserwacyjnego badania klinicznego w Polsce. European Journal of Infusion Nursing 2024;1(2):E1–E3.',
   },
   {
     year: 2024,
@@ -220,7 +220,7 @@ export const PUBLICATIONS: readonly Publication[] = [
   {
     year: 2024,
     citation:
-      'Latos M, Jadczak M, Witt P. Rekomendacje eksperckie dotyczące dobrych praktyk… European Journal of Infusion Nursing 2024;1(1):5–6.',
+      'Latos M, Jadczak M, Witt P. Rekomendacje eksperckie dotyczące dobrych praktyk związanych z opieką nad dostępem naczyniowym: przegląd światowych i europejskich wytycznych postępowania. European Journal of Infusion Nursing 2024;1(1):5–6.',
   },
   {
     year: 2024,
@@ -276,7 +276,7 @@ export const PUBLICATIONS: readonly Publication[] = [
   {
     year: 2022,
     citation:
-      'Latos M, Zawadka M, Sadownik B, Kosson D. Cewnik pośredni jako istotny element strategii… Anestezjologia i Ratownictwo 2022;16:86–93.',
+      'Latos M, Zawadka M, Sadownik B, Kosson D. Cewnik pośredni jako istotny element strategii w trudnym dostępie naczyniowym. Anestezjologia i Ratownictwo 2022;16:82–89. doi:10.53139/AIR.20221607',
   },
   {
     year: 2021,
