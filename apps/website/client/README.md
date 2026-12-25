@@ -44,6 +44,7 @@ The prerendered static site is written to `dist/ultravein-website/browser/` and 
 - `src/app/layout/` – site header, footer, and navigation.
 - `src/app/features/` – one folder per page.
 - `src/app/shared/ui/` – reusable UI components: page header, course agenda, course card, course format filter, form field and form actions, link to a new tab, list of training places, icons.
+- `src/testing/` – `render()`, which renders a component in tests with a router, Polish dates and a fixed day.
 - `src/app/core/models/` – data models (course programs and editions, team members, publications).
 - `src/app/core/data/` – temporary static content copied from the current website, to be replaced by the backend API.
 - `src/app/core/utils/` – pipes and helpers for prices, dates, filters and e-mail links.

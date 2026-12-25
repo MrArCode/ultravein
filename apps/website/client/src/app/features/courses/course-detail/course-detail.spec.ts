@@ -1,29 +1,10 @@
-import { registerLocaleData } from '@angular/common';
-import localePl from '@angular/common/locales/pl';
-import { LOCALE_ID } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
-import { Clock } from '../../../core/services/clock';
+import { render } from '../../../../testing/render';
 import { CourseDetail } from './course-detail';
 
 describe('CourseDetail', () => {
-  beforeAll(() => {
-    registerLocaleData(localePl);
-  });
-
   async function renderFacts(slug: string): Promise<HTMLElement> {
-    await TestBed.configureTestingModule({
-      imports: [CourseDetail],
-      providers: [
-        provideRouter([]),
-        { provide: LOCALE_ID, useValue: 'pl' },
-        { provide: Clock, useValue: { today: () => '2026-12-25' } },
-      ],
-    }).compileComponents();
-    const fixture: ComponentFixture<CourseDetail> = TestBed.createComponent(CourseDetail);
-    fixture.componentRef.setInput('slug', slug);
-    await fixture.whenStable();
-    return (fixture.nativeElement as HTMLElement).querySelector('.facts') as HTMLElement;
+    const element: HTMLElement = await render(CourseDetail, { slug });
+    return element.querySelector('.facts') as HTMLElement;
   }
 
   it('render_WhenCourseHasTwoEditions_ShowsBothDates', async () => {

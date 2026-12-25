@@ -1,29 +1,9 @@
-import { registerLocaleData } from '@angular/common';
-import localePl from '@angular/common/locales/pl';
-import { LOCALE_ID } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
-import { Clock } from '../../../core/services/clock';
+import { render } from '../../../../testing/render';
 import { CourseCatalog } from './course-catalog';
 
 describe('CourseCatalog', () => {
-  beforeAll(() => {
-    registerLocaleData(localePl);
-  });
-
-  async function render(format: string | undefined): Promise<HTMLElement> {
-    await TestBed.configureTestingModule({
-      imports: [CourseCatalog],
-      providers: [
-        provideRouter([]),
-        { provide: LOCALE_ID, useValue: 'pl' },
-        { provide: Clock, useValue: { today: () => '2026-12-25' } },
-      ],
-    }).compileComponents();
-    const fixture: ComponentFixture<CourseCatalog> = TestBed.createComponent(CourseCatalog);
-    fixture.componentRef.setInput('forma', format);
-    await fixture.whenStable();
-    return fixture.nativeElement as HTMLElement;
+  async function renderCatalog(format: string | undefined): Promise<HTMLElement> {
+    return render(CourseCatalog, { forma: format });
   }
 
   it('render_WhenFilterIsNotSet_StartsWithTheNearestCourseAndEndsWithTheHospitalOffer', async () => {
@@ -31,7 +11,7 @@ describe('CourseCatalog', () => {
     const format: undefined = undefined;
 
     // act
-    const element: HTMLElement = await render(format);
+    const element: HTMLElement = await renderCatalog(format);
     const links: (string | null)[] = Array.from(
       element.querySelectorAll('.uv-cards a'),
       (link: Element) => link.getAttribute('href'),
@@ -48,7 +28,7 @@ describe('CourseCatalog', () => {
     const format: string = 'online';
 
     // act
-    const element: HTMLElement = await render(format);
+    const element: HTMLElement = await renderCatalog(format);
 
     // assert
     expect(element.querySelectorAll('uv-course-card')).toHaveLength(4);

@@ -1,36 +1,13 @@
-import { registerLocaleData } from '@angular/common';
-import localePl from '@angular/common/locales/pl';
-import { LOCALE_ID } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
-import { Clock } from '../../../../core/services/clock';
+import { render } from '../../../../../testing/render';
 import { UpcomingCourses } from './upcoming-courses';
 
 describe('UpcomingCourses', () => {
-  beforeAll(() => {
-    registerLocaleData(localePl);
-  });
-
-  async function render(today: string): Promise<HTMLElement> {
-    await TestBed.configureTestingModule({
-      imports: [UpcomingCourses],
-      providers: [
-        provideRouter([]),
-        { provide: LOCALE_ID, useValue: 'pl' },
-        { provide: Clock, useValue: { today: () => today } },
-      ],
-    }).compileComponents();
-    const fixture: ComponentFixture<UpcomingCourses> = TestBed.createComponent(UpcomingCourses);
-    await fixture.whenStable();
-    return fixture.nativeElement as HTMLElement;
-  }
-
   it('render_WhenFourEditionsAreAvailable_LinksTheNearestThreeToTheirCourses', async () => {
     // arrange
     const today: string = '2026-12-17';
 
     // act
-    const element: HTMLElement = await render(today);
+    const element: HTMLElement = await render(UpcomingCourses, {}, today);
     const links: HTMLAnchorElement[] = Array.from(element.querySelectorAll('li a'));
 
     // assert
@@ -50,7 +27,7 @@ describe('UpcomingCourses', () => {
     const today: string = '2026-12-14';
 
     // act
-    const element: HTMLElement = await render(today);
+    const element: HTMLElement = await render(UpcomingCourses, {}, today);
 
     // assert
     expect(element.querySelector('li strong')?.textContent).toContain('cewnikiem centralnym');
@@ -62,7 +39,7 @@ describe('UpcomingCourses', () => {
     const today: string = '2027-07-01';
 
     // act
-    const element: HTMLElement = await render(today);
+    const element: HTMLElement = await render(UpcomingCourses, {}, today);
 
     // assert
     expect(element.querySelector('time')).toBeNull();

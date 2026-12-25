@@ -1,30 +1,14 @@
-import { registerLocaleData } from '@angular/common';
-import localePl from '@angular/common/locales/pl';
-import { LOCALE_ID } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
-import { Clock } from '../../../core/services/clock';
-import { CoursesService } from '../../../core/services/courses.service';
+import { render } from '../../../../testing/render';
+import { COURSE_PROGRAMS } from '../../../core/data/courses.data';
+import { CourseProgram } from '../../../core/models/course';
 import { CourseCard } from './course-card';
 
 describe('CourseCard', () => {
-  beforeAll(() => {
-    registerLocaleData(localePl);
-  });
-
-  async function render(slug: string, today: string): Promise<HTMLElement> {
-    await TestBed.configureTestingModule({
-      imports: [CourseCard],
-      providers: [
-        provideRouter([]),
-        { provide: LOCALE_ID, useValue: 'pl' },
-        { provide: Clock, useValue: { today: () => today } },
-      ],
-    }).compileComponents();
-    const fixture: ComponentFixture<CourseCard> = TestBed.createComponent(CourseCard);
-    fixture.componentRef.setInput('program', TestBed.inject(CoursesService).getProgram(slug));
-    await fixture.whenStable();
-    return fixture.nativeElement as HTMLElement;
+  async function renderCard(slug: string, today: string): Promise<HTMLElement> {
+    const program: CourseProgram | undefined = COURSE_PROGRAMS.find(
+      (candidate: CourseProgram) => candidate.slug === slug,
+    );
+    return render(CourseCard, { program }, today);
   }
 
   it('render_WhenMultipleEditionsRemain_LinksToCourseAndShowsNearestDate', async () => {
@@ -32,7 +16,7 @@ describe('CourseCard', () => {
     const slug: string = 'iv-pro-kaniulacja-naczyn-obwodowych';
 
     // act
-    const card: HTMLElement = await render(slug, '2026-12-17');
+    const card: HTMLElement = await renderCard(slug, '2026-12-17');
 
     // assert
     expect(card.querySelector('a')?.getAttribute('href')).toBe('/kursy/' + slug);
@@ -46,7 +30,7 @@ describe('CourseCard', () => {
     const slug: string = 'iv-pro-kaniulacja-naczyn-obwodowych';
 
     // act
-    const card: HTMLElement = await render(slug, '2027-07-01');
+    const card: HTMLElement = await renderCard(slug, '2027-07-01');
 
     // assert
     expect(card.querySelector('time')).toBeNull();
@@ -58,7 +42,7 @@ describe('CourseCard', () => {
     const slug: string = 'midline-basic-w-placowce';
 
     // act
-    const card: HTMLElement = await render(slug, '2026-12-17');
+    const card: HTMLElement = await renderCard(slug, '2026-12-17');
 
     // assert
     expect(card.querySelector('time')).toBeNull();
