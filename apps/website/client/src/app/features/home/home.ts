@@ -7,6 +7,7 @@ import { HospitalTraining } from './hospital-training/hospital-training';
 import { Instructors } from './instructors/instructors';
 import { TeachingApproach } from './teaching-approach/teaching-approach';
 import { TrustBar } from './trust-bar/trust-bar';
+import { TrustedBy } from './trusted-by/trusted-by';
 import { UpcomingCourses } from './upcoming-courses/upcoming-courses';
 
 @Component({
@@ -18,6 +19,7 @@ import { UpcomingCourses } from './upcoming-courses/upcoming-courses';
     Instructors,
     TeachingApproach,
     TrustBar,
+    TrustedBy,
     UpcomingCourses,
   ],
   templateUrl: './home.html',

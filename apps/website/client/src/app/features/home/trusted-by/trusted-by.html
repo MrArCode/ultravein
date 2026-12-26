@@ -1,0 +1,13 @@
+<section class="uv-container trusted" aria-labelledby="trusted-title">
+  <h2 id="trusted-title">Zaufali nam</h2>
+  <!-- The second copy follows the first one, so the strip has no end. Screen readers skip it. -->
+  <div class="trusted__strip" [style.--duration.s]="seconds">
+    @for (copy of [0, 1]; track copy) {
+      <ul class="trusted__names" [attr.aria-hidden]="copy ? true : null">
+        @for (name of names; track name) {
+          <li>{{ name }}</li>
+        }
+      </ul>
+    }
+  </div>
+</section>

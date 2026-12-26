@@ -27,7 +27,7 @@ The prerendered static site is written to `dist/ultravein-website/browser/` and 
 
 | Path | Page |
 | --- | --- |
-| `/` | Home: hero, nearest course editions, course formats, teaching approach, instructors, facts and partner, trainings for institutions |
+| `/` | Home: hero, nearest course editions, course formats, teaching approach, instructors, facts and partner, trainings for institutions, strip of institutions trained so far |
 | `/kursy` | Course catalog with a format filter (`?forma=stacjonarne`, `online`, `w-placowce`) |
 | `/kursy/:slug` | Course page: description, audience, program, instructors, price, upcoming editions and registration |
 | `/terminarz` | Calendar of all scheduled editions plus courses awaiting a date |

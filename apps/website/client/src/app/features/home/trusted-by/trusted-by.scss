@@ -1,0 +1,77 @@
+@use 'text';
+
+.trusted {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem clamp(1rem, 2.5vw, 2rem);
+  padding-block: clamp(2.25rem, 4.5vw, 3.75rem);
+}
+
+h2 {
+  @include text.title(var(--uv-title-md));
+}
+
+// The names fade out at one edge and in at the other.
+.trusted__strip {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+// Each copy is at least as wide as the strip, so one of them always covers it.
+.trusted__names {
+  display: flex;
+  flex: none;
+  justify-content: space-around;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  min-width: 100%;
+  padding-right: clamp(2.5rem, 5vw, 4.5rem);
+  color: var(--uv-color-muted);
+  font: var(--uv-title-weight) var(--uv-title-md) / 1.5 var(--uv-font-heading);
+  white-space: nowrap;
+  animation: pass-by var(--duration) linear infinite;
+}
+
+@keyframes pass-by {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .trusted {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trusted__strip {
+    // From one edge of the screen to the other.
+    margin-inline: calc(-1 * var(--uv-gutter));
+  }
+}
+
+// Without motion all names stand next to each other.
+@media (prefers-reduced-motion: reduce) {
+  .trusted__strip {
+    margin-inline: 0;
+    mask-image: none;
+  }
+
+  .trusted__names {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: start;
+    min-width: 0;
+    padding-right: 0;
+    row-gap: 0.5rem;
+    animation: none;
+
+    &[aria-hidden] {
+      display: none;
+    }
+  }
+}
