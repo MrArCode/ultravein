@@ -26,9 +26,9 @@ export class Hero {
       focus: '30% 45%',
     },
     {
-      src: 'images/hero/workshop-instructor.webp',
-      alt: 'Instruktor Maciej Latos podczas warsztatów',
-      focus: 'center 22%',
+      src: 'images/workshop-instructor-table.webp',
+      alt: 'Instruktor Maciej Latos rozmawia z uczestnikami warsztatów przy stole do ćwiczeń',
+      focus: '92% 20%',
     },
     {
       src: 'images/hero/workshop-vr-goggles.webp',

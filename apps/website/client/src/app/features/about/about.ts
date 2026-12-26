@@ -34,9 +34,9 @@ export class About {
         'Jesteśmy zespołem instruktorów z wieloletnim doświadczeniem klinicznym i dydaktycznym. Przez lata szkoliliśmy w obszarach ratownictwa medycznego, pierwszej pomocy oraz medycyny taktycznej, budując fundamenty nowoczesnego podejścia do edukacji medycznej, opartej na praktyce, odpowiedzialności i bezpieczeństwie pacjenta.',
         'W 2020 roku byliśmy częścią procesu tworzenia pierwszego zespołu dostępów naczyniowych w Polsce. Od tego momentu konsekwentnie rozwijamy szkolenia z zakresu dostępów naczyniowych, prowadząc kursy w Polsce i za granicą oraz wspierając wdrażanie rozwiązań systemowych w codziennej praktyce klinicznej.',
       ],
-      image: 'images/hero/workshop-instructor.webp',
-      imageAlt: 'Instruktor Maciej Latos podczas warsztatów',
-      imageFocus: 'center 24%',
+      image: 'images/workshop-instructor-table.webp',
+      imageAlt: 'Instruktor Maciej Latos rozmawia z uczestnikami warsztatów przy stole do ćwiczeń',
+      imageFocus: '75% center',
     },
     {
       title: 'Globalne standardy i lokalna wiedza',

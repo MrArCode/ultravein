@@ -295,7 +295,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
     priceNote: null,
     educationalPoints: null,
     instructors: ['Artur Szymczak', 'Marceli Solecki'],
-    image: 'images/courses/porty-naczyniowe.webp',
+    image: 'images/courses/naklucie-portu.webp',
     availability: 'open',
     registrationUrl:
       'https://docs.google.com/forms/d/e/1FAIpQLScZs9Nijz3SE7SROI7VdyJAtSqzWissnvTYm5UkJwERta3pEg/viewform',
