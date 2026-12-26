@@ -32,6 +32,17 @@ describe('CourseFormats', () => {
     expect(element.querySelector('a[href="/kursy/porty-naczyniowe-w-praktyce"]')).not.toBeNull();
   });
 
+  it('render_WhenCoursesHavePrices_LeavesThePricesOut', async () => {
+    // arrange
+    const price: RegExp = /zł|wycena/i;
+
+    // act
+    const element: HTMLElement = await render();
+
+    // assert
+    expect(element.textContent).not.toMatch(price);
+  });
+
   it('render_WhenCourseIsClosed_LeavesItOut', async () => {
     // arrange
     const closedCourse: string = 'IV Steps';

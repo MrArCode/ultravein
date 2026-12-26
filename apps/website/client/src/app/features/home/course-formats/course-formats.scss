@@ -5,7 +5,7 @@ h2 {
   margin-bottom: var(--uv-header-space);
 }
 
-// Cards share the rows, so titles, texts and prices of neighbours start on one line.
+// Cards share the rows, so titles, texts and arrows of neighbours start on one line.
 .formats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -102,18 +102,14 @@ h2 {
 
 .format__footer {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  justify-content: flex-end;
   padding-top: 1rem;
   border-top: 1px solid rgb(255 255 255 / 25%);
-  font-weight: 600;
 }
 
 @media (min-width: 761px) and (max-width: 900px) {
   .format p,
-  .format__courses,
-  .format__footer {
+  .format__courses {
     font-size: var(--uv-text-sm);
   }
 }

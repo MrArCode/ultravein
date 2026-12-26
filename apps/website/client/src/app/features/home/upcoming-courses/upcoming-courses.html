@@ -20,12 +20,9 @@
             @if (topic) {
               <span class="event__topic">{{ topic }}</span>
             }
-            <span class="event__facts">
-              <span class="event__location">
-                <uv-icon [name]="formatIcons[item.program.format]" />
-                {{ item.edition.location }}
-              </span>
-              <span class="event__price">{{ item.program | coursePrice }}</span>
+            <span class="event__location">
+              <uv-icon [name]="formatIcons[item.program.format]" />
+              {{ item.edition.location }}
             </span>
             <span class="uv-go"><uv-icon name="arrow-right" /></span>
           </a>

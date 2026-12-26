@@ -17,7 +17,7 @@ describe('UpcomingCourses', () => {
       '/kursy/ratowac-czy-usuwac',
     ]);
     expect(element.querySelector('.event__location')?.textContent).toContain('Warszawa');
-    expect(element.querySelector('.event__price')?.textContent).toBe('1500\u00a0zł');
+    expect(element.textContent).not.toContain('zł');
     expect(element.querySelector('time')?.dateTime).toBe('2027-04-17');
     expect(element.querySelector('time')?.textContent).toContain('kwi');
   });
