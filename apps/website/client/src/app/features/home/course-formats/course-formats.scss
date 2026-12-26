@@ -41,7 +41,8 @@ h2 {
   }
 
   .uv-go {
-    border-color: rgb(255 255 255 / 50%);
+    // A variable, so the hover style of the card can still turn the circle red.
+    --uv-go-color: rgb(255 255 255 / 45%);
     color: #fff;
   }
 

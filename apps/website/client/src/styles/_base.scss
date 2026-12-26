@@ -446,7 +446,8 @@ main > * > uv-page-header:last-child {
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1px solid var(--uv-color-line);
+  // Two pixels, because a round line of one pixel looks blurred on ordinary monitors.
+  border: 2px solid var(--uv-go-color, var(--uv-color-line));
   border-radius: 50%;
   color: var(--uv-color-navy);
   font-size: 1.125rem;
