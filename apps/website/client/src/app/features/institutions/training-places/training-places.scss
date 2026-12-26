@@ -41,10 +41,19 @@
   }
 }
 
+// This row has no link, so the names may take its place.
+.places__others span {
+  grid-column: 2 / -1;
+}
+
 // The list often shares a row with other content, so its own width decides, not the screen.
 @container (max-width: 26rem) {
   .places li {
     grid-template-columns: 1fr;
     justify-items: start;
+  }
+
+  .places__others span {
+    grid-column: auto;
   }
 }

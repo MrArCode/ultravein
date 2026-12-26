@@ -15,11 +15,26 @@ describe('TrainingPlaces', () => {
 
     // act
     const element: HTMLElement = await render();
+    const missing: string[] = cities.filter((city: string) => !element.textContent.includes(city));
 
     // assert
-    expect(
-      Array.from(element.querySelectorAll('strong'), (name: Element) => name.textContent),
-    ).toEqual(cities);
+    expect(cities).toHaveLength(12);
+    expect(missing).toEqual([]);
+  });
+
+  it('render_WhenNothingMoreIsKnownAboutCities_NamesThemInOneRow', async () => {
+    // arrange
+    const described: number = TRAINING_PLACES.filter(
+      (place: TrainingPlace) => place.description !== null,
+    ).length;
+
+    // act
+    const element: HTMLElement = await render();
+    const rows: Element[] = Array.from(element.querySelectorAll('li'));
+
+    // assert
+    expect(rows).toHaveLength(described + 1);
+    expect(rows.at(-1)?.textContent).toContain('Gdańsk, Lublin, Koszalin');
   });
 
   it('render_WhenLocationHasNoReport_OmitsTheLink', async () => {

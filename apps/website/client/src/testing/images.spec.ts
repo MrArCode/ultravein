@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const IMAGE_PATH: RegExp = /images\/[\w./-]+\.(?:webp|svg|png|jpg)/g;
+// Also finds names with spaces and Polish letters, and a wrong slash in front of the folder.
+const IMAGE_PATH: RegExp = /(?:(?<=['"`(])\/)?images\/[^'"`()\s][^'"`()\n]*?\.\w+/g;
 
 function listFiles(folder: string): string[] {
   return readdirSync(folder, { recursive: true, encoding: 'utf8' }).map((file: string) =>
@@ -29,8 +30,12 @@ describe('images', () => {
         return [small, small.replace('.webp', '-3x.webp')];
       });
 
+    const thumbnails: string[] = [...used]
+      .filter((path: string) => path.startsWith('images/training/'))
+      .map((path: string) => path.replace('/training/', '/training/small/'));
+
     // act
-    const missing: string[] = [...used, ...phoneBanners, ...portraits].filter(
+    const missing: string[] = [...used, ...phoneBanners, ...portraits, ...thumbnails].filter(
       (path: string) => !existsSync(join('public', path)),
     );
 
@@ -42,7 +47,7 @@ describe('images', () => {
   it('images_WhenPublished_AreUsedSomewhere', () => {
     // arrange
     const published: string[] = listFiles('public/images')
-      .filter((file: string) => /\.\w+$/.test(file) && !/\/team\/small\/|-1200\.webp$/.test(file))
+      .filter((file: string) => /\.\w+$/.test(file) && !/\/small\/|-1200\.webp$/.test(file))
       .map((file: string) => file.replace('public/', ''));
 
     // act

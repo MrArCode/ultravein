@@ -10,5 +10,13 @@ import { NewTabLink } from '../../../shared/new-tab-link';
   styleUrl: './training-places.scss',
 })
 export class TrainingPlaces {
-  protected readonly places: readonly TrainingPlace[] = TRAINING_PLACES;
+  protected readonly places: readonly TrainingPlace[] = TRAINING_PLACES.filter(
+    (place: TrainingPlace) => place.description !== null,
+  );
+  /** Cities with nothing more to say about them, named in one line. */
+  protected readonly otherCities: string = TRAINING_PLACES.filter(
+    (place: TrainingPlace) => place.description === null,
+  )
+    .map((place: TrainingPlace) => place.city)
+    .join(', ');
 }

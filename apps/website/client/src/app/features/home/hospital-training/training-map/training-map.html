@@ -1,8 +1,64 @@
-<div class="map" aria-hidden="true">
-  <img src="images/poland-dots.svg" width="660" height="640" loading="lazy" alt="" />
-  @for (point of points; track point.city) {
-    <span class="map__pin" [style.left.%]="point.x" [style.top.%]="point.y">
-      <span class="map__name">{{ point.city }}</span>
-    </span>
+<div class="map" (pointerenter)="requestPhotos()">
+  <img
+    class="map__country"
+    src="images/poland-dots.svg"
+    width="660"
+    height="640"
+    loading="lazy"
+    alt=""
+  />
+  @for (point of points(); track point.city) {
+    @let open = openCity() === point.city;
+    <div
+      class="map__pin map__pin--name-{{ point.nameSide }}"
+      [class.map__pin--photo]="point.photo"
+      [class.map__pin--above]="point.y >= 50"
+      [class.map__pin--open]="open"
+      [class.map__pin--pinned]="open && pinned()"
+      [style.--x]="point.x"
+      [style.left.%]="point.x"
+      [style.top.%]="point.y"
+      [attr.aria-hidden]="point.photo ? null : true"
+      (pointerenter)="enterCity($event, point)"
+      (pointerleave)="leaveCity($event)"
+      (focusout)="closeOnFocusLeave($event, point)"
+    >
+      @if (point.photo; as photo) {
+        <button
+          type="button"
+          class="map__city"
+          [attr.aria-expanded]="open"
+          (click)="toggleCity(point)"
+        >
+          <img
+            class="map__thumbnail"
+            [src]="thumbnailUrl(photo)"
+            width="96"
+            height="96"
+            loading="lazy"
+            alt=""
+          />
+          <span class="map__name">{{ point.city }}</span>
+          <span class="uv-visually-hidden">– zdjęcie ze szkolenia</span>
+        </button>
+        @if (open) {
+          <!-- Takes the focus when pressed, so it does not leave the city and close the photo. -->
+          <figure class="map__bubble" tabindex="-1">
+            <img [src]="photo.src" width="720" height="480" [alt]="photo.alt" />
+            <figcaption>
+              <strong>{{ point.city }}</strong>
+              @if (point.description) {
+                <span>{{ point.description }}</span>
+              }
+            </figcaption>
+          </figure>
+        }
+      } @else {
+        <span class="map__name">{{ point.city }}</span>
+      }
+    </div>
   }
 </div>
+@if (hasPhotos()) {
+  <p class="hint">Wybierz miasto, aby zobaczyć zdjęcie ze szkolenia.</p>
+}

@@ -50,7 +50,7 @@ The prerendered static site is written to `dist/ultravein-website/browser/` and 
 - `src/app/core/` – code without templates used across the site: company details, today's date, page description, e-mail links, `team/` with `TeamService`, and `typography/`, which binds one-letter words and units to their neighbors, so write ordinary spaces in templates and data.
 - `*-data.ts` – temporary static content copied from the current website, to be replaced by the backend API.
 - `src/testing/` – `render()`, which renders a component in tests with a router, Polish dates and a fixed day, and a check that every picture used in the code exists.
-- `public/images/` – optimized WebP photos and logos. Banner photos in `hero/` need a second file 1200px wide with `-1200` in the name.
+- `public/images/` – optimized WebP photos and logos. Banner photos in `hero/` need a second file 1200px wide with `-1200` in the name. A photo of a training city needs two files with the same name: 720 x 480 px in `training/` and a square of 96 x 96 px in `training/small/`; then add it as `photo` in `training-places-data.ts`.
 
 A part used by one component lives in the folder of that component. Imports go one way: `core` imports nothing from the other folders, `shared` imports only `core`, and `features/courses` imports no other feature, while other features may use it.
 
