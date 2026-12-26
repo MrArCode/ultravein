@@ -41,6 +41,8 @@ export interface CourseProgram {
   readonly instructors: readonly string[];
   /** Path to the course photo relative to the public folder. */
   readonly image: string;
+  /** Another crop of the photo for the card, when the title there would cover what it shows. */
+  readonly cardImage?: string;
   readonly availability: CourseAvailability;
   /** What the organiser has announced about the next edition when it has no date yet. */
   readonly nextDateNote?: string;

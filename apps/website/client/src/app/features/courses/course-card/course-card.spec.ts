@@ -25,6 +25,23 @@ describe('CourseCard', () => {
     expect(card.querySelector('.card__status')?.textContent).toContain('Zapisy otwarte');
   });
 
+  it.each([
+    ['central-line-care', 'images/courses/cewnik-centralny-kafelek.webp'],
+    ['iv-steps', 'images/courses/iv-steps-kaniula.webp'],
+  ])(
+    'render_WhenCourseIs[%s]_ShowsThePhotoMeantForTheCard',
+    async (slug: string, photo: string) => {
+      // arrange
+      const today: string = '2026-12-17';
+
+      // act
+      const card: HTMLElement = await renderCard(slug, today);
+
+      // assert
+      expect(card.querySelector('img')?.getAttribute('src')).toContain(photo);
+    },
+  );
+
   it('render_WhenLastEditionHasPassed_OmitsTheDateAndShowsPlannedStatus', async () => {
     // arrange
     const slug: string = 'iv-pro-kaniulacja-naczyn-obwodowych';

@@ -134,7 +134,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
       'Maciej Latos',
       'Gabriela Świętochowska-Tauz',
     ],
-    image: 'images/courses/workshop-vr.webp',
+    image: 'images/courses/iv-pro-prowadnica.webp',
     availability: 'open',
     registrationUrl:
       'https://docs.google.com/forms/d/e/1FAIpQLSfr1sl31KDGFIy3170NuaFdTW9U3x51bZrRqQ6LCN-29p1Qmw/viewform',
@@ -220,6 +220,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
       'Gabriela Świętochowska-Tauz',
     ],
     image: 'images/courses/cewnik-centralny.webp',
+    cardImage: 'images/courses/cewnik-centralny-kafelek.webp',
     availability: 'open',
     registrationUrl:
       'https://docs.google.com/forms/d/e/1FAIpQLScxCRWlF70DULqDxZwFGz3uhHZlgd03DPNDRQeOwg5fFaMniA/viewform',
@@ -295,7 +296,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
     priceNote: null,
     educationalPoints: null,
     instructors: ['Artur Szymczak', 'Marceli Solecki'],
-    image: 'images/courses/naklucie-portu.webp',
+    image: 'images/courses/igla-do-portu.webp',
     availability: 'open',
     registrationUrl:
       'https://docs.google.com/forms/d/e/1FAIpQLScZs9Nijz3SE7SROI7VdyJAtSqzWissnvTYm5UkJwERta3pEg/viewform',
@@ -450,7 +451,7 @@ export const COURSE_PROGRAMS: readonly CourseProgram[] = [
     priceNote: 'Finansowany przez UltraVein i firmę Medica',
     educationalPoints: null,
     instructors: [],
-    image: 'images/courses/iv-steps.webp',
+    image: 'images/courses/iv-steps-kaniula.webp',
     availability: 'closed',
     nextDateNote: 'Ustalany z zakwalifikowaną placówką',
     registrationUrl: null,
