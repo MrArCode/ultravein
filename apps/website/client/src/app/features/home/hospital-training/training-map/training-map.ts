@@ -48,7 +48,7 @@ function toMapPoint(place: TrainingPlace): MapPoint {
   host: {
     // Not pointerdown: a finger that only scrolls the page would close the photo.
     '(document:pointerup)': 'closeFromOutside($event)',
-    '(document:keydown.escape)': 'close()',
+    '(document:keydown.escape)': 'closeOnEscape()',
   },
 })
 export class TrainingMap {
@@ -57,7 +57,6 @@ export class TrainingMap {
 
   private readonly host: ElementRef<HTMLElement> = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector: Injector = inject(Injector);
-  private photosRequested: boolean = false;
 
   protected readonly points: Signal<readonly MapPoint[]> = computed(() =>
     this.places().map(toMapPoint),
@@ -75,28 +74,13 @@ export class TrainingMap {
     return photo.src.replace('/training/', '/training/small/');
   }
 
-  /** Loads the photos once somebody reaches for the map, so the bubbles do not open empty. */
-  protected requestPhotos(): void {
-    if (this.photosRequested) {
-      return;
-    }
-    this.photosRequested = true;
-    for (const place of this.places()) {
-      if (place.photo !== undefined) {
-        new Image().src = place.photo.src;
-      }
-    }
-  }
-
   protected enterCity(event: PointerEvent, place: TrainingPlace): void {
     // A finger also enters the city when it only scrolls the page; the photo should open on a tap.
-    if (event.pointerType === 'touch' || place.photo === undefined) {
+    // A photo that somebody has clicked stays until the next click.
+    if (event.pointerType === 'touch' || place.photo === undefined || this.pinned()) {
       return;
     }
-    if (this.openCity() !== place.city) {
-      this.openCity.set(place.city);
-      this.pinned.set(false);
-    }
+    this.openCity.set(place.city);
   }
 
   protected leaveCity(event: PointerEvent): void {
@@ -127,6 +111,16 @@ export class TrainingMap {
     if (this.openCity() === place.city && next instanceof Node && !pin.contains(next)) {
       this.close();
     }
+  }
+
+  /** The photo may hold the focus, which would be lost together with it. */
+  protected closeOnEscape(): void {
+    const map: HTMLElement = this.host.nativeElement;
+    const open: Element | null = map.querySelector('.map__pin--open');
+    if (open?.contains(map.ownerDocument.activeElement)) {
+      open.querySelector<HTMLElement>('.map__city')?.focus();
+    }
+    this.close();
   }
 
   protected closeFromOutside(event: Event): void {

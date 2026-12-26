@@ -22,6 +22,9 @@
 
 .footer__brand {
   display: grid;
+  // The logo shrinks when enlarged text makes it wider than the screen.
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   align-content: start;
   gap: 1.25rem;
   max-width: 24rem;

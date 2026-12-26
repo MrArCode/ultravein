@@ -19,6 +19,10 @@ describe('TrainingMap', () => {
     Element.prototype.scrollIntoView = scrollIntoView;
   });
 
+  afterEach(() => {
+    Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+  });
+
   async function render(places: readonly TrainingPlace[] = TRAINING_PLACES): Promise<HTMLElement> {
     fixture = TestBed.createComponent(TrainingMap);
     fixture.componentRef.setInput('places', places);
@@ -146,6 +150,19 @@ describe('TrainingMap', () => {
     expect(photoAlt(element)).toBeNull();
   });
 
+  it('pointerenter_WhenAnotherCityWasClicked_KeepsTheClickedOne', async () => {
+    // arrange
+    const element: HTMLElement = await render(withPhotos('Gdańsk', 'Lublin'));
+    click(findPin(element, 'Gdańsk'));
+
+    // act
+    point(findPin(element, 'Lublin'), 'pointerenter', 'mouse');
+    point(findPin(element, 'Lublin'), 'pointerleave', 'mouse');
+
+    // assert
+    expect(element.querySelector('.map__bubble strong')?.textContent).toBe('Gdańsk');
+  });
+
   it('click_WhenCityIsTapped_OpensThePhotoAndATapElsewhereClosesIt', async () => {
     // arrange
     const element: HTMLElement = await render(withPhotos('Gdańsk'));
@@ -224,6 +241,27 @@ describe('TrainingMap', () => {
 
     // assert
     expect(photoAlt(element)).toBeNull();
+  });
+
+  it('keydown_WhenThePhotoHasTheFocus_ReturnsTheFocusToTheCity', async () => {
+    // arrange
+    const element: HTMLElement = await render(withPhotos('Gdańsk'));
+    document.body.append(element);
+    const pin: HTMLElement = findPin(element, 'Gdańsk');
+    click(pin);
+    pin.querySelector<HTMLElement>('.map__bubble')!.focus();
+
+    // act
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+    const focused: Element | null = document.activeElement;
+    const button: Element | null = pin.querySelector('button');
+    element.remove();
+
+    // assert
+    expect(photoAlt(element)).toBeNull();
+    expect(button).not.toBeNull();
+    expect(focused).toBe(button);
   });
 
   it('render_WhenLocationsAreProjected_PlacesPinsByGeography', async () => {

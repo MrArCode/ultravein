@@ -28,6 +28,7 @@ import { Component, input, InputSignal } from '@angular/core';
     :host {
       display: block;
       width: 15.5rem;
+      max-width: 100%;
     }
 
     img {
