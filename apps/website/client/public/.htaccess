@@ -12,14 +12,17 @@ RewriteBase /
 RewriteRule ^central-line-care-opieka-nad-pacjentem-z-dostepem-centralnym/?$ https://ultravein.pl/kursy/central-line-care/ [R=301,L,NC]
 RewriteRule ^iv-pro-kaniulacja-naczyn-obwodowych/?$ https://ultravein.pl/kursy/iv-pro-kaniulacja-naczyn-obwodowych/ [R=301,L,NC]
 RewriteRule ^(?:iv-steps|ultra-vein-masterclass)/?$ https://ultravein.pl/kursy/iv-steps/ [R=301,L,NC]
-RewriteRule ^krotkie-kaniule-i-dlugie-kaniule-obwodowe/?$ https://ultravein.pl/kursy/krotkie-i-dlugie-kaniule-obwodowe/ [R=301,L,NC]
-RewriteRule ^midline-basic-cewniki-posrednie-i-dlugie-cewniki-obwodowe-pod-kontrola-usg/?$ https://ultravein.pl/kursy/kaniulacja-pod-kontrola-usg-cewniki-posrednie/ [R=301,L,NC]
 RewriteRule ^midline-basic-cewniki-posrednie-w-praktyce/?$ https://ultravein.pl/kursy/midline-basic-w-placowce/ [R=301,L,NC]
-RewriteRule ^midline-pro-dla-zaawansowanych(?:-2)?/?$ https://ultravein.pl/kursy/midline-pro/ [R=301,L,NC]
-RewriteRule ^obsluga-srednio-i-dlugoterminowych-dostepow(?:-naczyniowych)?/?$ https://ultravein.pl/kursy/obsluga-dostepow-srednio-i-dlugoterminowych/ [R=301,L,NC]
 RewriteRule ^opieka-nad-pacjentem-z-dozylnym-cewnikiem-centralnym(?:-2)?/?$ https://ultravein.pl/kursy/opieka-nad-pacjentem-z-cewnikiem-centralnym/ [R=301,L,NC]
 RewriteRule ^ratowac-czy-usuwac-diagnostyka-i-postepowanie-w-powiklaniach-zwiazanych-z-dostepem-naczyniowym/?$ https://ultravein.pl/kursy/ratowac-czy-usuwac/ [R=301,L,NC]
 RewriteRule ^wykorzystanie-portow-naczyniowych-w-praktyce(?:-2)?/?$ https://ultravein.pl/kursy/porty-naczyniowe-w-praktyce/ [R=301,L,NC]
+
+# Courses that UltraVein no longer offers lead to the list of courses.
+RewriteRule ^krotkie-kaniule-i-dlugie-kaniule-obwodowe/?$ https://ultravein.pl/kursy/ [R=301,L,NC]
+RewriteRule ^midline-basic-cewniki-posrednie-i-dlugie-cewniki-obwodowe-pod-kontrola-usg/?$ https://ultravein.pl/kursy/ [R=301,L,NC]
+RewriteRule ^kaniulacja-pod-kontrola-usg-cewniki-posrednie-i-dlugie-kaniule-obwodowe/?$ https://ultravein.pl/kursy/ [R=301,L,NC]
+RewriteRule ^midline-pro-dla-zaawansowanych(?:-2)?/?$ https://ultravein.pl/kursy/ [R=301,L,NC]
+RewriteRule ^obsluga-srednio-i-dlugoterminowych-dostepow(?:-naczyniowych)?/?$ https://ultravein.pl/kursy/ [R=301,L,NC]
 
 # Temporary (302): this course has no page of its own yet. Once it has one, change the target
 # and use R=301. If the course is dropped, delete the line, the address then answers 404.
@@ -35,7 +38,6 @@ RewriteRule ^strona-glowna/?$ https://ultravein.pl/ [R=301,L,NC]
 RewriteRule ^iv-pro/?$ https://ultravein.pl/kursy/iv-pro-kaniulacja-naczyn-obwodowych/ [R=301,L,NC]
 RewriteRule ^midline-basic/?$ https://ultravein.pl/kursy/midline-basic-w-placowce/ [R=301,L,NC]
 RewriteRule ^kurs-ratowac-czy-usuwac/?$ https://ultravein.pl/kursy/ratowac-czy-usuwac/ [R=301,L,NC]
-RewriteRule ^kaniulacja-pod-kontrola-usg-cewniki-posrednie-i-dlugie-kaniule-obwodowe/?$ https://ultravein.pl/kursy/kaniulacja-pod-kontrola-usg-cewniki-posrednie/ [R=301,L,NC]
 
 # --- 4. Files ----------------------------------------------------------------
 # The PDFs keep their old addresses: copy them to wp-content/uploads/ with the same folders.

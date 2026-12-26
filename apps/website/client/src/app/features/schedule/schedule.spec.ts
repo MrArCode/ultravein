@@ -15,7 +15,7 @@ describe('Schedule', () => {
 
     // assert
     expect(element.querySelectorAll('.row')).toHaveLength(4);
-    expect(element.querySelectorAll('.awaiting__row')).toHaveLength(6);
+    expect(element.querySelectorAll('.awaiting__row')).toHaveLength(2);
     expect(element.querySelector('.schedule__empty')).toBeNull();
   });
 
@@ -57,7 +57,7 @@ describe('Schedule', () => {
 
     // assert
     expect(element.querySelector('.schedule__empty')?.textContent).toContain('czekają na termin');
-    expect(places).toHaveLength(4);
+    expect(places).toHaveLength(2);
     expect(places.every((place: string) => place.includes('Online'))).toBe(true);
   });
 });

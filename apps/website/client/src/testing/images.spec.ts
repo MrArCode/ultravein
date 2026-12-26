@@ -35,7 +35,7 @@ describe('images', () => {
     );
 
     // assert
-    expect(used.size).toBeGreaterThan(20);
+    expect(used.size).toBeGreaterThan(15);
     expect(missing).toEqual([]);
   });
 

@@ -13,9 +13,9 @@ describe('CourseFormats', () => {
   it('render_WhenCoursesBelongToFormats_LinksThemFromTheirCards', async () => {
     // arrange
     const expected: string[][] = [
-      ['Central Line Care', 'IV PRO', 'Kaniulacja pod kontrolą USG'],
-      ['Midline PRO', 'Porty naczyniowe'],
-      ['Midline Basic'],
+      ['Central Line Care', 'IV PRO', 'Ratować czy usuwać?'],
+      ['Opieka nad cewnikiem centralnym', 'Porty naczyniowe'],
+      ['Midline Basic – cewnik pośredni w praktyce'],
     ];
 
     // act

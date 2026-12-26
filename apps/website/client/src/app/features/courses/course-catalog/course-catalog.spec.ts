@@ -20,7 +20,7 @@ describe('CourseCatalog', () => {
     // assert
     expect(links[0]).toBe('/kursy/iv-pro-kaniulacja-naczyn-obwodowych');
     expect(links.at(-1)).toBe('/dla-placowek');
-    expect(links).toHaveLength(12);
+    expect(links).toHaveLength(8);
   });
 
   it('render_WhenFormatIsChosen_ShowsAndAnnouncesOnlyItsCourses', async () => {
@@ -31,8 +31,8 @@ describe('CourseCatalog', () => {
     const element: HTMLElement = await renderCatalog(format);
 
     // assert
-    expect(element.querySelectorAll('uv-course-card')).toHaveLength(4);
-    expect(element.querySelector('[role="status"]')?.textContent).toContain('4');
+    expect(element.querySelectorAll('uv-course-card')).toHaveLength(2);
+    expect(element.querySelector('[role="status"]')?.textContent).toContain('2');
     expect(element.querySelector('.uv-chip--active')?.textContent).toBe('Online');
   });
 });

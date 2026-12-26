@@ -14,7 +14,7 @@ const urls = pages
   })
   .filter((url) => url !== undefined)
   .sort();
-if (urls.length < 20)
+if (urls.length < 15)
   throw new Error(`Only ${urls.length} pages can be indexed, is this the preview build?`);
 writeFileSync(
   join(root, 'sitemap.xml'),

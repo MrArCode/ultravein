@@ -54,13 +54,7 @@ describe('CoursesService', () => {
       .map((program: CourseProgram) => program.shortTitle);
 
     // assert
-    expect(names).toEqual([
-      'IV PRO',
-      'Central Line Care',
-      'Ratować czy usuwać?',
-      'Kaniulacja pod kontrolą USG',
-      'Obsługa dostępów naczyniowych',
-    ]);
+    expect(names).toEqual(['IV PRO', 'Central Line Care', 'Ratować czy usuwać?']);
   });
 
   it('getAgenda_WhenAllEditionsAreAhead_ReturnsEditionsJoinedWithCoursesInDateOrder', () => {
@@ -168,6 +162,7 @@ describe('CoursesService', () => {
 
   it('getProgramsAwaitingDate_WhenCalled_ExcludesScheduledAndInHouseCourses', () => {
     // arrange
+    clock.date = '2026-12-25';
     const scheduledSlugs: string[] = service
       .getAgenda()
       .map((item: AgendaItem) => item.program.slug);
