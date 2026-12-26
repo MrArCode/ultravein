@@ -44,20 +44,16 @@ h2 {
 }
 
 @media (max-width: 760px) {
-  .trusted {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .trusted__strip {
-    // From one edge of the screen to the other.
-    margin-inline: calc(-1 * var(--uv-gutter));
+    // Up to the edge of the screen, as there is little room next to the title.
+    margin-right: calc(-1 * var(--uv-gutter));
   }
 }
 
 // Without motion all names stand next to each other.
 @media (prefers-reduced-motion: reduce) {
   .trusted__strip {
-    margin-inline: 0;
+    margin-right: 0;
     mask-image: none;
   }
 
@@ -73,5 +69,12 @@ h2 {
     &[aria-hidden] {
       display: none;
     }
+  }
+}
+
+// The names at rest need the whole width of a phone.
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+  .trusted {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
