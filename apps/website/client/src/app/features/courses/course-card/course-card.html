@@ -19,17 +19,12 @@
   </div>
   <p class="card__summary">{{ item.summary }}</p>
   <div class="card__footer">
-    <div>
-      <p class="card__status" [class.card__status--open]="availability() === 'open'">
-        @if (edition(); as date) {
-          <time [attr.datetime]="date.date">{{ date | editionDate }}</time> ·
-        }
-        {{ availabilityLabels[availability()] }}
-      </p>
-      <p class="card__price">
-        {{ item | coursePrice }}
-      </p>
-    </div>
+    <p class="card__status" [class.card__status--open]="availability() === 'open'">
+      @if (edition(); as date) {
+        <time [attr.datetime]="date.date">{{ date | editionDate }}</time> ·
+      }
+      {{ availabilityLabels[availability()] }}
+    </p>
     <span class="uv-go" aria-hidden="true"><uv-icon name="arrow-right" /></span>
   </div>
 </article>

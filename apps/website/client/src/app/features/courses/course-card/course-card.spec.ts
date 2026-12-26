@@ -37,7 +37,21 @@ describe('CourseCard', () => {
     expect(card.querySelector('.card__status')?.textContent).toContain('Termin do ustalenia');
   });
 
-  it('render_WhenCourseIsOnRequest_DisplaysIndividualPricing', async () => {
+  it.each(['iv-pro-kaniulacja-naczyn-obwodowych', 'midline-basic-w-placowce'])(
+    'render_WhenCourseIs[%s]_LeavesThePriceToItsPage',
+    async (slug: string) => {
+      // arrange
+      const price: RegExp = /zł|wycena/i;
+
+      // act
+      const card: HTMLElement = await renderCard(slug, '2026-12-17');
+
+      // assert
+      expect(card.textContent).not.toMatch(price);
+    },
+  );
+
+  it('render_WhenCourseIsOnRequest_SaysSoWithoutADate', async () => {
     // arrange
     const slug: string = 'midline-basic-w-placowce';
 
@@ -46,7 +60,6 @@ describe('CourseCard', () => {
 
     // assert
     expect(card.querySelector('time')).toBeNull();
-    expect(card.querySelector('.card__price')?.textContent).toContain('Wycena indywidualna');
     expect(card.querySelector('.card__status')?.textContent).toContain('Na zamówienie');
   });
 });

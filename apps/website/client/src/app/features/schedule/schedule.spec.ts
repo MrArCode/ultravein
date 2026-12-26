@@ -19,6 +19,18 @@ describe('Schedule', () => {
     expect(element.querySelector('.schedule__empty')).toBeNull();
   });
 
+  it('render_WhenCoursesHavePrices_LeavesThemToTheCoursePages', async () => {
+    // arrange
+    const price: RegExp = /zł|wycena/i;
+
+    // act
+    const element: HTMLElement = await renderSchedule(undefined);
+
+    // assert
+    expect(element.querySelectorAll('.row').length).toBeGreaterThan(0);
+    expect(element.textContent).not.toMatch(price);
+  });
+
   it('render_WhenFormatHasNoChipInTheSchedule_ShowsAllDates', async () => {
     // arrange
     const format: string = 'w-placowce';

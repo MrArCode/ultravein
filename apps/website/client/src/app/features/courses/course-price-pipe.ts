@@ -8,7 +8,7 @@ const PRICE_FORMAT: Intl.NumberFormat = new Intl.NumberFormat('pl-PL', {
   maximumFractionDigits: 0,
 });
 
-/** Price of a course on the course pages and in the lists of courses, or its note when there is no price. */
+/** Price of a course as shown on its own page, the only place with prices, or its note when there is no price. */
 @Pipe({ name: 'coursePrice' })
 export class CoursePricePipe implements PipeTransform {
   transform(program: Pick<CourseProgram, 'pricePln' | 'priceNote'>): string {

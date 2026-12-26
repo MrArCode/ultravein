@@ -21,6 +21,17 @@ describe('CourseDetail', () => {
     expect(facts.textContent).toContain('12 czerwca 2027');
   });
 
+  it('render_WhenCourseHasAPrice_ShowsItNextToTheDates', async () => {
+    // arrange
+    const slug: string = 'iv-pro-kaniulacja-naczyn-obwodowych';
+
+    // act
+    const facts: HTMLElement = await renderFacts(slug);
+
+    // assert
+    expect(facts.querySelector('.facts__price')?.textContent).toContain('1500\u00a0zł');
+  });
+
   it('render_WhenCourseIsHybrid_ShowsPlaceAndHoursOfEachDay', async () => {
     // arrange
     const slug: string = 'central-line-care';

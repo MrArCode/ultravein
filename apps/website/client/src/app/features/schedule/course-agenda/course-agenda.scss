@@ -32,8 +32,8 @@
 
 .row {
   display: grid;
-  grid-template-areas: 'date main price go';
-  grid-template-columns: 6.5rem 1fr auto 3rem;
+  grid-template-areas: 'date main go';
+  grid-template-columns: 6.5rem 1fr 3rem;
   align-items: center;
   gap: 1.5rem;
   padding: 1.5rem 0;
@@ -108,15 +108,6 @@
   color: var(--uv-color-blue);
 }
 
-.row__price {
-  grid-area: price;
-  color: var(--uv-color-ink);
-  font-family: var(--uv-font-heading);
-  font-size: var(--uv-title-md);
-  font-weight: var(--uv-title-weight);
-  white-space: nowrap;
-}
-
 .row__go {
   grid-area: go;
   justify-self: end;
@@ -124,9 +115,6 @@
 
 @media (max-width: 760px) {
   .row {
-    grid-template-areas:
-      'date main main'
-      'date price go';
     // Wide enough for "22–23" and "pt.–sob.".
     grid-template-columns: 4.5rem 1fr auto;
     gap: 0.75rem;
@@ -145,10 +133,6 @@
     font-size: var(--uv-title-lg);
   }
 
-  .row__price {
-    white-space: normal;
-  }
-
   // Full weekday names such as "poniedziałek" do not fit the narrow date column.
   .row__weekday--long {
     display: none;
@@ -156,5 +140,27 @@
 
   .row__weekday--short {
     display: block;
+  }
+}
+
+// On phones the arrow stands next to the place and time, so the title has the whole width.
+@media (max-width: 500px) {
+  .row {
+    grid-template-areas:
+      'date title title'
+      'date meta go';
+    row-gap: 0.5rem;
+  }
+
+  .row__main {
+    display: contents;
+  }
+
+  .row__title {
+    grid-area: title;
+  }
+
+  .row__meta {
+    grid-area: meta;
   }
 }

@@ -3,7 +3,6 @@ import { Component, computed, input, InputSignal, Signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AgendaItem, COURSE_FORMAT_LABELS, CourseFormat } from '../../courses/course';
 import { AgendaMonthGroup, groupAgendaByMonth } from './group-agenda-by-month';
-import { CoursePricePipe } from '../../courses/course-price-pipe';
 import { EditionDaysPipe } from '../../courses/edition-date';
 import { COURSE_FORMAT_ICONS } from '../../courses/course-format-icons';
 import { Icon, IconName } from '../../../shared/icon';
@@ -11,7 +10,7 @@ import { Icon, IconName } from '../../../shared/icon';
 /** Course calendar laid out as an agenda grouped by month. */
 @Component({
   selector: 'uv-course-agenda',
-  imports: [CoursePricePipe, DatePipe, EditionDaysPipe, Icon, RouterLink],
+  imports: [DatePipe, EditionDaysPipe, Icon, RouterLink],
   templateUrl: './course-agenda.html',
   styleUrl: './course-agenda.scss',
 })

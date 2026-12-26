@@ -240,7 +240,7 @@ main > * > uv-page-header:last-child {
   }
 }
 
-// Grid of course cards. Cards of one row share the lines of their photos, texts and prices.
+// Grid of course cards. Cards of one row share the lines of their photos, texts and dates.
 .uv-cards {
   --columns: 3;
   --card-padding: clamp(1.125rem, 1.8vw, 1.5rem);

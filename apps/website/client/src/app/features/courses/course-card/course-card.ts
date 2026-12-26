@@ -10,7 +10,6 @@ import {
   CourseProgram,
 } from '../course';
 import { CoursesService } from '../courses-service';
-import { CoursePricePipe } from '../course-price-pipe';
 import { EditionDatePipe } from '../edition-date';
 import { COURSE_FORMAT_ICONS } from '../course-format-icons';
 import { Icon, IconName } from '../../../shared/icon';
@@ -18,7 +17,7 @@ import { Icon, IconName } from '../../../shared/icon';
 /** Catalog card of a course, clickable as a whole. */
 @Component({
   selector: 'uv-course-card',
-  imports: [CoursePricePipe, EditionDatePipe, Icon, NgOptimizedImage, RouterLink],
+  imports: [EditionDatePipe, Icon, NgOptimizedImage, RouterLink],
   templateUrl: './course-card.html',
   styleUrl: './course-card.scss',
 })
