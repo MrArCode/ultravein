@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 25" width="192" height="25" fill="none" stroke="#fff">
-  <!-- UltraVein logo for small sizes. The strokes are a little thicker than in the original and start on
-       whole pixels, so at 192 x 25 px every letter looks equally sharp. -->
-  <path stroke-width="1.5" d="M31.75 0V16.5a7.25 7.25 0 0 0 14.5 0V0M52.75 0V23.25H64.5M65 0.75H80.5M72.75 0V24M86.75 24V0.75H93.75a5.75 5.75 0 0 1 0 11.5H86.75M107.349 15.25H118.151M163 0.75H150.75V23.25H163.5M150.75 11.25H161.25M169.75 0V24M176.75 24V0M191.25 0V24"/>
-  <path fill="#fff" stroke="none" d="M92.119 12.25H93.881L101.131 24H99.369ZM111.954 0H113.546L105.046 24H103.454ZM111.954 0H113.546L122.046 24H120.454ZM128.961 0H130.539L138.414 24H136.836ZM144.711 0H146.289L138.414 24H136.836ZM175.999 0H177.744L192.001 24H190.256Z"/>
-  <path stroke-width="1.1" stroke-linecap="round" d="M7.608 1.562A11.85 11.85 0 0 1 17.21 1.57M20.404 3.662A11.85 11.85 0 1 1 4.39 3.667M8.655 4.881A8.4 8.4 0 0 1 16.163 4.89M19.234 7.515A8.4 8.4 0 0 1 15.203 20.319M9.618 20.326A8.4 8.4 0 0 1 5.574 7.504"/>
-  <path stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M5.45 1.1L12.4 22L19.35 1.1"/>
-</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 32" width="248" height="32" fill="none" stroke="#fff">
+  <!-- Source of public/images/brand/logo-white-248.webp, see src/app/layout/logo.ts. The upright and
+       level strokes of the letters cover two whole pixels. The other widths are drawn the same way,
+       with strokes of 1, 2, 3, 4 and 6 whole pixels. The emblem follows the official one; its lines
+       are a little thicker, so they do not fade at this size. -->
+  <path stroke-width="2" d="M41 0V21a9.5 9.5 0 0 0 19 0V0M68 0V30H83M84 1H104M94 0V31M112 31V1H121a7.5 7.5 0 0 1 0 15H112M138.55 20H152.72M211 1H195V30H211M195 15H208M219 0V31M228 31V0M247 0V31"/>
+  <path fill="#fff" stroke="none" d="M118.95 16H121.3L130.67 31H128.31ZM144.57 0H146.7L135.72 31H133.6ZM144.57 0H146.7L157.68 31H155.55ZM166.54 0H168.65L178.82 31H176.71ZM186.89 0H188.99L178.82 31H176.71ZM227.01 0H229.34L247.99 31H245.66Z"/>
+  <path stroke-width="1.5" stroke-linecap="round" d="M26.8 5.23A15.25 15.25 0 1 1 5.2 5.23M10.62 1.73A15.25 15.25 0 0 1 21.63 1.83M25.34 10.32A10.93 10.93 0 0 1 20.04 26.16M12.09 26.21A10.93 10.93 0 0 1 6.76 10.16M11.82 5.9A10.93 10.93 0 0 1 20.27 5.93"/>
+  <path stroke-width="2" stroke-linecap="round" d="M7.01 1.49L15.61 27.81M24.99 1.49L16.39 27.81"/>
+</svg>

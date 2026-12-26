@@ -1,4 +1,4 @@
-import { Location, NgOptimizedImage } from '@angular/common';
+import { Location } from '@angular/common';
 import {
   afterNextRender,
   Component,
@@ -18,6 +18,7 @@ import {
   RouterLinkActive,
 } from '@angular/router';
 import { Icon } from '../../shared/icon';
+import { Logo } from '../logo';
 import { NAV_ITEMS, NavItem } from '../navigation';
 
 /** Distance after which the header of the home page stops being transparent. */
@@ -27,7 +28,7 @@ const FOLDED_MENU_MAX_PX: number = 760;
 
 @Component({
   selector: 'uv-site-header',
-  imports: [Icon, NgOptimizedImage, RouterLink, RouterLinkActive],
+  imports: [Icon, Logo, RouterLink, RouterLinkActive],
   templateUrl: './site-header.html',
   styleUrl: './site-header.scss',
 })

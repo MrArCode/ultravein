@@ -42,7 +42,7 @@ The prerendered static site is written to `dist/ultravein-website/browser/` and 
 - `src/styles/_base.scss` – element defaults and shared utility classes (`uv-container`, `uv-button`, `uv-chip`, `uv-cards`, `uv-photo`).
 - `src/styles/_forms.scss` – form fields (`uv-field`) and the form panel (`uv-form`).
 - `src/styles/_text.scss` – shared title, eyebrow and link arrow mixins; components load them with `@use 'text'`.
-- `src/app/layout/` – site header, footer, and navigation.
+- `src/app/layout/` – site header, footer, navigation, and the logo, whose pictures are drawn from `tools/logo-white.svg`.
 - `src/app/features/` – one folder per page, with everything only that page uses; `legal/` holds two pages.
 - `src/app/features/courses/` – everything about courses: types, `CoursesService`, price and date pipes, e-mail links, the card, the format filter, the catalog and the course page.
 - `src/app/features/institutions/training-places/` – cities of past trainings, also shown on the home page.

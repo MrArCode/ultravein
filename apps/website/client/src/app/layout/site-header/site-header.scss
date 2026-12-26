@@ -53,15 +53,11 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-
-  // The size the logo is drawn for; smaller only where it does not fit.
-  img {
-    width: 12rem;
-  }
 }
 
-@media (max-width: 439px), (min-width: 761px) and (max-width: 799px) {
-  .header__logo img {
+// The logo is smaller only where it does not fit. The header template repeats these widths.
+@media (max-width: 489px), (min-width: 761px) and (max-width: 879px) {
+  .header__logo uv-logo {
     width: 9rem;
   }
 }
@@ -217,7 +213,7 @@
 }
 
 @media (max-width: 345px) {
-  .header__logo img {
+  .header__logo uv-logo {
     width: 7rem;
   }
 }

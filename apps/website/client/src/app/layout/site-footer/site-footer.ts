@@ -1,14 +1,14 @@
-import { NgOptimizedImage } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Clock } from '../../core/clock';
 import { COMPANY, CompanyInfo } from '../../core/company';
 import { NewTabLink } from '../../shared/new-tab-link';
+import { Logo } from '../logo';
 import { FOOTER_EXTRA_ITEMS, NAV_ITEMS, NavItem } from '../navigation';
 
 @Component({
   selector: 'uv-site-footer',
-  imports: [NewTabLink, NgOptimizedImage, RouterLink],
+  imports: [Logo, NewTabLink, RouterLink],
   templateUrl: './site-footer.html',
   styleUrl: './site-footer.scss',
 })
